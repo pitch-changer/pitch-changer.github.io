@@ -699,6 +699,15 @@
   </url>
 
   <url>
+    <loc>https://pitch-changer.com/voice-pitch-changer/</loc>
+
+    <xhtml:link rel="alternate" hreflang="en" href="https://pitch-changer.com/voice-pitch-changer/" />
+
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pitch-changer.com/voice-pitch-changer/" />
+
+  </url>
+
+  <url>
     <loc>https://pitch-changer.com/video-pitch-changer/</loc>
 
     <xhtml:link rel="alternate" hreflang="en" href="https://pitch-changer.com/video-pitch-changer/" />

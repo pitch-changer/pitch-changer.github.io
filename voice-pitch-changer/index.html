@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Voice Pitch Changer: Easy Pitch Shifter Online and Offline</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Raise or lower a spoken or sung recording at its original timing. Keep the original vocal character with formant compensation, or adjust the formants separately and save a WAV." />
+    <meta property="og:title" content="Voice Pitch Changer: Easy Pitch Shifter Online and Offline" />
+    <meta property="og:description" content="Raise or lower a spoken or sung recording at its original timing. Keep the original vocal character with formant compensation, or adjust the formants separately and save a WAV." />
+    <meta property="og:url" content="https://pitch-changer.com/voice-pitch-changer/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://pitch-changer.com/extension.png" />
+    <script>
+      (function() {
+        var root = document.documentElement;
+        var hasManualDark = root.classList.contains("dark");
+
+        if (typeof window.matchMedia !== "function") {
+          return;
+        }
+
+        var mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+        function applyTheme(isDark) {
+          if (hasManualDark) {
+            root.classList.add("dark");
+            return;
+          }
+
+          root.classList.toggle("dark", isDark);
+        }
+
+        applyTheme(mediaQuery.matches);
+
+        function handleThemeChange(event) {
+          applyTheme(event.matches);
+        }
+
+        if (typeof mediaQuery.addEventListener === "function") {
+          mediaQuery.addEventListener("change", handleThemeChange);
+        } else if (typeof mediaQuery.addListener === "function") {
+          mediaQuery.addListener(handleThemeChange);
+        }
+      })();
+    </script>
+    <link rel="icon" sizes="32x32" type="image/png" href="/icons/32.png" />
+    <link rel="icon" sizes="16x16" type="image/png" href="/icons/16.png" />
+<!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BMQN6C9B1Q"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-BMQN6C9B1Q');
+    </script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
+
+
+    <link rel="stylesheet" href="/assets/widget/css-6fa1edd20dc2f747.css" />
+
+
+    <script type="module" src="/assets/widget/ui-4df8a03c7e7004ef.js"></script>
+
+
+
+
+
+    <link rel="canonical" href="https://pitch-changer.com/voice-pitch-changer/" />
+<link rel="alternate" hreflang="en" href="https://pitch-changer.com/voice-pitch-changer/" />
+<link rel="alternate" hreflang="x-default" href="https://pitch-changer.com/voice-pitch-changer/" />
+<style>
+      .site-topbar-shell {
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .site-topbar {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 2rem;
+        max-width: 80rem;
+        margin: 0 auto;
+        padding: 1.25rem 3rem;
+      }
+
+      .site-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        font-size: 1.25rem;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        white-space: nowrap;
+      }
+
+      .site-navigation {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .site-navigation a {
+        padding: 0.625rem 1rem;
+        border-radius: 0.5rem;
+        color: #4b5563;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .site-navigation a:hover,
+      .site-navigation a[aria-current="page"] {
+        background: #eff6ff;
+        color: #1d4ed8;
+      }
+
+      .site-brand:focus-visible,
+      .site-navigation a:focus-visible {
+        outline: 3px solid #3b82f6;
+        outline-offset: 3px;
+      }
+
+      .site-topbar .locale-switcher-menu {
+        right: 0;
+        left: auto;
+      }
+
+      html.dark .site-topbar-shell {
+        border-color: #374151;
+      }
+
+      html.dark .site-navigation a {
+        color: #d1d5db;
+      }
+
+      html.dark .site-navigation a:hover,
+      html.dark .site-navigation a[aria-current="page"] {
+        background: #1e3a8a;
+        color: #dbeafe;
+      }
+
+      @media (max-width: 959px) {
+        .site-topbar {
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 1rem;
+          padding: 1rem;
+        }
+
+        .site-navigation {
+          grid-column: 1 / -1;
+          grid-row: 2;
+          gap: 0.25rem;
+        }
+
+        .site-navigation a {
+          display: grid;
+          place-items: center;
+          flex: 1 1 auto;
+          min-width: 0;
+          padding-inline: 0.125rem;
+          font-size: 0.875rem;
+          text-align: center;
+          white-space: normal;
+        }
+
+        .site-topbar-locale {
+          grid-column: 2;
+          grid-row: 1;
+        }
+      }
+
+      .locale-switcher {
+        position: relative;
+        display: inline-flex;
+      }
+
+      .hero-topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+      }
+
+      .hero-topbar-spacer {
+        display: none;
+      }
+
+      .hero-topbar-update {
+        max-width: 100%;
+      }
+
+      .hero-topbar-switcher {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .locale-switcher summary {
+        list-style: none;
+      }
+
+      .locale-switcher summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .locale-switcher-menu {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 0.5rem);
+        z-index: 20;
+        min-width: 13rem;
+        border: 1px solid #d1d5db;
+        border-radius: 1.5rem;
+        background: #fff;
+        padding: 0.5rem;
+        box-shadow: 0 18px 60px rgba(15, 23, 42, 0.16);
+      }
+
+      .locale-switcher-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        border-radius: 1rem;
+        padding: 0.75rem 1rem;
+        color: #111827;
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .locale-switcher-link:hover,
+      .locale-switcher-link:focus-visible {
+        background: #eff6ff;
+        color: #1d4ed8;
+        outline: none;
+      }
+
+      .locale-switcher-link[aria-current="true"] {
+        background: #dbeafe;
+        color: #1d4ed8;
+      }
+
+      .locale-switcher-abbr {
+        color: #6b7280;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      html.dark .locale-switcher-menu {
+        border-color: #374151;
+        background: #111827;
+        box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+      }
+
+      html.dark .locale-switcher-link {
+        color: #f3f4f6;
+      }
+
+      html.dark .locale-switcher-link:hover,
+      html.dark .locale-switcher-link:focus-visible {
+        background: #1f2937;
+        color: #93c5fd;
+      }
+
+      html.dark .locale-switcher-link[aria-current="true"] {
+        background: #1e3a8a;
+        color: #dbeafe;
+      }
+
+      html.dark .locale-switcher-abbr {
+        color: #9ca3af;
+      }
+
+      @media (max-width: 640px) {
+        .locale-switcher-menu {
+          right: auto;
+          left: 0;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .hero-topbar {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        }
+
+        .hero-topbar-spacer {
+          display: block;
+        }
+
+        .hero-topbar-update {
+          justify-self: center;
+        }
+
+        .hero-topbar-switcher {
+          justify-self: end;
+          width: auto;
+        }
+      }
+    </style>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": "https://pitch-changer.com/voice-pitch-changer/#webpage",
+        "url": "https://pitch-changer.com/voice-pitch-changer/",
+        "name": "Voice pitch changer",
+        "description": "Raise or lower a spoken or sung recording at its original timing. Keep the original vocal character with formant compensation, or adjust the formants separately and save a WAV.",
+        "inLanguage": "en"
+      }
+    </script>
+
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": "https://pitch-changer.com/voice-pitch-changer/#faq",
+      "url": "https://pitch-changer.com/voice-pitch-changer/",
+      "inLanguage": "en",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "What are formants?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Formants are resonances that help give each vowel its sound. Shifting them can make the same note sound darker, brighter, or like it came from a larger or smaller voice."
+        }
+      },{
+        "@type": "Question",
+        "name": "Can I change the singer in a full mix?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The controls affect every sound in the file. Use a separate vocal stem for a voice-only edit."
+        }
+      },{
+        "@type": "Question",
+        "name": "What if the shifted voice sounds unnatural?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Try a smaller shift. Listen to the consonants and the ends of sustained notes before you save."
+        }
+      }]
+    }
+  </script>
+
+
+  </head>
+  <body class="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100">
+
+<div class="site-topbar-shell" data-ui-review="site-topbar">
+  <div class="site-topbar">
+    <a class="site-brand" href="/">
+      <img src="/icons/128.png" width="32" height="32" alt="" />
+      Pitch Changer
+    </a>
+    <nav class="site-navigation" aria-label="Main navigation">
+<a href="/">For songs</a>
+<a href="/voice-pitch-changer/" aria-current="page">For voices</a>
+<a href="/video-pitch-changer/">For videos</a>
+<a href="/youtube-pitch-changer/">For YouTube</a>
+<a href="/transposition-of-chords/">For chords</a>
+</nav>
+
+  </div>
+</div>
+
+
+
+<main>
+  <header class="py-8 px-4 mx-auto max-w-screen-xl lg:py-12 lg:px-12" data-ui-review="task-hero">
+    <div class="mt-6 text-center">
+      <h1 id="task-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none text-gray-900 dark:text-white md:text-5xl lg:text-6xl">Voice pitch changer</h1>
+<section class="pitch-widget" data-pitch-widget="pitch-widget-voice" data-ui-review="pitch-widget-voice" aria-labelledby="pitch-widget-voice-title">
+  <div data-role="empty-state">
+    <h2 id="pitch-widget-voice-title" class="pw-heading text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100">Shift a voice recording</h2>
+    <div class="pw-picker">
+      <label class="text-3xl">Choose audio file<input data-role="file" type="file" accept="audio/*,.wav,.mp3,.flac,.m4a,.ogg,.aac,.aiff,.aif" aria-label="Choose audio file" /></label>
+      <span class="text-3xl">or drop one here</span>
+    </div>
+    <p class="pw-intro text-xl text-gray-500 dark:text-gray-400">Choose a spoken recording or solo vocal track. Change the pitch or try a darker or brighter vocal tone at the original timing.</p>
+  </div>
+  <div class="pw-file" data-role="file-details" hidden>
+    <span class="pw-filename" data-role="filename"></span><time data-role="duration"></time>
+    <button type="button" class="text-xl" data-role="clear">Clear</button>
+  </div>
+  <div data-role="controls" hidden>
+    <button type="button" class="pw-video-preview" data-role="video-preview" aria-label="Play" aria-pressed="false" disabled hidden></button>
+    <div class="pw-transport">
+      <button type="button" class="pw-primary pw-play text-xl" data-role="play" disabled aria-label="Play" aria-pressed="false">▶</button>
+      <div class="pw-seek">
+        <input type="range" data-role="seek" aria-label="Playback position" min="0" max="1" step="0.01" value="0" disabled />
+        <div class="pw-times" aria-hidden="true"><span data-role="elapsed">0:00</span><span data-role="total">0:00</span></div>
+      </div>
+    </div>
+    
+    <div class="pw-pitch-label">
+  <label for="pitch-widget-voice-pitch">Pitch in semitones</label>
+  <output data-role="pitch-value" for="pitch-widget-voice-pitch">0</output>
+</div>
+<div class="pw-pitch-controls">
+  <button type="button" class="text-xl" data-role="minus" aria-label="Lower pitch by one semitone" disabled>−</button>
+  <div>
+    <input id="pitch-widget-voice-pitch" type="range" data-role="pitch" min="-12" max="12" step="1" value="0" aria-valuetext="0 semitones" disabled />
+    <div class="pw-pitch-scale" aria-hidden="true"><span>−12</span><span>0</span><span>+12</span></div>
+  </div>
+  <button type="button" class="text-xl" data-role="plus" aria-label="Raise pitch by one semitone" disabled>+</button>
+</div>
+
+
+    <div class="pw-formant">
+      
+      
+      <div class="pw-pitch-label">
+  <label for="pitch-widget-voice-formant">Formants in semitones</label>
+  <output data-role="formant-value" for="pitch-widget-voice-formant">0</output>
+</div>
+<div class="pw-pitch-controls">
+  <button type="button" class="text-xl" data-role="formant-minus" aria-label="Lower formants by one semitone" disabled>−</button>
+  <div>
+    <input id="pitch-widget-voice-formant" type="range" data-role="formant" min="-6" max="6" step="1" value="0" aria-valuetext="0 semitones" aria-describedby="pitch-widget-voice-formant-help" disabled />
+    <div class="pw-pitch-scale" aria-hidden="true"><span>−6</span><span>0</span><span>+6</span></div>
+  </div>
+  <button type="button" class="text-xl" data-role="formant-plus" aria-label="Raise formants by one semitone" disabled>+</button>
+</div>
+
+      <p id="pitch-widget-voice-formant-help" class="pw-formant-help text-gray-500 dark:text-gray-400">At 0, formant compensation helps keep the original vowel character when you shift pitch. Lower values tend to darken the voice and higher values tend to brighten it.</p>
+      <button type="button" class="text-xl" data-role="formant-reset" disabled>Reset formants</button>
+    </div>
+
+    <div class="pw-actions" data-role="actions" hidden>
+      <button type="button" class="text-xl" data-role="reset" disabled>Reset pitch</button>
+      <button type="button" data-role="download" class="pw-primary text-xl" disabled>Save result</button>
+    </div>
+    <p id="pitch-widget-voice-export-limit" class="pw-export-limit text-xl text-gray-500 dark:text-gray-400" data-role="export-limit" hidden>This recording is too large to download here. Try another browser or use a shorter copy.</p>
+    <div class="pw-export" data-role="export" hidden><progress data-role="progress" max="100" value="0" aria-label="Save result"></progress><button type="button" class="text-xl" data-role="cancel">Cancel export</button></div>
+  </div>
+  <span class="pw-status" role="status" aria-live="polite" data-role="status"></span>
+  <p class="pw-error text-xl text-red-700 dark:text-red-300" role="alert" data-role="error"></p>
+  <noscript><p class="pw-noscript text-xl text-red-700 dark:text-red-300">Enable JavaScript to change the key of an audio or video file.</p></noscript>
+  <script type="application/json" data-config>{"strings":{"title":"Change pitch of a song","intro":"Find a comfortable key for singing or playing along. Export the result if needed.","choose":"Choose audio file","drop":"or drop one here","no_file":"No file selected","clear":"Clear","play":"Play","stop":"Stop","seek":"Playback position","pitch":"Pitch in semitones","pitch_value":"VALUE semitones","lower":"Lower pitch by one semitone","higher":"Raise pitch by one semitone","reset":"Reset pitch","download":"Save result","download_audio":"Save audio","video_preview":"Video preview","cancel":"Cancel export","loading":"Processing...","ready":"Ready. Press Play and adjust the key as you listen.","preparing":"Preparing audio at PITCH semitones...","exporting":"Preparing result at PITCH semitones: PROGRESS%","exported":"Result ready at PITCH semitones.","canceled":"Export canceled.","noscript":"Enable JavaScript to change the key of an audio or video file.","errors":{"empty":"This file is empty. Choose an audio or video file.","export_memory":"This recording is too large to download here. Try another browser or use a shorter copy.","one_file":"Choose one audio or video file at a time.","decode":"This file could not be opened. Try another supported audio or video file.","processor":"The pitch processor could not start. Try pressing Play again or reload and choose your file.","capability":"Pitch adjustment is unavailable in this browser. Try another browser.","export":"The result could not be prepared. Try downloading it again."}},"limits":{"buffered_export_bytes":536870912,"max_sample_rate":48000},"assets":{"worklet":"/assets/widget/voice-worklet-3fff297a32053861.js","worker":"/assets/widget/voice-worker-567217e3585f6953.js","stream":"/assets/widget/voice-stream-b0a57f9086a7f93e.js"},"voice":{"formant":"Formants in semitones","formant_value":"VALUE semitones","lower":"Lower formants by one semitone","higher":"Raise formants by one semitone","reset_formant":"Reset formants","help":"At 0, formant compensation helps keep the original vowel character when you shift pitch. Lower values tend to darken the voice and higher values tend to brighten it.","ready":"Ready. Press Play and adjust the pitch and formants as you listen.","export":{"filename":"Pitch PITCH, formants FORMANT","preparing":"Preparing WAV (pitch PITCH, formants FORMANT)…","exporting":"Preparing WAV (pitch PITCH, formants FORMANT, PROGRESS%)…","exported":"WAV ready (pitch PITCH, formants FORMANT)."}}}</script>
+</section>
+
+
+
+    </div>
+  </header>
+
+
+  <section class="py-8 px-4 mx-auto max-w-screen-xl text-left text-xl lg:py-12" aria-labelledby="instructions-title">
+    <h2 id="instructions-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-900 dark:text-white">How to change the pitch of a voice recording</h2>
+
+    <ol class="mb-4 list-decimal list-inside space-y-4">
+<li>Choose an audio file or drop one onto the tool.</li>
+<li>Press Play and use Pitch in semitones to raise or lower the notes.</li>
+<li>Listen to a held vowel as you move Formants. Use Reset formants to return the slider to 0.</li>
+<li>Select Save result to make a WAV with the settings you heard.</li>
+</ol>
+  </section>
+
+
+  <section class="py-8 px-4 mx-auto max-w-screen-xl text-left text-xl lg:py-12" aria-labelledby="example-title">
+    <h2 id="example-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-900 dark:text-white">Give a vocal double a fuller sound</h2>
+    <p>If your recorded double sounds thin, keep Pitch at 0 and try Formants at −2. Play a phrase with long vowels and listen for a fuller sound without changing the melody.</p>
+  </section>
+
+  <section class="py-8 px-4 mx-auto max-w-screen-xl text-left text-xl lg:py-12" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-900 dark:text-white">Frequently asked questions</h2>
+<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">What are formants?</h3>
+<p class="mb-4">Formants are resonances that help give each vowel its sound. Shifting them can make the same note sound darker, brighter, or like it came from a larger or smaller voice.</p>
+<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Can I change the singer in a full mix?</h3>
+<p class="mb-4">The controls affect every sound in the file. Use a separate vocal stem for a voice-only edit.</p>
+<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">What if the shifted voice sounds unnatural?</h3>
+<p class="mb-4">Try a smaller shift. Listen to the consonants and the ends of sustained notes before you save.</p>
+</section>
+</main>
+
+
+<footer class="w-full max-w-screen-xl mx-auto p-4 md:py-8">
+  <div class="sm:flex sm:items-center sm:justify-between">
+    <div class="flex items-center mb-4 sm:mb-0 space-x-3 rtl:space-x-reverse">
+      <div class="block text-sm text-gray-500 dark:text-gray-400 sm:text-center">
+        <nobr>© 2024–<script>document.write(new Date().getFullYear())</script>
+          <a href="https://extensions.ee/" class="underline">extensions.ee</a>.
+        </nobr>
+        <nobr>Contact: info@extensions.ee.</nobr>
+        <nobr>Payments and refunds:
+          <a href="https://paddle.net/" class="underline">Paddle</a>,
+          <a href="https://support.apple.com/billing" class="underline">Apple</a>.
+        </nobr>
+      </div>
+    </div>
+    <ul class="flex flex-wrap items-center mb-6 text-sm font-medium text-gray-500 dark:text-gray-400 sm:mb-0">
+      <li><a href="/terms-and-conditions.html" class="hover:underline me-4 md:me-6">Terms and Conditions</a></li>
+      <li><a href="/refund-policy.html" class="hover:underline me-4 md:me-6">Refund Policy</a></li>
+      <li><a href="/privacy-policy.html" class="hover:underline me-4 md:me-6">Privacy Policy</a></li>
+    </ul>
+  </div>
+  <hr class="my-6 border-gray-200 dark:border-gray-700 sm:mx-auto lg:my-8" />
+  <div class="block text-sm text-gray-500 dark:text-gray-400 sm:text-left">
+<p class="mb-4">Purchases made through our website are processed by our online reseller Paddle.com, which is the Merchant of Record for these orders. Paddle provides customer service for website orders and handles returns, billing and applicable taxes.</p>
+<p class="mb-4">Purchases made through the App Store are processed directly by Apple, which acts as the Merchant of Record for App Store orders. Apple manages billing, receipts, taxes, refunds and all related customer service inquiries for App Store purchases.</p>
+<p class="mb-4">If you are unsure where you purchased, please check your order confirmation email or receipt sent by Paddle or Apple.</p>
+<p>
+      Third-party trademarks and components are listed on the
+      <a href="https://extensions.ee/acknowledgements.html?from=pitch-changer.com" class="underline">Acknowledgements</a>
+      page.
+    </p>
+  </div>
+</footer>
+
+    <script>
+      (function() {
+        var localeLinks = document.querySelectorAll("[data-locale-link]");
+        var currentSearch = window.location.search || "";
+        var currentHash = window.location.hash || "";
+
+        function updateSectionLinks() {
+          currentHash = window.location.hash || "";
+
+          localeLinks.forEach(function(link) {
+            var targetPath = link.getAttribute("href").split(/[?#]/)[0];
+            link.href = targetPath + currentSearch + currentHash;
+          });
+        }
+
+        updateSectionLinks();
+        window.addEventListener("hashchange", updateSectionLinks);
+
+        localeLinks.forEach(function(link) {
+          var localeCode = link.getAttribute("data-locale-code");
+
+          link.addEventListener("click", function() {
+            if (!localeCode) return;
+
+            try {
+              window.localStorage.setItem("preferred_locale", localeCode);
+            } catch (error) {
+            }
+          });
+        });
+
+        var source = (new URLSearchParams(window.location.search)).get("utm_source");
+        if (source) {
+          document.querySelectorAll("a").forEach(function(link) {
+            if (link.href.startsWith("https://chromewebstore.google.com/")) {
+              link.href += "?utm_source=" + encodeURIComponent(source);
+            } else if (link.href.startsWith("https://apps.apple.com/")) {
+              link.href += "?ct=" + encodeURIComponent(source);
+            }
+          });
+        }
+
+        
+
+        document.addEventListener("click", function(event) {
+          document.querySelectorAll("[data-locale-switcher]").forEach(function(details) {
+            if (!details.contains(event.target)) {
+              details.removeAttribute("open");
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
