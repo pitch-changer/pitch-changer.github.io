@@ -144,7 +144,7 @@
         color: #dbeafe;
       }
 
-      @media (max-width: 959px) {
+      @media (max-width: 1099px) {
         .site-topbar {
           grid-template-columns: minmax(0, 1fr) auto;
           gap: 1rem;
@@ -171,6 +171,13 @@
         .site-topbar-locale {
           grid-column: 2;
           grid-row: 1;
+        }
+      }
+
+      @media (max-width: 479px) {
+        .site-navigation {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
         }
       }
 

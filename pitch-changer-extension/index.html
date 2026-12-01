@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Pitch Changer Extension: Easy Pitch Shifter Online and Offline</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Raise or lower the key of a song playing in Chrome while keeping the original tempo. Try the pitch slider and learn how to use it on your own track." />
+    <meta property="og:title" content="Pitch Changer Extension: Easy Pitch Shifter Online and Offline" />
+    <meta property="og:description" content="Raise or lower the key of a song playing in Chrome while keeping the original tempo. Try the pitch slider and learn how to use it on your own track." />
+    <meta property="og:url" content="https://pitch-changer.com/pitch-changer-extension/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://pitch-changer.com/extension.png" />
+    <script>
+      (function() {
+        var root = document.documentElement;
+        var hasManualDark = root.classList.contains("dark");
+
+        if (typeof window.matchMedia !== "function") {
+          return;
+        }
+
+        var mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+        function applyTheme(isDark) {
+          if (hasManualDark) {
+            root.classList.add("dark");
+            return;
+          }
+
+          root.classList.toggle("dark", isDark);
+        }
+
+        applyTheme(mediaQuery.matches);
+
+        function handleThemeChange(event) {
+          applyTheme(event.matches);
+        }
+
+        if (typeof mediaQuery.addEventListener === "function") {
+          mediaQuery.addEventListener("change", handleThemeChange);
+        } else if (typeof mediaQuery.addListener === "function") {
+          mediaQuery.addListener(handleThemeChange);
+        }
+      })();
+    </script>
+    <link rel="icon" sizes="32x32" type="image/png" href="/icons/32.png" />
+    <link rel="icon" sizes="16x16" type="image/png" href="/icons/16.png" />
+<!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BMQN6C9B1Q"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-BMQN6C9B1Q');
+    </script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
+
+
+
+
+
+    <script type="module" src="/assets/widget/youtube-demo-cdf470e4a526f5dc.js"></script>
+    <style>      .youtube-demo {
+        --demo-border: #d1d5db;
+        --demo-panel: #fff;
+        --demo-accent: #1d4ed8;
+        --demo-extension-highlight: #e7edf5;
+        --demo-extension-size: 2.25rem;
+        --demo-extension-gap: 0.375rem;
+        --demo-track: #d1d5db;
+        --demo-thumb-size: 1.125rem;
+        padding: clamp(0.75rem, 3vw, 1.5rem);
+        border: 1px solid var(--demo-border);
+        border-radius: 1rem;
+        background: #f9fafb;
+      }
+
+      html.dark .youtube-demo {
+        --demo-border: #4b5563;
+        --demo-panel: #111827;
+        --demo-accent: #93c5fd;
+        --demo-extension-highlight: #374151;
+        --demo-track: #4b5563;
+        background: #1f2937;
+      }
+
+      .youtube-demo-intro {
+        max-width: 42em;
+        margin: 0.5rem auto 0;
+        color: #374151;
+        text-wrap: pretty;
+      }
+
+      html.dark .youtube-demo-intro { color: #e5e7eb; }
+
+      .youtube-demo:not([data-mode="demo"]) .youtube-demo-tip { display: none; }
+
+      .youtube-demo-grid {
+        display: grid;
+        align-items: start;
+        justify-items: center;
+        gap: 1.25rem;
+        margin-top: 1rem;
+      }
+
+      .youtube-demo-player,
+      .youtube-demo-sidebar {
+        width: 100%;
+        max-width: 40rem;
+        min-width: 0;
+      }
+
+      .youtube-demo-player { position: relative; }
+
+      .youtube-demo-player video {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        border-radius: 0.75rem;
+        background: #0f172a;
+      }
+
+      .youtube-demo-extension-icon {
+        display: grid;
+        place-items: center;
+        width: var(--demo-extension-size);
+        height: var(--demo-extension-size);
+        margin-inline-start: auto;
+        margin-bottom: var(--demo-extension-gap);
+        border: 1px solid var(--demo-border);
+        border-radius: 50%;
+        background: var(--demo-panel);
+        cursor: pointer;
+      }
+
+      .youtube-demo-extension-icon:hover,
+      .youtube-demo-extension-icon[aria-expanded="true"] {
+        background: var(--demo-extension-highlight);
+      }
+
+      .youtube-demo-popup {
+        padding: 0.875rem 1rem;
+        border: 1px solid var(--demo-border);
+        border-radius: 0.75rem;
+        background: var(--demo-panel);
+        box-shadow: 0 3px 8px rgb(15 23 42 / 8%);
+      }
+
+      .youtube-demo-popup label {
+        display: block;
+        text-align: left;
+        font-size: 0.875rem;
+      }
+
+      .youtube-demo-popup input[type="range"] {
+        appearance: none;
+        display: block;
+        width: 100%;
+        height: 2rem;
+        margin: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .youtube-demo-popup input::-webkit-slider-runnable-track {
+        height: 0.625rem;
+        border-radius: 999px;
+        background: var(--demo-track);
+      }
+
+      .youtube-demo-popup input::-moz-range-track {
+        height: 0.625rem;
+        border-radius: 999px;
+        background: var(--demo-track);
+      }
+
+      .youtube-demo-popup input::-webkit-slider-thumb {
+        appearance: none;
+        width: var(--demo-thumb-size);
+        height: var(--demo-thumb-size);
+        margin-top: -0.25rem;
+        border-radius: 50%;
+        background: var(--demo-accent);
+      }
+
+      .youtube-demo-popup input::-moz-range-thumb {
+        width: var(--demo-thumb-size);
+        height: var(--demo-thumb-size);
+        border: 0;
+        border-radius: 50%;
+        background: var(--demo-accent);
+      }
+
+      .youtube-demo-readout {
+        position: relative;
+        min-height: 1.25rem;
+        margin-inline: calc(var(--demo-thumb-size) / 2);
+        font-size: 0.875rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .youtube-demo-readout output {
+        position: absolute;
+        inset-inline-start: 50%;
+        transform: translateX(-50%);
+      }
+
+      .youtube-demo-reset {
+        min-height: 2rem;
+        margin-top: 0.5rem;
+        padding: 0.25rem 0.625rem;
+        border: 1px solid var(--demo-accent);
+        border-radius: 0.5rem;
+        color: var(--demo-accent);
+        font-size: 0.875rem;
+        cursor: pointer;
+      }
+
+      .youtube-demo-reset:hover {
+        color: var(--demo-panel);
+        background: var(--demo-accent);
+      }
+
+      .youtube-demo-play {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        border: 0;
+        border-radius: 0.75rem;
+        color: #fff;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .youtube-play-symbol::before,
+      .youtube-play-symbol::after {
+        content: "";
+        grid-area: 1 / 1;
+      }
+
+      .youtube-play-symbol::before {
+        width: var(--play-width, 4.5rem);
+        height: var(--play-height, 3rem);
+        border-radius: var(--play-radius, 0.75rem);
+        background: #d5002c;
+      }
+
+      .youtube-play-symbol:hover::before { background: #b60025; }
+
+      .youtube-play-symbol::after {
+        width: var(--play-glyph-width, 1.125rem);
+        height: var(--play-glyph-height, 1.25rem);
+        margin-left: 0.1875rem;
+        background: currentColor;
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
+      }
+
+      .youtube-demo-play[data-playing] {
+        grid-template: 1fr 2.75rem / 2.75rem 1fr;
+        padding: 0.5rem;
+      }
+
+      .youtube-demo-play[data-playing]::before,
+      .youtube-demo-play[data-playing]::after {
+        grid-area: 2 / 1;
+      }
+
+      .youtube-demo-play[data-playing]::before {
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 0.5rem;
+        background: rgb(15 23 42 / 88%);
+      }
+
+      .youtube-demo-play[data-playing]:hover::before { background: #0f172a; }
+
+      .youtube-demo-play[data-playing]::after {
+        width: 0.875rem;
+        height: 1rem;
+        margin: 0;
+        clip-path: none;
+        background: linear-gradient(to right, currentColor 35%, transparent 35% 65%, currentColor 65%);
+      }
+
+      .youtube-demo-message:not(:empty) { margin: 0.75rem auto 0; }
+
+      .youtube-demo-panel:not([hidden]) + .youtube-demo-action { margin-top: 0.75rem; }
+
+      .youtube-demo-action a { width: 100%; }
+
+      .youtube-demo[data-mode="extension"] {
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 1rem;
+        min-height: 12rem;
+      }
+
+      .youtube-installed-check { display: none; }
+
+      .youtube-demo[data-mode="extension"] #youtube-demo-title,
+      [data-youtube-install-step][data-installed] .youtube-guide-step-title { color: #15803d; }
+
+      html.dark .youtube-demo[data-mode="extension"] #youtube-demo-title,
+      html.dark [data-youtube-install-step][data-installed] .youtube-guide-step-title { color: #4ade80; }
+
+      .youtube-demo[data-mode="extension"] .youtube-installed-check,
+      [data-youtube-install-step][data-installed] .youtube-installed-check {
+        display: inline-grid;
+        flex: none;
+        place-items: center;
+        vertical-align: 0.2em;
+        width: 1.167em;
+        height: 1.167em;
+        border: 0.084em solid currentColor;
+        border-radius: 50%;
+      }
+
+      .youtube-installed-check::before {
+        content: "";
+        width: 0.5em;
+        height: 0.292em;
+        border-bottom: 0.084em solid currentColor;
+        border-left: 0.084em solid currentColor;
+        transform: translateY(-0.042em) rotate(-45deg);
+      }
+
+      .youtube-demo :focus-visible {
+        outline: 3px solid #3b82f6;
+        outline-offset: 3px;
+      }
+
+      .youtube-demo .youtube-demo-play:focus-visible { outline-color: #fff; }
+
+      .youtube-demo [hidden] { display: none; }
+
+      @media (min-width: 48rem) {
+        .youtube-demo-grid {
+          grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.5fr);
+        }
+
+        .youtube-demo-player { max-width: none; }
+
+        .youtube-demo[data-mode="demo"] .youtube-demo-player {
+          margin-top: calc(var(--demo-extension-size) + var(--demo-extension-gap));
+        }
+      }
+</style>
+
+
+
+    <link rel="canonical" href="https://pitch-changer.com/pitch-changer-extension/" />
+<link rel="alternate" hreflang="en" href="https://pitch-changer.com/pitch-changer-extension/" />
+<link rel="alternate" hreflang="x-default" href="https://pitch-changer.com/pitch-changer-extension/" />
+<style>
+      .site-topbar-shell {
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .site-topbar {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 2rem;
+        max-width: 80rem;
+        margin: 0 auto;
+        padding: 1.25rem 3rem;
+      }
+
+      .site-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        font-size: 1.25rem;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        white-space: nowrap;
+      }
+
+      .site-navigation {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .site-navigation a {
+        padding: 0.625rem 1rem;
+        border-radius: 0.5rem;
+        color: #4b5563;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .site-navigation a:hover,
+      .site-navigation a[aria-current="page"] {
+        background: #eff6ff;
+        color: #1d4ed8;
+      }
+
+      .site-brand:focus-visible,
+      .site-navigation a:focus-visible {
+        outline: 3px solid #3b82f6;
+        outline-offset: 3px;
+      }
+
+      .site-topbar .locale-switcher-menu {
+        right: 0;
+        left: auto;
+      }
+
+      html.dark .site-topbar-shell {
+        border-color: #374151;
+      }
+
+      html.dark .site-navigation a {
+        color: #d1d5db;
+      }
+
+      html.dark .site-navigation a:hover,
+      html.dark .site-navigation a[aria-current="page"] {
+        background: #1e3a8a;
+        color: #dbeafe;
+      }
+
+      @media (max-width: 1099px) {
+        .site-topbar {
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 1rem;
+          padding: 1rem;
+        }
+
+        .site-navigation {
+          grid-column: 1 / -1;
+          grid-row: 2;
+          gap: 0.25rem;
+        }
+
+        .site-navigation a {
+          display: grid;
+          place-items: center;
+          flex: 1 1 auto;
+          min-width: 0;
+          padding-inline: 0.125rem;
+          font-size: 0.875rem;
+          text-align: center;
+          white-space: normal;
+        }
+
+        .site-topbar-locale {
+          grid-column: 2;
+          grid-row: 1;
+        }
+      }
+
+      @media (max-width: 479px) {
+        .site-navigation {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      .locale-switcher {
+        position: relative;
+        display: inline-flex;
+      }
+
+      .hero-topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+      }
+
+      .hero-topbar-spacer {
+        display: none;
+      }
+
+      .hero-topbar-update {
+        max-width: 100%;
+      }
+
+      .hero-topbar-switcher {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .locale-switcher summary {
+        list-style: none;
+      }
+
+      .locale-switcher summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .locale-switcher-menu {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 0.5rem);
+        z-index: 20;
+        min-width: 13rem;
+        border: 1px solid #d1d5db;
+        border-radius: 1.5rem;
+        background: #fff;
+        padding: 0.5rem;
+        box-shadow: 0 18px 60px rgba(15, 23, 42, 0.16);
+      }
+
+      .locale-switcher-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        border-radius: 1rem;
+        padding: 0.75rem 1rem;
+        color: #111827;
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .locale-switcher-link:hover,
+      .locale-switcher-link:focus-visible {
+        background: #eff6ff;
+        color: #1d4ed8;
+        outline: none;
+      }
+
+      .locale-switcher-link[aria-current="true"] {
+        background: #dbeafe;
+        color: #1d4ed8;
+      }
+
+      .locale-switcher-abbr {
+        color: #6b7280;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      html.dark .locale-switcher-menu {
+        border-color: #374151;
+        background: #111827;
+        box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+      }
+
+      html.dark .locale-switcher-link {
+        color: #f3f4f6;
+      }
+
+      html.dark .locale-switcher-link:hover,
+      html.dark .locale-switcher-link:focus-visible {
+        background: #1f2937;
+        color: #93c5fd;
+      }
+
+      html.dark .locale-switcher-link[aria-current="true"] {
+        background: #1e3a8a;
+        color: #dbeafe;
+      }
+
+      html.dark .locale-switcher-abbr {
+        color: #9ca3af;
+      }
+
+      @media (max-width: 640px) {
+        .locale-switcher-menu {
+          right: auto;
+          left: 0;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .hero-topbar {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        }
+
+        .hero-topbar-spacer {
+          display: block;
+        }
+
+        .hero-topbar-update {
+          justify-self: center;
+        }
+
+        .hero-topbar-switcher {
+          justify-self: end;
+          width: auto;
+        }
+      }
+    </style>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": "https://pitch-changer.com/pitch-changer-extension/#webpage",
+        "url": "https://pitch-changer.com/pitch-changer-extension/",
+        "name": "Pitch Changer Extension",
+        "description": "Raise or lower the key of a song playing in Chrome while keeping the original tempo. Try the pitch slider and learn how to use it on your own track.",
+        "inLanguage": "en"
+      }
+    </script>
+
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": "https://pitch-changer.com/pitch-changer-extension/#faq",
+      "url": "https://pitch-changer.com/pitch-changer-extension/",
+      "inLanguage": "en",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "Why isn’t the pitch changing after I installed the extension?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Refresh the tab where the track was already open and start it again. If Pitch Changer offers Refresh the Tab, you can use that button."
+        }
+      },{
+        "@type": "Question",
+        "name": "Can I adjust the pitch by less than a semitone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In the extension, open Advanced Settings and use Fine Tuning (cents). One semitone is 100 cents."
+        }
+      },{
+        "@type": "Question",
+        "name": "Can I save the shifted track?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The extension changes what you hear during playback. If you have the audio file, use Pitch Changer Online to save a shifted copy."
+        }
+      }]
+    }
+  </script>
+
+
+  </head>
+  <body class="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100">
+
+<div class="site-topbar-shell" data-ui-review="site-topbar">
+  <div class="site-topbar">
+    <a class="site-brand" href="/">
+      <img src="/icons/128.png" width="32" height="32" alt="" />
+      Pitch Changer
+    </a>
+    <nav class="site-navigation" aria-label="Main navigation">
+<a href="/">For songs</a>
+<a href="/voice-pitch-changer/">For voices</a>
+<a href="/video-pitch-changer/">For videos</a>
+<a href="/youtube-pitch-changer/">For YouTube</a>
+<a href="/pitch-changer-extension/" aria-current="page">Extension</a>
+<a href="/transposition-of-chords/">For chords</a>
+</nav>
+
+  </div>
+</div>
+
+
+
+<main>
+  <header class="py-8 px-4 mx-auto max-w-screen-xl lg:py-12" data-ui-review="task-hero">
+    <div class="mt-6 text-center">
+      <h1 id="task-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none text-gray-900 dark:text-white md:text-5xl lg:text-6xl">Pitch Changer Extension</h1>
+
+      <p class="mb-6 text-xl">Raise or lower the key of a song as it plays. The tempo stays the same.</p>
+
+
+      <section class="youtube-demo" data-ui-review="youtube-demo" data-youtube-demo aria-labelledby="youtube-demo-title"
+  data-worklet="/assets/widget/worklet-d9e763dfcfac0076.js"
+  data-semitone="VALUE semitone" data-semitones="VALUE semitones"
+  data-loading="Getting the sample ready…" data-processor-error="The pitch control couldn’t start. You can still play the original sample."
+  data-video-error="The sample couldn’t load. Reload the page to try again." data-installed-title="Extension is installed">
+  <h2 id="youtube-demo-title" class="text-3xl font-bold">
+    <span class="youtube-installed-check" aria-hidden="true"></span>
+    <span data-demo-title>Try the pitch slider</span>
+  </h2>
+  <div data-demo-content>
+    <p class="youtube-demo-intro text-xl">
+      <span class="youtube-demo-tip">Play the sample and move the slider to hear the key change.</span>
+      For your own tracks, <a class="underline" href="https://chromewebstore.google.com/detail/pitch-changer/ledkjiplmbjfmnblpkpckbahgphoajfb" target="_blank" rel="noopener">add Pitch Changer</a> in desktop Chrome.
+    </p>
+    <div class="youtube-demo-grid">
+      <div class="youtube-demo-player">
+        <video data-demo-video controls loop playsinline preload="none" width="640" height="360"
+          aria-label="Electronic music loop with an animated visualizer" poster="/assets/youtube-demo/poster.webp"
+          src="/assets/youtube-demo/sample.mp4"></video>
+        <button type="button" class="youtube-demo-play youtube-play-symbol" data-demo-play hidden
+          aria-label="Play sample" data-play="Play sample" data-pause="Pause sample"></button>
+      </div>
+      <div class="youtube-demo-sidebar">
+        <div class="youtube-demo-panel" data-demo-panel hidden>
+          <button type="button" class="youtube-demo-extension-icon" data-demo-popup-toggle
+            aria-label="Pitch Changer popup" aria-expanded="true" aria-controls="youtube-demo-popup">
+            <img src="/icons/128.png" width="34" height="34" alt="" />
+          </button>
+          <div class="youtube-demo-popup" id="youtube-demo-popup">
+            <label for="youtube-demo-pitch">Pitch Change (semitones)</label>
+            <input type="range" id="youtube-demo-pitch" min="-12" max="12" step="1" value="0"
+              aria-valuetext="0 semitones" data-demo-pitch />
+            <div class="youtube-demo-readout">
+              <output for="youtube-demo-pitch" aria-hidden="true" data-demo-value>0</output>
+            </div>
+            <button type="button" class="youtube-demo-reset" data-demo-reset>Reset</button>
+          </div>
+        </div>
+        <div class="youtube-demo-action" data-ui-review="youtube-demo-action">
+          <div data-demo-install>
+            <a
+  href="https://chromewebstore.google.com/detail/pitch-changer/ledkjiplmbjfmnblpkpckbahgphoajfb"
+  target="_blank"
+  rel="noopener"
+  class="inline-flex items-center justify-center px-4 py-8 text-3xl font-medium text-center text-white rounded-lg bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300"
+>
+
+  Add to Chrome
+
+</a>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="youtube-demo-message" role="status" data-demo-status></p>
+    <noscript><p class="youtube-demo-message">Enable JavaScript to try the pitch slider.</p></noscript>
+  </div>
+  <div data-demo-installed hidden>
+    <a href="#instructions-title" class="inline-flex items-center justify-center px-8 py-8 text-3xl font-medium text-center text-white rounded-lg bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300"
+      data-demo-continue>How to shift a song</a>
+  </div>
+</section>
+
+
+    </div>
+  </header>
+
+
+  <section class="py-8 px-4 mx-auto max-w-screen-xl text-left text-xl lg:py-12" aria-labelledby="instructions-title">
+    <h2 id="instructions-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-900 dark:text-white">How to change pitch in a Chrome tab</h2>
+
+    <ol class="mb-4 list-decimal list-inside space-y-4">
+<li>Choose <strong>Add to Chrome</strong> in the Chrome Web Store and confirm with <strong>Add extension</strong>.</li>
+<li>Open the track you want to practice with and start playback. Keep that tab active while you adjust the pitch.</li>
+<li>Open <strong>Pitch Changer</strong> from the toolbar. If you don’t see it, look in Chrome’s <strong>Extensions</strong> menu.</li>
+<li>Move <strong>Pitch Change (semitones)</strong> left to lower the key or right to raise it. Select <strong>Reset</strong> to return to the original key.</li>
+</ol>
+  </section>
+
+
+  <section class="py-8 px-4 mx-auto max-w-screen-xl text-left text-xl lg:py-12" aria-labelledby="example-title">
+    <h2 id="example-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-900 dark:text-white">Play along in D</h2>
+    <p>If your backing track is in E and your band plays it in D, set the pitch to <strong>−2</strong> semitones. Play your first chord against the shifted track to check the match.</p>
+  </section>
+
+  <section class="py-8 px-4 mx-auto max-w-screen-xl text-left text-xl lg:py-12" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-900 dark:text-white">Frequently asked questions</h2>
+<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Why isn’t the pitch changing after I installed the extension?</h3>
+<p class="mb-4">Refresh the tab where the track was already open and start it again. If Pitch Changer offers Refresh the Tab, you can use that button.</p>
+<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Can I adjust the pitch by less than a semitone?</h3>
+<p class="mb-4">In the extension, open <strong>Advanced Settings</strong> and use <strong>Fine Tuning (cents)</strong>. One semitone is 100 cents.</p>
+<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Can I save the shifted track?</h3>
+<p class="mb-4">The extension changes what you hear during playback. If you have the audio file, use <a class="underline" href="/#online">Pitch Changer Online</a> to save a shifted copy.</p>
+</section>
+</main>
+
+
+<footer class="w-full max-w-screen-xl mx-auto p-4 md:py-8">
+  <div class="sm:flex sm:items-center sm:justify-between">
+    <div class="flex items-center mb-4 sm:mb-0 space-x-3 rtl:space-x-reverse">
+      <div class="block text-sm text-gray-500 dark:text-gray-400 sm:text-center">
+        <nobr>© 2024–<script>document.write(new Date().getFullYear())</script>
+          <a href="https://extensions.ee/" class="underline">extensions.ee</a>.
+        </nobr>
+        <nobr>Contact: info@extensions.ee.</nobr>
+        <nobr>Payments and refunds:
+          <a href="https://paddle.net/" class="underline">Paddle</a>,
+          <a href="https://support.apple.com/billing" class="underline">Apple</a>.
+        </nobr>
+      </div>
+    </div>
+    <ul class="flex flex-wrap items-center mb-6 text-sm font-medium text-gray-500 dark:text-gray-400 sm:mb-0">
+      <li><a href="/terms-and-conditions.html" class="hover:underline me-4 md:me-6">Terms and Conditions</a></li>
+      <li><a href="/refund-policy.html" class="hover:underline me-4 md:me-6">Refund Policy</a></li>
+      <li><a href="/privacy-policy.html" class="hover:underline me-4 md:me-6">Privacy Policy</a></li>
+    </ul>
+  </div>
+  <hr class="my-6 border-gray-200 dark:border-gray-700 sm:mx-auto lg:my-8" />
+  <div class="block text-sm text-gray-500 dark:text-gray-400 sm:text-left">
+<p class="mb-4">Purchases made through our website are processed by our online reseller Paddle.com, which is the Merchant of Record for these orders. Paddle provides customer service for website orders and handles returns, billing and applicable taxes.</p>
+<p class="mb-4">Purchases made through the App Store are processed directly by Apple, which acts as the Merchant of Record for App Store orders. Apple manages billing, receipts, taxes, refunds and all related customer service inquiries for App Store purchases.</p>
+<p class="mb-4">If you are unsure where you purchased, please check your order confirmation email or receipt sent by Paddle or Apple.</p>
+<p>
+      Third-party trademarks and components are listed on the
+      <a href="https://extensions.ee/acknowledgements.html?from=pitch-changer.com" class="underline">Acknowledgements</a>
+      page.
+    </p>
+  </div>
+</footer>
+
+    <script>
+      (function() {
+        var localeLinks = document.querySelectorAll("[data-locale-link]");
+        var currentSearch = window.location.search || "";
+        var currentHash = window.location.hash || "";
+
+        function updateSectionLinks() {
+          currentHash = window.location.hash || "";
+
+          localeLinks.forEach(function(link) {
+            var targetPath = link.getAttribute("href").split(/[?#]/)[0];
+            link.href = targetPath + currentSearch + currentHash;
+          });
+        }
+
+        updateSectionLinks();
+        window.addEventListener("hashchange", updateSectionLinks);
+
+        localeLinks.forEach(function(link) {
+          var localeCode = link.getAttribute("data-locale-code");
+
+          link.addEventListener("click", function() {
+            if (!localeCode) return;
+
+            try {
+              window.localStorage.setItem("preferred_locale", localeCode);
+            } catch (error) {
+            }
+          });
+        });
+
+        var source = (new URLSearchParams(window.location.search)).get("utm_source");
+        if (source) {
+          document.querySelectorAll("a").forEach(function(link) {
+            if (link.href.startsWith("https://chromewebstore.google.com/")) {
+              link.href += "?utm_source=" + encodeURIComponent(source);
+            } else if (link.href.startsWith("https://apps.apple.com/")) {
+              link.href += "?ct=" + encodeURIComponent(source);
+            }
+          });
+        }
+
+        
+
+        document.addEventListener("click", function(event) {
+          document.querySelectorAll("[data-locale-switcher]").forEach(function(details) {
+            if (!details.contains(event.target)) {
+              details.removeAttribute("open");
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

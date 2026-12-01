@@ -138,7 +138,7 @@
         color: #dbeafe;
       }
 
-      @media (max-width: 959px) {
+      @media (max-width: 1099px) {
         .site-topbar {
           grid-template-columns: minmax(0, 1fr) auto;
           gap: 1rem;
@@ -165,6 +165,13 @@
         .site-topbar-locale {
           grid-column: 2;
           grid-row: 1;
+        }
+      }
+
+      @media (max-width: 479px) {
+        .site-navigation {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
         }
       }
 
@@ -362,6 +369,7 @@
 <a href="/voice-pitch-changer/">For voices</a>
 <a href="/video-pitch-changer/">For videos</a>
 <a href="/youtube-pitch-changer/">For YouTube</a>
+<a href="/pitch-changer-extension/">Extension</a>
 <a href="/transposition-of-chords/" aria-current="page">For chords</a>
 </nav>
 
@@ -374,6 +382,7 @@
   <header class="py-8 px-4 mx-auto max-w-screen-xl lg:py-12" data-ui-review="task-hero">
     <div class="mt-6 text-center">
       <h1 id="task-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none text-gray-900 dark:text-white md:text-5xl lg:text-6xl">Transposition of chords</h1>
+
 
       <section class="pitch-widget chord-widget" data-chord-widget data-ui-review="chord-widget" aria-labelledby="task-title"
   data-pitch-value="VALUE semitones" data-copied="Copied to clipboard." data-copy-failed="The result is selected for manual copying.">

@@ -10,6 +10,7 @@ This reference covers the available Pitch Changer pages in this language and kee
 - [Voice pitch changer](https://pitch-changer.com/voice-pitch-changer/): Raise or lower a spoken or sung recording, adjust the formants separately, and save a WAV at the original timing.
 - [Video pitch changer](https://pitch-changer.com/video-pitch-changer/): Watch a video file while raising or lowering its audio without changing the tempo, then save the shifted audio for rehearsal.
 - [YouTube pitch changer](https://pitch-changer.com/youtube-pitch-changer/): Try a sample video in a different key, then use Pitch Changer Extension to change the pitch of songs on YouTube at the original tempo.
+- [Pitch Changer Extension](https://pitch-changer.com/pitch-changer-extension/): Try the pitch slider on a sample, then use the extension to raise or lower the key of a song playing in a Chrome tab at the original tempo.
 - [Transposition of chords](https://pitch-changer.com/transposition-of-chords/): Paste a chord chart, shift it up or down in semitones, and copy the result for rehearsal.
 
 
