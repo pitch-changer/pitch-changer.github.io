@@ -984,17 +984,24 @@
         }
       },{
         "@type": "Question",
-        "name": "What's the difference between Pitch Changer Extension and Pitch Changer App?",
+        "name": "Do I need an internet connection to use the extension?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Pitch Changer Extension is a browser extension that changes the key of songs directly on websites like YouTube and other audio or video platforms. Pitch Changer App is a standalone iPhone, iPad and Mac app that works offline with your own audio files and can batch process multiple tracks at once."
+          "text": "You’ll typically need an internet connection to play tracks from a website while using Pitch Changer."
         }
       },{
         "@type": "Question",
-        "name": "Do I need an internet connection to use Pitch Changer?",
+        "name": "Is there a free trial? How does pricing work?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The Pitch Changer extension runs in your browser and is designed for online content, so you will typically use it while connected to the internet. The iPhone, iPad and Mac app works fully offline with local audio files, so once it is installed you can use it without an active connection."
+          "text": "You can start a free trial without a card. After the trial, you can choose a weekly or yearly subscription or a one-time purchase. Paddle handles payments."
+        }
+      },{
+        "@type": "Question",
+        "name": "How do I cancel my subscription?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Select Manage Subscription in the extension and follow the instructions there."
         }
       },{
         "@type": "Question",
@@ -1009,20 +1016,6 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "If you want to slow down or speed up music on a website while it is already playing, use BPM Changer."
-        }
-      },{
-        "@type": "Question",
-        "name": "Is there a free trial? How does pricing work?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Both the extension and the iPhone, iPad and Mac app include a free trial period with no card required. After the trial, Pitch Changer Extension offers weekly, yearly and one-time purchase options, and Pitch Changer App offers weekly and yearly subscriptions. All payments are handled securely through Paddle for the extension or Apple for the app."
-        }
-      },{
-        "@type": "Question",
-        "name": "How do I cancel my subscription?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Click the Manage Subscription button inside the app or extension and follow the instructions there. The process is fully automatic, so there is no need to call or write emails."
         }
       }]
     }
@@ -1076,12 +1069,12 @@
 
       <ul class="youtube-demo-samples" role="list">
 <li class="youtube-demo-sample" data-demo-player>
-          <span class="youtube-demo-native-label">Solo piano</span>
-          <audio controls loop preload="none" aria-label="Solo piano"
-            src="/assets/youtube-demo/piano.mp3"></audio>
+          <span class="youtube-demo-native-label">Nylon guitar</span>
+          <audio controls loop preload="none" aria-label="Nylon guitar"
+            src="/assets/youtube-demo/nylon-guitar.mp3"></audio>
           <button type="button" class="youtube-demo-sample-button youtube-play-symbol" hidden
-            aria-label="Play Solo piano" data-play="Play Solo piano" data-pause="Pause Solo piano">
-            <span>Solo piano</span>
+            aria-label="Play Nylon guitar" data-play="Play Nylon guitar" data-pause="Pause Nylon guitar">
+            <span>Nylon guitar</span>
           </button>
         </li>
 <li class="youtube-demo-sample" data-demo-player>
@@ -1094,12 +1087,12 @@
           </button>
         </li>
 <li class="youtube-demo-sample" data-demo-player>
-          <span class="youtube-demo-native-label">Chiptune</span>
-          <audio controls loop preload="none" aria-label="Chiptune"
-            src="/assets/youtube-demo/chiptune.mp3"></audio>
+          <span class="youtube-demo-native-label">Bass groove</span>
+          <audio controls loop preload="none" aria-label="Bass groove"
+            src="/assets/youtube-demo/bass-groove.mp3"></audio>
           <button type="button" class="youtube-demo-sample-button youtube-play-symbol" hidden
-            aria-label="Play Chiptune" data-play="Play Chiptune" data-pause="Pause Chiptune">
-            <span>Chiptune</span>
+            aria-label="Play Bass groove" data-play="Play Bass groove" data-pause="Pause Bass groove">
+            <span>Bass groove</span>
           </button>
         </li>
 </ul>
@@ -1176,11 +1169,11 @@
       <a class="youtube-guide-art youtube-guide-store" href="https://chromewebstore.google.com/detail/pitch-changer/ledkjiplmbjfmnblpkpckbahgphoajfb" target="_blank" rel="noopener"
         aria-label="Add Pitch Changer to your browser">
         <span class="youtube-guide-store-button">
-          <span>Get</span>
+          <span data-youtube-chrome-label="Add to Chrome">Get</span>
           <img src="/assets/youtube-walkthrough/cursor.svg" width="80" height="80" alt="" loading="lazy" />
         </span>
       </a>
-      <p class="youtube-guide-caption">Open the <a class="underline" href="https://chromewebstore.google.com/detail/pitch-changer/ledkjiplmbjfmnblpkpckbahgphoajfb" target="_blank" rel="noopener">extension listing</a>, choose the install button, then confirm with <strong>Add extension</strong>.</p>
+      <p class="youtube-guide-caption">On the <a class="underline" href="https://chromewebstore.google.com/detail/pitch-changer/ledkjiplmbjfmnblpkpckbahgphoajfb" target="_blank" rel="noopener">extension listing</a>, select <strong><span data-youtube-chrome-label="Add to Chrome">Get</span></strong>, then <strong>Add extension</strong>.</p>
     </li>
     <li>
       <h3 class="youtube-guide-step-title"><span class="youtube-guide-number" aria-hidden="true">2.</span>Open a music website</h3>
@@ -1230,13 +1223,22 @@
   </ol>
 </section>
 
+<script>
+  (() => {
+    const isChrome = navigator.userAgentData?.brands?.some(({ brand }) => brand === 'Google Chrome')
+      || /\bCriOS\//.test(navigator.userAgent);
+    if (!isChrome) return;
+
+    document.querySelectorAll('[data-youtube-chrome-label]').forEach((label) => {
+      label.textContent = label.dataset.youtubeChromeLabel;
+    });
+  })();
+</script>
 
 
 
-  <section class="py-8 px-4 mx-auto max-w-screen-xl text-left text-xl lg:py-12" aria-labelledby="example-title">
-    <h2 id="example-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-900 dark:text-white">Play along in D</h2>
-    <p>If your backing track is in E and your band plays it in D, set the pitch to <strong>−2</strong> semitones. Play your first chord against the shifted track to check the match.</p>
-  </section>
+
+
 
 
   <section class="py-8 px-4 mx-auto max-w-screen-xl text-center lg:py-16 lg:px-12" id="reviews">
@@ -1358,24 +1360,18 @@
 <p class="mb-4">In the extension, open <strong>Advanced Settings</strong> and use <strong>Fine Tuning (cents)</strong>. One semitone is 100 cents.</p>
 <h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Can I save the shifted track?</h3>
 <p class="mb-4">The extension changes what you hear during playback. If you have the audio file, use <a class="underline" href="/#online">Pitch Changer Online</a> to save a shifted copy.</p>
-<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">What's the difference between Pitch Changer Extension and Pitch Changer App?</h3>
-<p class="mb-4">Pitch Changer Extension is a browser extension that changes the key of songs directly on websites like YouTube and other audio or video platforms.</p>
-<p class="mb-4">Pitch Changer App is a standalone iPhone, iPad and Mac app that works offline with your own audio files and can batch process multiple tracks at once.</p>
-<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Do I need an internet connection to use Pitch Changer?</h3>
-<p class="mb-4">The Pitch Changer extension runs in your browser and is designed for online content, so you will typically use it while connected to the internet.</p>
-<p class="mb-4">The iPhone, iPad and Mac app works fully offline with local audio files, so once it is installed you can use it without an active connection.</p>
+<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Do I need an internet connection to use the extension?</h3>
+<p class="mb-4">You’ll typically need an internet connection to play tracks from a website while using Pitch Changer.</p>
+<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Is there a free trial? How does pricing work?</h3>
+<p class="mb-4">You can start a free trial without a card.</p>
+<p class="mb-4">After the trial, you can choose a weekly or yearly subscription or a one-time purchase. Paddle handles payments.</p>
+<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">How do I cancel my subscription?</h3>
+<p class="mb-4">Select Manage Subscription in the extension and follow the instructions there.</p>
 <h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Will changing pitch affect audio quality?</h3>
 <p class="mb-4">Pitch Changer is designed to preserve audio quality while you adjust the key. Our users regularly say the pitch shift quality is excellent.</p>
 <p class="mb-4">As with any digital pitch shifting, very extreme changes may sound less natural, but in most cases the result stays clean and musical.</p>
 <h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">How can I change the tempo of a song?</h3>
-<p class="mb-4">If you want to slow down or speed up music on a website while it is already playing, use <a href="https://chromewebstore.google.com/detail/bpm-changer/klddneocmcmoacnnemmelgeilnedcpjj" class="underline">BPM Changer</a>.</p><h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Is there a free trial? How does pricing work?</h3>
-<p class="mb-4">Both the extension and the iPhone, iPad and Mac app include a free trial period with no card required.</p>
-<p class="mb-4">After the trial, Pitch Changer Extension offers weekly, yearly and one-time purchase options, and Pitch Changer App offers weekly and yearly subscriptions.</p>
-<p class="mb-4">All payments are handled securely through Paddle for the extension or Apple for the app.</p>
-<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">How do I cancel my subscription?</h3>
-<p class="mb-4">Click the Manage Subscription button inside the app or extension and follow the instructions there.</p>
-<p class="mb-4">The process is fully automatic, so there is no need to call or write emails.</p>
-</section>
+<p class="mb-4">If you want to slow down or speed up music on a website while it is already playing, use <a href="https://chromewebstore.google.com/detail/bpm-changer/klddneocmcmoacnnemmelgeilnedcpjj" class="underline">BPM Changer</a>.</p></section>
 </main>
 
 

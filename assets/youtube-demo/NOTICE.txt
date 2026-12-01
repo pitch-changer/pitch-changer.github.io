@@ -11,14 +11,14 @@ https://creativecommons.org/publicdomain/zero/1.0/
 The three audio-only tracks are published under CC0 1.0. The excerpts use
 short fades at the loop boundaries and playback loudness adjustments.
 
-piano.mp3 uses the first 16 seconds of “Short Piano Song Loop” by frosty ham.
-https://opengameart.org/content/short-piano-song-loop
-https://opengameart.org/sites/default/files/pianosong.ogg
+nylon-guitar.mp3 uses the first 10.286 seconds of “Etirwer” by Kistol.
+https://opengameart.org/node/20642
+https://opengameart.org/sites/default/files/Etirwer%20%28Looped%29_0.ogg
 
 lofi.mp3 uses 0:08.860 to 0:21.012 of “Chill lofi inspired” by omfgdude.
 https://opengameart.org/content/chill-lofi-inspired
 https://opengameart.org/sites/default/files/ChillLofi.ogg
 
-chiptune.mp3 uses the first 12.8 seconds of “Confrontation” by tapatilorenzo.
-https://opengameart.org/content/four-original-midi-loops
-https://opengameart.org/sites/default/files/12_confrontation.mp3
+bass-groove.mp3 uses the first 10.667 seconds of “Bass Loop V2” by burabotti.
+https://opengameart.org/content/bass-loop-v2
+https://opengameart.org/sites/default/files/bass_2_loop.ogg
