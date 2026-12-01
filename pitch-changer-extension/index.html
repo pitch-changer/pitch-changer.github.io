@@ -4,9 +4,9 @@
     <title>Pitch Changer Extension: Easy Pitch Shifter Online and Offline</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Raise or lower the key of a song playing in Chrome while keeping the original tempo. Try the pitch slider and learn how to use it on your own track." />
+    <meta name="description" content="Raise or lower the key of a song playing on a website while keeping the original tempo. Try the demo and learn how to use Pitch Changer on your own track." />
     <meta property="og:title" content="Pitch Changer Extension: Easy Pitch Shifter Online and Offline" />
-    <meta property="og:description" content="Raise or lower the key of a song playing in Chrome while keeping the original tempo. Try the pitch slider and learn how to use it on your own track." />
+    <meta property="og:description" content="Raise or lower the key of a song playing on a website while keeping the original tempo. Try the demo and learn how to use Pitch Changer on your own track." />
     <meta property="og:url" content="https://pitch-changer.com/pitch-changer-extension/" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://pitch-changer.com/extension.png" />
@@ -60,7 +60,7 @@
 
 
 
-    <script type="module" src="/assets/widget/youtube-demo-cdf470e4a526f5dc.js"></script>
+    <script type="module" src="/assets/widget/youtube-demo-c75aab0815f6c64a.js"></script>
     <style>      .youtube-demo {
         --demo-border: #d1d5db;
         --demo-panel: #fff;
@@ -105,6 +105,7 @@
       }
 
       .youtube-demo-player,
+      .youtube-demo-samples,
       .youtube-demo-sidebar {
         width: 100%;
         max-width: 40rem;
@@ -121,6 +122,64 @@
         border-radius: 0.75rem;
         background: #0f172a;
       }
+
+      .youtube-demo-samples {
+        display: grid;
+        gap: 0.5rem;
+        padding: 0;
+        list-style: none;
+      }
+
+      .youtube-demo-sample {
+        border: 1px solid var(--demo-border);
+        border-radius: 0.625rem;
+        background: var(--demo-panel);
+      }
+
+      .youtube-demo-native-label {
+        display: block;
+        padding: 0.5rem 0.625rem 0;
+        text-align: left;
+      }
+
+      .youtube-demo-sample audio {
+        display: block;
+        width: 100%;
+        padding: 0.375rem;
+      }
+
+      .youtube-demo[data-mode="demo"] .youtube-demo-sample :is(audio, .youtube-demo-native-label) { display: none; }
+
+      .youtube-demo-sample-button {
+        --play-width: 2rem;
+        --play-height: 2rem;
+        --play-radius: 0.375rem;
+        --play-glyph-width: 0.625rem;
+        --play-glyph-height: 0.75rem;
+        display: grid;
+        grid-template-columns: 2rem minmax(0, 1fr);
+        align-items: center;
+        justify-items: center;
+        gap: 0.75rem;
+        width: 100%;
+        min-height: 2.75rem;
+        padding: 0.375rem 0.625rem;
+        border-radius: inherit;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .youtube-demo-sample-button span {
+        grid-area: 1 / 2;
+        justify-self: start;
+        color: #111827;
+        text-align: left;
+        font-weight: 600;
+      }
+
+      html.dark .youtube-demo-sample-button span { color: #e5e7eb; }
+
+      .youtube-demo-sample-button:is(:hover, [data-playing]) { background: var(--demo-extension-highlight); }
 
       .youtube-demo-extension-icon {
         display: grid;
@@ -236,6 +295,11 @@
         cursor: pointer;
       }
 
+      .youtube-demo-blue {
+        --play-color: #1d4ed8;
+        --play-hover: #1e40af;
+      }
+
       .youtube-play-symbol::before,
       .youtube-play-symbol::after {
         content: "";
@@ -246,10 +310,10 @@
         width: var(--play-width, 4.5rem);
         height: var(--play-height, 3rem);
         border-radius: var(--play-radius, 0.75rem);
-        background: #d5002c;
+        background: var(--play-color, #d5002c);
       }
 
-      .youtube-play-symbol:hover::before { background: #b60025; }
+      .youtube-play-symbol:hover::before { background: var(--play-hover, #b60025); }
 
       .youtube-play-symbol::after {
         width: var(--play-glyph-width, 1.125rem);
@@ -278,12 +342,16 @@
 
       .youtube-demo-play[data-playing]:hover::before { background: #0f172a; }
 
-      .youtube-demo-play[data-playing]::after {
-        width: 0.875rem;
-        height: 1rem;
+      .youtube-demo-play[data-playing]::after,
+      .youtube-demo-sample-button[data-playing]::after {
         margin: 0;
         clip-path: none;
         background: linear-gradient(to right, currentColor 35%, transparent 35% 65%, currentColor 65%);
+      }
+
+      .youtube-demo-play[data-playing]::after {
+        width: 0.875rem;
+        height: 1rem;
       }
 
       .youtube-demo-message:not(:empty) { margin: 0.75rem auto 0; }
@@ -345,12 +413,289 @@
 
         .youtube-demo-player { max-width: none; }
 
-        .youtube-demo[data-mode="demo"] .youtube-demo-player {
+        .youtube-demo-grid-with-audio .youtube-demo-samples {
+          grid-area: 1 / 1;
+          max-width: none;
+        }
+
+        .youtube-demo-grid-with-audio .youtube-demo-sidebar { grid-area: 1 / 2 / span 2; }
+
+        .youtube-demo-grid-with-audio .youtube-demo-player { grid-area: 2 / 1; }
+
+        .youtube-demo[data-mode="demo"] .youtube-demo-grid:not(.youtube-demo-grid-with-audio) .youtube-demo-player,
+        .youtube-demo[data-mode="demo"] .youtube-demo-samples {
           margin-top: calc(var(--demo-extension-size) + var(--demo-extension-gap));
         }
       }
 </style>
 
+
+    <style>      .youtube-guide { max-width: 36rem; }
+
+      .youtube-guide-steps {
+        display: grid;
+        gap: 2rem;
+        padding: 0;
+        list-style: none;
+      }
+
+      @media (min-width: 64rem) {
+        .youtube-guide { max-width: 80rem; }
+        .youtube-guide-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
+
+      .youtube-guide-step-title {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.5rem;
+        font-weight: 600;
+        line-height: 2rem;
+      }
+
+      .youtube-guide-installed-status,
+      [data-youtube-install-step][data-installed] .youtube-guide-number {
+        display: none;
+      }
+
+      [data-youtube-install-step][data-installed] .youtube-guide-installed-status { display: block; }
+
+      .youtube-guide-art {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 3 / 2;
+        min-height: 12rem;
+        margin-top: 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.5rem;
+        background: #f9fafb;
+      }
+
+      html.dark .youtube-guide-art {
+        border-color: #4b5563;
+        background: #1f2937;
+      }
+
+      a.youtube-guide-art:focus-visible {
+        outline: 3px solid #3b82f6;
+        outline-offset: 3px;
+      }
+
+      .youtube-guide-store-button {
+        position: relative;
+        transform: translate(-0.5rem, -0.75rem);
+        padding: 0.75rem 1.5rem;
+        border-radius: 999px;
+        background: #0b57d0;
+        color: #fff;
+        font: 500 1rem/1.5 Roboto, Arial, sans-serif;
+      }
+
+      .youtube-guide-store:hover .youtube-guide-store-button { background: #0842a0; }
+
+      .youtube-guide-store-button img {
+        position: absolute;
+        top: 65%;
+        left: calc(100% - 3rem);
+        width: 5rem;
+        max-width: none;
+        height: auto;
+      }
+
+      html.dark .youtube-guide-store-button img { filter: invert(1); }
+
+      .youtube-guide-play {
+        --play-width: 7.5rem;
+        --play-height: 5rem;
+        --play-radius: 1.25rem;
+        --play-glyph-width: 1.875rem;
+        --play-glyph-height: 2.125rem;
+        color: #fff;
+      }
+
+      .youtube-guide-browser { padding: 0.75rem; }
+
+      .youtube-guide-window {
+        width: min(100%, 22rem);
+        color: #111827;
+      }
+
+      .youtube-guide-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.25rem 0.375rem;
+        border: 1px solid #cdd4df;
+        border-radius: 0.625rem;
+        background: #fff;
+      }
+
+      .youtube-guide-address {
+        flex: 1;
+        height: 1.75rem;
+        border-radius: 999px;
+        background: #eaf0f8;
+      }
+
+      .youtube-guide-music {
+        overflow: hidden;
+        border: 1px solid #cdd4df;
+        border-radius: 0.625rem;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+
+      .youtube-guide-music .youtube-guide-toolbar {
+        border: 0;
+        border-radius: 0;
+      }
+
+      .youtube-guide-music .youtube-guide-address { height: 1.125rem; }
+
+      .youtube-guide-window-dots {
+        color: #64748b;
+        font-size: 0.5rem;
+        white-space: nowrap;
+      }
+
+      .youtube-guide-music-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+        align-items: center;
+        gap: clamp(0.75rem, 3vw, 1.25rem);
+        padding: clamp(0.75rem, 3vw, 1.25rem);
+      }
+
+      .youtube-guide-cover {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1;
+        border-radius: 0.375rem;
+        background: linear-gradient(145deg, #1d4ed8, #312e81);
+        color: #fff;
+        font-size: clamp(1.75rem, 4vw, 3rem);
+      }
+
+      .youtube-guide-song span { display: block; }
+
+      .youtube-guide-song-title,
+      .youtube-guide-song-subtitle,
+      .youtube-guide-song-progress {
+        border-radius: 999px;
+      }
+
+      .youtube-guide-song-title { width: 70%; height: 0.45rem; background: #e2e8f0; }
+      .youtube-guide-song-subtitle { width: 46%; height: 0.3rem; margin-top: 0.45rem; background: #94a3b8; }
+      .youtube-guide-song-progress {
+        height: 0.25rem;
+        margin-top: 0.85rem;
+        background: linear-gradient(to right, #93c5fd 36%, #475569 36%);
+      }
+
+      .youtube-guide-transport {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.7rem;
+        margin-top: 0.55rem;
+      }
+
+      .youtube-guide-transport .youtube-guide-start {
+        display: grid;
+        place-items: center;
+        width: 1.75rem;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #1d4ed8;
+      }
+
+      .youtube-guide-start::before,
+      .youtube-guide-skip {
+        width: 0.65rem;
+        height: 0.7rem;
+        background: currentColor;
+      }
+
+      .youtube-guide-start::before {
+        content: "";
+        margin-left: 0.1rem;
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
+      }
+
+      .youtube-guide-skip { clip-path: polygon(0 0, 79% 44%, 79% 0, 100% 0, 100% 100%, 79% 100%, 79% 56%, 0 100%); }
+      .youtube-guide-previous { transform: scaleX(-1); }
+
+      .youtube-guide-extension {
+        display: grid;
+        place-items: center;
+        width: 2rem;
+        height: 2rem;
+        border: 1px solid #adb5c0;
+        border-radius: 50%;
+        background: #e3e4e6;
+      }
+
+      .youtube-guide-popup {
+        --pitch-position: 58.333%;
+        position: relative;
+        margin: -0.25rem 0.375rem 0.875rem 0.625rem;
+        padding: 0.625rem 0.75rem;
+        border: 1px solid #e0e3e9;
+        background: #f6f7f8;
+        box-shadow: 0 2px 5px rgb(0 0 0 / 18%);
+        font-size: 0.875rem;
+      }
+
+      .youtube-guide-track {
+        position: relative;
+        height: 0.5rem;
+        margin-top: 0.625rem;
+        border-radius: 999px;
+        background: #cdd2d9;
+      }
+
+      .youtube-guide-track::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: var(--pitch-position);
+        width: 1.125rem;
+        height: 1.125rem;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: #155eef;
+      }
+
+      .youtube-guide-readout {
+        position: relative;
+        height: 1.25rem;
+        margin-top: 0.375rem;
+      }
+
+      .youtube-guide-readout span {
+        position: absolute;
+        left: var(--pitch-position);
+        transform: translateX(-50%);
+      }
+
+      .youtube-guide-reset {
+        display: block;
+        width: fit-content;
+        margin-top: 0.25rem;
+        margin-inline: auto;
+        padding: 0.125rem 0.5rem;
+        border: 1px solid currentColor;
+        border-radius: 0.375rem;
+        color: #174ee7;
+        font-weight: 500;
+      }
+
+      .youtube-guide-caption {
+        margin-top: 0.75rem;
+        font-size: 1.125rem;
+        line-height: 1.5;
+      }
+</style>
 
 
     <link rel="canonical" href="https://pitch-changer.com/pitch-changer-extension/" />
@@ -603,7 +948,7 @@
         "@id": "https://pitch-changer.com/pitch-changer-extension/#webpage",
         "url": "https://pitch-changer.com/pitch-changer-extension/",
         "name": "Pitch Changer Extension",
-        "description": "Raise or lower the key of a song playing in Chrome while keeping the original tempo. Try the pitch slider and learn how to use it on your own track.",
+        "description": "Raise or lower the key of a song playing on a website while keeping the original tempo. Try the demo and learn how to use Pitch Changer on your own track.",
         "inLanguage": "en"
       }
     </script>
@@ -636,6 +981,48 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "The extension changes what you hear during playback. If you have the audio file, use Pitch Changer Online to save a shifted copy."
+        }
+      },{
+        "@type": "Question",
+        "name": "What's the difference between Pitch Changer Extension and Pitch Changer App?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pitch Changer Extension is a browser extension that changes the key of songs directly on websites like YouTube and other audio or video platforms. Pitch Changer App is a standalone iPhone, iPad and Mac app that works offline with your own audio files and can batch process multiple tracks at once."
+        }
+      },{
+        "@type": "Question",
+        "name": "Do I need an internet connection to use Pitch Changer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Pitch Changer extension runs in your browser and is designed for online content, so you will typically use it while connected to the internet. The iPhone, iPad and Mac app works fully offline with local audio files, so once it is installed you can use it without an active connection."
+        }
+      },{
+        "@type": "Question",
+        "name": "Will changing pitch affect audio quality?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pitch Changer is designed to preserve audio quality while you adjust the key. Our users regularly say the pitch shift quality is excellent. As with any digital pitch shifting, very extreme changes may sound less natural, but in most cases the result stays clean and musical."
+        }
+      },{
+        "@type": "Question",
+        "name": "How can I change the tempo of a song?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If you want to slow down or speed up music on a website while it is already playing, use BPM Changer."
+        }
+      },{
+        "@type": "Question",
+        "name": "Is there a free trial? How does pricing work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Both the extension and the iPhone, iPad and Mac app include a free trial period with no card required. After the trial, Pitch Changer Extension offers weekly, yearly and one-time purchase options, and Pitch Changer App offers weekly and yearly subscriptions. All payments are handled securely through Paddle for the extension or Apple for the app."
+        }
+      },{
+        "@type": "Question",
+        "name": "How do I cancel my subscription?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Click the Manage Subscription button inside the app or extension and follow the instructions there. The process is fully automatic, so there is no need to call or write emails."
         }
       }]
     }
@@ -670,31 +1057,53 @@
     <div class="mt-6 text-center">
       <h1 id="task-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none text-gray-900 dark:text-white md:text-5xl lg:text-6xl">Pitch Changer Extension</h1>
 
-      <p class="mb-6 text-xl">Raise or lower the key of a song as it plays. The tempo stays the same.</p>
 
-
-      <section class="youtube-demo" data-ui-review="youtube-demo" data-youtube-demo aria-labelledby="youtube-demo-title"
+      <section class="youtube-demo youtube-demo-blue" data-ui-review="youtube-demo" data-youtube-demo aria-labelledby="youtube-demo-title"
   data-worklet="/assets/widget/worklet-d9e763dfcfac0076.js"
   data-semitone="VALUE semitone" data-semitones="VALUE semitones"
   data-loading="Getting the sample ready…" data-processor-error="The pitch control couldn’t start. You can still play the original sample."
-  data-video-error="The sample couldn’t load. Reload the page to try again." data-installed-title="Extension is installed">
+  data-media-error="The sample couldn’t load. Reload the page to try again." data-installed-title="Extension is installed">
   <h2 id="youtube-demo-title" class="text-3xl font-bold">
     <span class="youtube-installed-check" aria-hidden="true"></span>
-    <span data-demo-title>Try the pitch slider</span>
+    <span data-demo-title>Try the demo</span>
   </h2>
   <div data-demo-content>
-    <p class="youtube-demo-intro text-xl">
-      <span class="youtube-demo-tip">Play the sample and move the slider to hear the key change.</span>
-      For your own tracks, <a class="underline" href="https://chromewebstore.google.com/detail/pitch-changer/ledkjiplmbjfmnblpkpckbahgphoajfb" target="_blank" rel="noopener">add Pitch Changer</a> in desktop Chrome.
+    <p class="youtube-demo-intro text-xl youtube-demo-tip">
+      <span class="youtube-demo-tip">Choose an audio track or play the video, then move the slider to hear the key change.</span>
+      
     </p>
-    <div class="youtube-demo-grid">
-      <div class="youtube-demo-player">
-        <video data-demo-video controls loop playsinline preload="none" width="640" height="360"
-          aria-label="Electronic music loop with an animated visualizer" poster="/assets/youtube-demo/poster.webp"
-          src="/assets/youtube-demo/sample.mp4"></video>
-        <button type="button" class="youtube-demo-play youtube-play-symbol" data-demo-play hidden
-          aria-label="Play sample" data-play="Play sample" data-pause="Pause sample"></button>
-      </div>
+    <div class="youtube-demo-grid youtube-demo-grid-with-audio">
+
+      <ul class="youtube-demo-samples" role="list">
+<li class="youtube-demo-sample" data-demo-player>
+          <span class="youtube-demo-native-label">Solo piano</span>
+          <audio controls loop preload="none" aria-label="Solo piano"
+            src="/assets/youtube-demo/piano.mp3"></audio>
+          <button type="button" class="youtube-demo-sample-button youtube-play-symbol" hidden
+            aria-label="Play Solo piano" data-play="Play Solo piano" data-pause="Pause Solo piano">
+            <span>Solo piano</span>
+          </button>
+        </li>
+<li class="youtube-demo-sample" data-demo-player>
+          <span class="youtube-demo-native-label">Lo-fi beat</span>
+          <audio controls loop preload="none" aria-label="Lo-fi beat"
+            src="/assets/youtube-demo/lofi.mp3"></audio>
+          <button type="button" class="youtube-demo-sample-button youtube-play-symbol" hidden
+            aria-label="Play Lo-fi beat" data-play="Play Lo-fi beat" data-pause="Pause Lo-fi beat">
+            <span>Lo-fi beat</span>
+          </button>
+        </li>
+<li class="youtube-demo-sample" data-demo-player>
+          <span class="youtube-demo-native-label">Chiptune</span>
+          <audio controls loop preload="none" aria-label="Chiptune"
+            src="/assets/youtube-demo/chiptune.mp3"></audio>
+          <button type="button" class="youtube-demo-sample-button youtube-play-symbol" hidden
+            aria-label="Play Chiptune" data-play="Play Chiptune" data-pause="Pause Chiptune">
+            <span>Chiptune</span>
+          </button>
+        </li>
+</ul>
+
       <div class="youtube-demo-sidebar">
         <div class="youtube-demo-panel" data-demo-panel hidden>
           <button type="button" class="youtube-demo-extension-icon" data-demo-popup-toggle
@@ -717,16 +1126,28 @@
   href="https://chromewebstore.google.com/detail/pitch-changer/ledkjiplmbjfmnblpkpckbahgphoajfb"
   target="_blank"
   rel="noopener"
-  class="inline-flex items-center justify-center px-4 py-8 text-3xl font-medium text-center text-white rounded-lg bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300"
+  class="inline-flex items-center justify-center px-8 py-8 text-3xl font-medium text-center text-white rounded-lg bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300"
 >
 
-  Add to Chrome
+  <div>
+    <div>Add Pitch Changer Extension</div>
+    <div class="text-xl">to your browser</div>
+  </div>
 
 </a>
 
           </div>
         </div>
       </div>
+
+      <div class="youtube-demo-player" data-demo-player>
+        <video data-demo-video controls loop playsinline preload="none" width="640" height="360"
+          aria-label="Electronic music loop with an animated visualizer" poster="/assets/youtube-demo/poster.webp"
+          src="/assets/youtube-demo/sample.mp4"></video>
+        <button type="button" class="youtube-demo-play youtube-play-symbol" data-demo-play hidden
+          aria-label="Play sample" data-play="Play sample" data-pause="Pause sample"></button>
+      </div>
+
     </div>
     <p class="youtube-demo-message" role="status" data-demo-status></p>
     <noscript><p class="youtube-demo-message">Enable JavaScript to try the pitch slider.</p></noscript>
@@ -742,16 +1163,74 @@
   </header>
 
 
-  <section class="py-8 px-4 mx-auto max-w-screen-xl text-left text-xl lg:py-12" aria-labelledby="instructions-title">
-    <h2 id="instructions-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-900 dark:text-white">How to change pitch in a Chrome tab</h2>
+  <section class="youtube-guide py-8 px-4 mx-auto text-left lg:py-12" aria-labelledby="instructions-title" data-ui-review="youtube-guide">
+  <h2 id="instructions-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-900 dark:text-white">How to change pitch on a website</h2>
+  <ol class="youtube-guide-steps" role="list">
+    <li data-youtube-install-step>
+      <h3 class="youtube-guide-step-title">
+        <span class="youtube-guide-number" aria-hidden="true">1.</span>
+        <span class="youtube-installed-check" aria-hidden="true"></span>
+        Add the extension
+        <span class="sr-only youtube-guide-installed-status">(Extension is installed)</span>
+      </h3>
+      <a class="youtube-guide-art youtube-guide-store" href="https://chromewebstore.google.com/detail/pitch-changer/ledkjiplmbjfmnblpkpckbahgphoajfb" target="_blank" rel="noopener"
+        aria-label="Add Pitch Changer to your browser">
+        <span class="youtube-guide-store-button">
+          <span>Get</span>
+          <img src="/assets/youtube-walkthrough/cursor.svg" width="80" height="80" alt="" loading="lazy" />
+        </span>
+      </a>
+      <p class="youtube-guide-caption">Open the <a class="underline" href="https://chromewebstore.google.com/detail/pitch-changer/ledkjiplmbjfmnblpkpckbahgphoajfb" target="_blank" rel="noopener">extension listing</a>, choose the install button, then confirm with <strong>Add extension</strong>.</p>
+    </li>
+    <li>
+      <h3 class="youtube-guide-step-title"><span class="youtube-guide-number" aria-hidden="true">2.</span>Open a music website</h3>
 
-    <ol class="mb-4 list-decimal list-inside space-y-4">
-<li>Choose <strong>Add to Chrome</strong> in the Chrome Web Store and confirm with <strong>Add extension</strong>.</li>
-<li>Open the track you want to practice with and start playback. Keep that tab active while you adjust the pitch.</li>
-<li>Open <strong>Pitch Changer</strong> from the toolbar. If you don’t see it, look in Chrome’s <strong>Extensions</strong> menu.</li>
-<li>Move <strong>Pitch Change (semitones)</strong> left to lower the key or right to raise it. Select <strong>Reset</strong> to return to the original key.</li>
-</ol>
-  </section>
+      <div class="youtube-guide-art youtube-guide-browser" role="img" aria-label="A music website with album art, a progress bar, and previous, play, and next controls.">
+        <div class="youtube-guide-window youtube-guide-music" aria-hidden="true">
+          <div class="youtube-guide-toolbar">
+            <span class="youtube-guide-window-dots">● ● ●</span>
+            <span class="youtube-guide-address"></span>
+          </div>
+          <div class="youtube-guide-music-body">
+            <span class="youtube-guide-cover">♫</span>
+            <div class="youtube-guide-song">
+              <span class="youtube-guide-song-title"></span>
+              <span class="youtube-guide-song-subtitle"></span>
+              <span class="youtube-guide-song-progress"></span>
+              <div class="youtube-guide-transport">
+                <span class="youtube-guide-skip youtube-guide-previous"></span>
+                <span class="youtube-guide-start"></span>
+                <span class="youtube-guide-skip"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="youtube-guide-caption">Open the track you want to practice with and press <strong>Play</strong>. Keep that tab active while you adjust the pitch.</p>
+    </li>
+    <li>
+      <h3 class="youtube-guide-step-title"><span class="youtube-guide-number" aria-hidden="true">3.</span>Change the pitch</h3>
+      <div class="youtube-guide-art youtube-guide-browser" role="img" aria-label="The Pitch Changer popup below its toolbar icon, with the slider set to plus two semitones.">
+        <div class="youtube-guide-window" aria-hidden="true">
+          <div class="youtube-guide-toolbar">
+            <span class="youtube-guide-address"></span>
+            <span class="youtube-guide-extension"><img src="/icons/128.png" width="32" height="32" alt="" loading="lazy" /></span>
+          </div>
+          <div class="youtube-guide-popup">
+            <div>Pitch Change (semitones):</div>
+            <div class="youtube-guide-track"></div>
+            <div class="youtube-guide-readout"><span>+2</span></div>
+            <span class="youtube-guide-reset">Reset</span>
+          </div>
+        </div>
+      </div>
+      <p class="youtube-guide-caption">Open Pitch Changer from the browser toolbar. Move the slider left to lower the key or right to raise it. Select <strong>Reset</strong> to return to the original key.</p>
+    </li>
+  </ol>
+</section>
+
+
 
 
   <section class="py-8 px-4 mx-auto max-w-screen-xl text-left text-xl lg:py-12" aria-labelledby="example-title">
@@ -759,14 +1238,143 @@
     <p>If your backing track is in E and your band plays it in D, set the pitch to <strong>−2</strong> semitones. Play your first chord against the shifted track to check the match.</p>
   </section>
 
+
+  <section class="py-8 px-4 mx-auto max-w-screen-xl text-center lg:py-16 lg:px-12" id="reviews">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <h2 class="mb-4 text-4xl font-extrabold tracking-tight leading-none text-gray-900 dark:text-white md:text-5xl lg:text-6xl">What our users say</h2>
+      <h3 class="mb-4 text-2xl tracking-tight leading-none text-gray-900 dark:text-gray-100 md:text-3xl lg:text-4xl">Hear from people who tried and loved Pitch Changer</h3>
+    </div>
+    <div class="grid gap-8 lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1">
+<div class="bg-white p-6 shadow dark:bg-gray-800 dark:shadow-gray-950/30">
+        <div class="flex items-center mb-4">
+          <div class="ml-4">
+            <h4 class="text-lg font-semibold text-gray-900 dark:text-white">
+              Grant Kimbell
+              <span class="text-yellow-400">★★★★★</span>
+            </h4>
+          </div>
+        </div>
+        <p class="text-gray-700 dark:text-gray-300">“I cannot recommend enough picking a random setting, not too extreme, and shuffling your playlist. It feels like hearing a song you love for the first time again in a whole different vibe. The pitch shift quality is excellent.”</p>
+      </div>
+<div class="bg-white p-6 shadow dark:bg-gray-800 dark:shadow-gray-950/30">
+        <div class="flex items-center mb-4">
+          <div class="ml-4">
+            <h4 class="text-lg font-semibold text-gray-900 dark:text-white">
+              Vadim Makarov
+              <span class="text-yellow-400">★★★★★</span>
+            </h4>
+          </div>
+        </div>
+        <p class="text-gray-700 dark:text-gray-300">“I am a vocal coach and often need to adjust song keys for students. The extension works perfectly across different websites, not just YouTube, without bugs or crashes. It is also very simple, and that is a huge advantage.”</p>
+      </div>
+<div class="bg-white p-6 shadow dark:bg-gray-800 dark:shadow-gray-950/30">
+        <div class="flex items-center mb-4">
+          <div class="ml-4">
+            <h4 class="text-lg font-semibold text-gray-900 dark:text-white">
+              Nikola Negovanovic
+              <span class="text-yellow-400">★★★★★</span>
+            </h4>
+          </div>
+        </div>
+        <p class="text-gray-700 dark:text-gray-300">“After several months of using it, I can confirm it is the best pitch changer app for Chrome. Definitely worth the price.”</p>
+      </div>
+<div class="bg-white p-6 shadow dark:bg-gray-800 dark:shadow-gray-950/30">
+        <div class="flex items-center mb-4">
+          <div class="ml-4">
+            <h4 class="text-lg font-semibold text-gray-900 dark:text-white">
+              The Real Spiro Agnew
+              <span class="text-yellow-400">★★★★★</span>
+            </h4>
+          </div>
+        </div>
+        <p class="text-gray-700 dark:text-gray-300">“Excellent, works like a dream.”</p>
+      </div>
+<div class="bg-white p-6 shadow dark:bg-gray-800 dark:shadow-gray-950/30">
+        <div class="flex items-center mb-4">
+          <div class="ml-4">
+            <h4 class="text-lg font-semibold text-gray-900 dark:text-white">
+              Ice
+              <span class="text-yellow-400">★★★★★</span>
+            </h4>
+          </div>
+        </div>
+        <p class="text-gray-700 dark:text-gray-300">“This is exactly what I expect from a browser extension.”</p>
+      </div>
+<div class="bg-white p-6 shadow dark:bg-gray-800 dark:shadow-gray-950/30">
+        <div class="flex items-center mb-4">
+          <div class="ml-4">
+            <h4 class="text-lg font-semibold text-gray-900 dark:text-white">
+              maryam seddigh
+              <span class="text-yellow-400">★★★★★</span>
+            </h4>
+          </div>
+        </div>
+        <p class="text-gray-700 dark:text-gray-300">“It is amazing. I have been looking for this for a long time.”</p>
+      </div>
+<div class="bg-white p-6 shadow dark:bg-gray-800 dark:shadow-gray-950/30">
+        <div class="flex items-center mb-4">
+          <div class="ml-4">
+            <h4 class="text-lg font-semibold text-gray-900 dark:text-white">
+              Hans Harding
+              <span class="text-yellow-400">★★★★★</span>
+            </h4>
+          </div>
+        </div>
+        <p class="text-gray-700 dark:text-gray-300">“Great tool for me as a bass player when a song needs to be played in a new key.”</p>
+      </div>
+<div class="bg-white p-6 shadow dark:bg-gray-800 dark:shadow-gray-950/30">
+        <div class="flex items-center mb-4">
+          <div class="ml-4">
+            <h4 class="text-lg font-semibold text-gray-900 dark:text-white">
+              Kieran Brown
+              <span class="text-yellow-400">★★★★★</span>
+            </h4>
+          </div>
+        </div>
+        <p class="text-gray-700 dark:text-gray-300">“There is this one YouTuber who makes really good videos but I cannot stand his whiny grandma voice. This makes it much easier on the ears.”</p>
+      </div>
+<div class="bg-white p-6 shadow dark:bg-gray-800 dark:shadow-gray-950/30">
+        <div class="flex items-center mb-4">
+          <div class="ml-4">
+            <h4 class="text-lg font-semibold text-gray-900 dark:text-white">
+              lilly imaginator
+              <span class="text-yellow-400">★★★★★</span>
+            </h4>
+          </div>
+        </div>
+        <p class="text-gray-700 dark:text-gray-300">“A must-have extension in my opinion. Great for karaoke, learning music, or just playing around with songs and hearing them in a higher or lower pitch.”</p>
+      </div>
+</div>
+  </div>
+</section>
+
+
+
   <section class="py-8 px-4 mx-auto max-w-screen-xl text-left text-xl lg:py-12" id="faq" aria-labelledby="faq-title">
-    <h2 id="faq-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-900 dark:text-white">Frequently asked questions</h2>
-<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Why isn’t the pitch changing after I installed the extension?</h3>
+    <h2 id="faq-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-900 dark:text-white">Frequently asked questions</h2><h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Why isn’t the pitch changing after I installed the extension?</h3>
 <p class="mb-4">Refresh the tab where the track was already open and start it again. If Pitch Changer offers Refresh the Tab, you can use that button.</p>
 <h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Can I adjust the pitch by less than a semitone?</h3>
 <p class="mb-4">In the extension, open <strong>Advanced Settings</strong> and use <strong>Fine Tuning (cents)</strong>. One semitone is 100 cents.</p>
 <h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Can I save the shifted track?</h3>
 <p class="mb-4">The extension changes what you hear during playback. If you have the audio file, use <a class="underline" href="/#online">Pitch Changer Online</a> to save a shifted copy.</p>
+<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">What's the difference between Pitch Changer Extension and Pitch Changer App?</h3>
+<p class="mb-4">Pitch Changer Extension is a browser extension that changes the key of songs directly on websites like YouTube and other audio or video platforms.</p>
+<p class="mb-4">Pitch Changer App is a standalone iPhone, iPad and Mac app that works offline with your own audio files and can batch process multiple tracks at once.</p>
+<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Do I need an internet connection to use Pitch Changer?</h3>
+<p class="mb-4">The Pitch Changer extension runs in your browser and is designed for online content, so you will typically use it while connected to the internet.</p>
+<p class="mb-4">The iPhone, iPad and Mac app works fully offline with local audio files, so once it is installed you can use it without an active connection.</p>
+<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Will changing pitch affect audio quality?</h3>
+<p class="mb-4">Pitch Changer is designed to preserve audio quality while you adjust the key. Our users regularly say the pitch shift quality is excellent.</p>
+<p class="mb-4">As with any digital pitch shifting, very extreme changes may sound less natural, but in most cases the result stays clean and musical.</p>
+<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">How can I change the tempo of a song?</h3>
+<p class="mb-4">If you want to slow down or speed up music on a website while it is already playing, use <a href="https://chromewebstore.google.com/detail/bpm-changer/klddneocmcmoacnnemmelgeilnedcpjj" class="underline">BPM Changer</a>.</p><h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Is there a free trial? How does pricing work?</h3>
+<p class="mb-4">Both the extension and the iPhone, iPad and Mac app include a free trial period with no card required.</p>
+<p class="mb-4">After the trial, Pitch Changer Extension offers weekly, yearly and one-time purchase options, and Pitch Changer App offers weekly and yearly subscriptions.</p>
+<p class="mb-4">All payments are handled securely through Paddle for the extension or Apple for the app.</p>
+<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">How do I cancel my subscription?</h3>
+<p class="mb-4">Click the Manage Subscription button inside the app or extension and follow the instructions there.</p>
+<p class="mb-4">The process is fully automatic, so there is no need to call or write emails.</p>
 </section>
 </main>
 

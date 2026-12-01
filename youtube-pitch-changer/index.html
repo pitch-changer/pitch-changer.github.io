@@ -60,7 +60,7 @@
 
 
 
-    <script type="module" src="/assets/widget/youtube-demo-cdf470e4a526f5dc.js"></script>
+    <script type="module" src="/assets/widget/youtube-demo-c75aab0815f6c64a.js"></script>
     <style>      .youtube-demo {
         --demo-border: #d1d5db;
         --demo-panel: #fff;
@@ -105,6 +105,7 @@
       }
 
       .youtube-demo-player,
+      .youtube-demo-samples,
       .youtube-demo-sidebar {
         width: 100%;
         max-width: 40rem;
@@ -121,6 +122,64 @@
         border-radius: 0.75rem;
         background: #0f172a;
       }
+
+      .youtube-demo-samples {
+        display: grid;
+        gap: 0.5rem;
+        padding: 0;
+        list-style: none;
+      }
+
+      .youtube-demo-sample {
+        border: 1px solid var(--demo-border);
+        border-radius: 0.625rem;
+        background: var(--demo-panel);
+      }
+
+      .youtube-demo-native-label {
+        display: block;
+        padding: 0.5rem 0.625rem 0;
+        text-align: left;
+      }
+
+      .youtube-demo-sample audio {
+        display: block;
+        width: 100%;
+        padding: 0.375rem;
+      }
+
+      .youtube-demo[data-mode="demo"] .youtube-demo-sample :is(audio, .youtube-demo-native-label) { display: none; }
+
+      .youtube-demo-sample-button {
+        --play-width: 2rem;
+        --play-height: 2rem;
+        --play-radius: 0.375rem;
+        --play-glyph-width: 0.625rem;
+        --play-glyph-height: 0.75rem;
+        display: grid;
+        grid-template-columns: 2rem minmax(0, 1fr);
+        align-items: center;
+        justify-items: center;
+        gap: 0.75rem;
+        width: 100%;
+        min-height: 2.75rem;
+        padding: 0.375rem 0.625rem;
+        border-radius: inherit;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .youtube-demo-sample-button span {
+        grid-area: 1 / 2;
+        justify-self: start;
+        color: #111827;
+        text-align: left;
+        font-weight: 600;
+      }
+
+      html.dark .youtube-demo-sample-button span { color: #e5e7eb; }
+
+      .youtube-demo-sample-button:is(:hover, [data-playing]) { background: var(--demo-extension-highlight); }
 
       .youtube-demo-extension-icon {
         display: grid;
@@ -236,6 +295,11 @@
         cursor: pointer;
       }
 
+      .youtube-demo-blue {
+        --play-color: #1d4ed8;
+        --play-hover: #1e40af;
+      }
+
       .youtube-play-symbol::before,
       .youtube-play-symbol::after {
         content: "";
@@ -246,10 +310,10 @@
         width: var(--play-width, 4.5rem);
         height: var(--play-height, 3rem);
         border-radius: var(--play-radius, 0.75rem);
-        background: #d5002c;
+        background: var(--play-color, #d5002c);
       }
 
-      .youtube-play-symbol:hover::before { background: #b60025; }
+      .youtube-play-symbol:hover::before { background: var(--play-hover, #b60025); }
 
       .youtube-play-symbol::after {
         width: var(--play-glyph-width, 1.125rem);
@@ -278,12 +342,16 @@
 
       .youtube-demo-play[data-playing]:hover::before { background: #0f172a; }
 
-      .youtube-demo-play[data-playing]::after {
-        width: 0.875rem;
-        height: 1rem;
+      .youtube-demo-play[data-playing]::after,
+      .youtube-demo-sample-button[data-playing]::after {
         margin: 0;
         clip-path: none;
         background: linear-gradient(to right, currentColor 35%, transparent 35% 65%, currentColor 65%);
+      }
+
+      .youtube-demo-play[data-playing]::after {
+        width: 0.875rem;
+        height: 1rem;
       }
 
       .youtube-demo-message:not(:empty) { margin: 0.75rem auto 0; }
@@ -345,7 +413,17 @@
 
         .youtube-demo-player { max-width: none; }
 
-        .youtube-demo[data-mode="demo"] .youtube-demo-player {
+        .youtube-demo-grid-with-audio .youtube-demo-samples {
+          grid-area: 1 / 1;
+          max-width: none;
+        }
+
+        .youtube-demo-grid-with-audio .youtube-demo-sidebar { grid-area: 1 / 2 / span 2; }
+
+        .youtube-demo-grid-with-audio .youtube-demo-player { grid-area: 2 / 1; }
+
+        .youtube-demo[data-mode="demo"] .youtube-demo-grid:not(.youtube-demo-grid-with-audio) .youtube-demo-player,
+        .youtube-demo[data-mode="demo"] .youtube-demo-samples {
           margin-top: calc(var(--demo-extension-size) + var(--demo-extension-gap));
         }
       }
@@ -458,6 +536,94 @@
         border-radius: 999px;
         background: #eaf0f8;
       }
+
+      .youtube-guide-music {
+        overflow: hidden;
+        border: 1px solid #cdd4df;
+        border-radius: 0.625rem;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+
+      .youtube-guide-music .youtube-guide-toolbar {
+        border: 0;
+        border-radius: 0;
+      }
+
+      .youtube-guide-music .youtube-guide-address { height: 1.125rem; }
+
+      .youtube-guide-window-dots {
+        color: #64748b;
+        font-size: 0.5rem;
+        white-space: nowrap;
+      }
+
+      .youtube-guide-music-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+        align-items: center;
+        gap: clamp(0.75rem, 3vw, 1.25rem);
+        padding: clamp(0.75rem, 3vw, 1.25rem);
+      }
+
+      .youtube-guide-cover {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1;
+        border-radius: 0.375rem;
+        background: linear-gradient(145deg, #1d4ed8, #312e81);
+        color: #fff;
+        font-size: clamp(1.75rem, 4vw, 3rem);
+      }
+
+      .youtube-guide-song span { display: block; }
+
+      .youtube-guide-song-title,
+      .youtube-guide-song-subtitle,
+      .youtube-guide-song-progress {
+        border-radius: 999px;
+      }
+
+      .youtube-guide-song-title { width: 70%; height: 0.45rem; background: #e2e8f0; }
+      .youtube-guide-song-subtitle { width: 46%; height: 0.3rem; margin-top: 0.45rem; background: #94a3b8; }
+      .youtube-guide-song-progress {
+        height: 0.25rem;
+        margin-top: 0.85rem;
+        background: linear-gradient(to right, #93c5fd 36%, #475569 36%);
+      }
+
+      .youtube-guide-transport {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.7rem;
+        margin-top: 0.55rem;
+      }
+
+      .youtube-guide-transport .youtube-guide-start {
+        display: grid;
+        place-items: center;
+        width: 1.75rem;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #1d4ed8;
+      }
+
+      .youtube-guide-start::before,
+      .youtube-guide-skip {
+        width: 0.65rem;
+        height: 0.7rem;
+        background: currentColor;
+      }
+
+      .youtube-guide-start::before {
+        content: "";
+        margin-left: 0.1rem;
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
+      }
+
+      .youtube-guide-skip { clip-path: polygon(0 0, 79% 44%, 79% 0, 100% 0, 100% 100%, 79% 100%, 79% 56%, 0 100%); }
+      .youtube-guide-previous { transform: scaleX(-1); }
 
       .youtube-guide-extension {
         display: grid;
@@ -854,7 +1020,7 @@
   data-worklet="/assets/widget/worklet-d9e763dfcfac0076.js"
   data-semitone="VALUE semitone" data-semitones="VALUE semitones"
   data-loading="Getting the sample ready…" data-processor-error="The pitch control couldn’t start. You can still play the original sample."
-  data-video-error="The sample couldn’t load. Reload the page to try again." data-installed-title="Extension is installed">
+  data-media-error="The sample couldn’t load. Reload the page to try again." data-installed-title="Extension is installed">
   <h2 id="youtube-demo-title" class="text-3xl font-bold">
     <span class="youtube-installed-check" aria-hidden="true"></span>
     <span data-demo-title>Try the demo</span>
@@ -862,16 +1028,18 @@
   <div data-demo-content>
     <p class="youtube-demo-intro text-xl">
       <span class="youtube-demo-tip">Play the sample and move the slider.</span>
-      <a class="underline" href="https://chromewebstore.google.com/detail/pitch-changer/ledkjiplmbjfmnblpkpckbahgphoajfb" target="_blank" rel="noopener">Add the extension</a> and shift pitch on YouTube.
+      Use <a class="underline" href="/pitch-changer-extension/">Pitch Changer Extension</a> to shift pitch on YouTube.
     </p>
     <div class="youtube-demo-grid">
-      <div class="youtube-demo-player">
+
+      <div class="youtube-demo-player" data-demo-player>
         <video data-demo-video controls loop playsinline preload="none" width="640" height="360"
           aria-label="Electronic music loop with an animated visualizer" poster="/assets/youtube-demo/poster.webp"
           src="/assets/youtube-demo/sample.mp4"></video>
         <button type="button" class="youtube-demo-play youtube-play-symbol" data-demo-play hidden
           aria-label="Play sample" data-play="Play sample" data-pause="Pause sample"></button>
       </div>
+
       <div class="youtube-demo-sidebar">
         <div class="youtube-demo-panel" data-demo-panel hidden>
           <button type="button" class="youtube-demo-extension-icon" data-demo-popup-toggle
@@ -907,6 +1075,7 @@
           </div>
         </div>
       </div>
+
     </div>
     <p class="youtube-demo-message" role="status" data-demo-status></p>
     <noscript><p class="youtube-demo-message">Enable JavaScript to try the pitch slider.</p></noscript>
@@ -943,7 +1112,9 @@
     </li>
     <li>
       <h3 class="youtube-guide-step-title"><span class="youtube-guide-number" aria-hidden="true">2.</span>Open YouTube</h3>
+
       <a class="youtube-guide-art youtube-guide-play youtube-play-symbol" href="https://www.youtube.com/" aria-label="Open YouTube"></a>
+
       <p class="youtube-guide-caption">Open the YouTube video you want to practice with and press <strong>Play</strong>.</p>
     </li>
     <li>
@@ -966,6 +1137,7 @@
     </li>
   </ol>
 </section>
+
 <script>
   (() => {
     const isChrome = navigator.userAgentData?.brands?.some(({ brand }) => brand === 'Google Chrome')
@@ -980,14 +1152,16 @@
 
 
 
+
   <section class="py-8 px-4 mx-auto max-w-screen-xl text-left text-xl lg:py-12" aria-labelledby="example-title">
     <h2 id="example-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-900 dark:text-white">Find a key that fits</h2>
     <p>If the chorus tops out at C and you want that note to land on A, set the pitch to −3 in the YouTube tab. Sing through the whole chorus. If the low notes are hard to reach, try −2.</p>
   </section>
 
+
+
   <section class="py-8 px-4 mx-auto max-w-screen-xl text-left text-xl lg:py-12" id="faq" aria-labelledby="faq-title">
-    <h2 id="faq-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-900 dark:text-white">Frequently asked questions</h2>
-<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Can I change just the singer’s pitch?</h3>
+    <h2 id="faq-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-900 dark:text-white">Frequently asked questions</h2><h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Can I change just the singer’s pitch?</h3>
 <p class="mb-4">Pitch Changer shifts the whole mix. The voice and instruments move by the same interval.</p>
 <h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Does the pitch change affect the upload?</h3>
 <p class="mb-4">You hear the change during playback. The original upload stays as it is.</p>

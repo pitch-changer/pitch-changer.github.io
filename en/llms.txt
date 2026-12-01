@@ -10,7 +10,7 @@ This reference covers the available Pitch Changer pages in this language and kee
 - [Voice pitch changer](https://pitch-changer.com/voice-pitch-changer/): Raise or lower a spoken or sung recording, adjust the formants separately, and save a WAV at the original timing.
 - [Video pitch changer](https://pitch-changer.com/video-pitch-changer/): Watch a video file while raising or lowering its audio without changing the tempo, then save the shifted audio for rehearsal.
 - [YouTube pitch changer](https://pitch-changer.com/youtube-pitch-changer/): Try a sample video in a different key, then use Pitch Changer Extension to change the pitch of songs on YouTube at the original tempo.
-- [Pitch Changer Extension](https://pitch-changer.com/pitch-changer-extension/): Try the pitch slider on a sample, then use the extension to raise or lower the key of a song playing in a Chrome tab at the original tempo.
+- [Pitch Changer Extension](https://pitch-changer.com/pitch-changer-extension/): Try the pitch slider on audio and video samples, then use the extension to raise or lower the key of a song playing on a website at the original tempo.
 - [Transposition of chords](https://pitch-changer.com/transposition-of-chords/): Paste a chord chart, shift it up or down in semitones, and copy the result for rehearsal.
 
 
@@ -79,7 +79,7 @@ Check out our Vocal Remover. It removes vocals from a song online or offline and
 ### Is there a free trial? How does pricing work?
 
 - Both the extension and the iPhone, iPad and Mac app include a free trial period with no card required.
-- After the trial, Pitch Changer Extension offers weekly, yearly and one-time purchase options, and Pitch Changer App offers weekly and yearly subscriptions, as listed above.
+- After the trial, Pitch Changer Extension offers weekly, yearly and one-time purchase options, and Pitch Changer App offers weekly and yearly subscriptions.
 - All payments are handled securely through Paddle for the extension or Apple for the app.
 
 
