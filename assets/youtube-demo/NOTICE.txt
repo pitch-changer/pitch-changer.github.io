@@ -15,7 +15,7 @@ nylon-guitar.mp3 uses the first 10.286 seconds of “Etirwer” by Kistol.
 https://opengameart.org/node/20642
 https://opengameart.org/sites/default/files/Etirwer%20%28Looped%29_0.ogg
 
-lofi.mp3 uses 0:08.860 to 0:21.012 of “Chill lofi inspired” by omfgdude.
+lofi.mp3 uses 0:08.860 to 0:21.015 of “Chill lofi inspired” by omfgdude.
 https://opengameart.org/content/chill-lofi-inspired
 https://opengameart.org/sites/default/files/ChillLofi.ogg
 
