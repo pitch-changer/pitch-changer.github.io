@@ -9,7 +9,13 @@
     <meta property="og:description" content="Change key of songs on any website, pitch-shift and transpose music for practice, karaoke or production. Available as a browser extension, iPhone, iPad and Mac app." />
     <meta property="og:url" content="https://pitch-changer.com/" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://pitch-changer.com/extension.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Pitch Changer" />
+    <meta property="og:image" content="https://pitch-changer.com/assets/social/pitch-changer-c8e5a13c4f8ca208.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pitch Changer. Change pitch without changing tempo." />
+    <meta name="twitter:card" content="summary_large_image" />
     <script>
       (function() {
         var root = document.documentElement;
@@ -43,8 +49,9 @@
         }
       })();
     </script>
-    <link rel="icon" sizes="32x32" type="image/png" href="/icons/32.png" />
-    <link rel="icon" sizes="16x16" type="image/png" href="/icons/16.png" />
+    <link rel="icon" sizes="any" type="image/svg+xml" href="/assets/images/favicon-755e5b350d8eeb09.svg" />
+    <link rel="icon" sizes="120x120" type="image/png" href="/assets/images/favicon-120-213872919e93f033.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon-5fe54ea287c4e5e6.png" />
 <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-BMQN6C9B1Q"></script>
     <script>
@@ -226,6 +233,18 @@
         display: none;
       }
 
+
+      @media (pointer: coarse) {
+        .locale-switcher summary {
+          position: relative;
+        }
+
+        .locale-switcher summary::after {
+          position: absolute;
+          inset: -4px 0;
+          content: "";
+        }
+      }
       .locale-switcher-menu {
         position: absolute;
         right: 0;
@@ -324,168 +343,54 @@
         }
       }
     </style>
-
-    <script type="application/ld+json">
+<script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
+
           {
-            "@type": "SoftwareApplication",
-            "@id": "https://pitch-changer.com/#extension",
-            "name": "Pitch Changer Extension",
-            "alternateName": "Pitch Changer Extension",
-            "applicationCategory": "MultimediaApplication",
-            "operatingSystem": "Chromium-based browser on Windows, macOS, Linux and ChromeOS",
-            "description": "Pitch Changer is a browser extension that lets you change the key of songs on any website directly in your browser. Shift pitch in semitones while listening on sites like YouTube and other audio or video platforms.",
-            "inLanguage": "en",
-            "url": "https://pitch-changer.com/#extension",
-            "installUrl": "https://chromewebstore.google.com/detail/pitch-changer/ledkjiplmbjfmnblpkpckbahgphoajfb",
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": 4.4,
-              "ratingCount": 210
-            },
-            "publisher": {"@type":"Organization","name":"extensions.ee","url":"https://extensions.ee"},
-            "offers": [
-              {
-                "@type": "Offer",
-                "name": "Weekly subscription",
-                "price": "3.99",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock"
-              },
-              {
-                "@type": "Offer",
-                "name": "Yearly subscription",
-                "price": "35.90",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock"
-              },
-              {
-                "@type": "Offer",
-                "name": "One-time payment",
-                "price": "59.00",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock"
-              }
+            "@type": "Organization",
+            "@id": "https://pitch-changer.com/#organization",
+            "name": "Pitch Changer",
+            "url": "https://pitch-changer.com/",
+            "logo": "https://pitch-changer.com/assets/images/128-d51569c73bfb6c70.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/pitch-changer/ledkjiplmbjfmnblpkpckbahgphoajfb",
+              "https://apps.apple.com/app/id6749900880"
             ]
           },
           {
-            "@type": "SoftwareApplication",
-            "@id": "https://pitch-changer.com/#app",
-            "name": "Pitch Changer App",
-            "alternateName": "Pitch Changer for iPhone, iPad and Mac",
-            "applicationCategory": "MultimediaApplication",
-            "operatingSystem": "macOS 15.0 or iOS 18.0",
-            "description": "Pitch Changer for Mac lets you change pitch, transpose songs and batch-process audio files offline. Import tracks, shift key without changing tempo, and export new versions for practice, teaching or production.",
+            "@type": "WebSite",
+            "@id": "https://pitch-changer.com/#website",
+            "name": "Pitch Changer",
+            "url": "https://pitch-changer.com/",
+            "publisher": { "@id": "https://pitch-changer.com/#organization" }
+          },
+
+          {
+            "@type": "WebPage",
+            "@id": "https://pitch-changer.com/#webpage",
+            "url": "https://pitch-changer.com/",
+            "name": "Pitch Changer",
+            "description": "Change key of songs on any website, pitch-shift and transpose music for practice, karaoke or production. Available as a browser extension, iPhone, iPad and Mac app.",
             "inLanguage": "en",
-            "url": "https://pitch-changer.com/#app",
-            "installUrl": "https://apps.apple.com/app/id6749900880",
-            "publisher": {"@type":"Organization","name":"extensions.ee","url":"https://extensions.ee"},
-            "offers": [
-              {
-                "@type": "Offer",
-                "name": "Weekly subscription",
-                "price": "2.99",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock"
-              },
-              {
-                "@type": "Offer",
-                "name": "Yearly subscription",
-                "price": "29.99",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock"
-              }
-            ]
+            "datePublished": "2025-09-10",
+            "dateModified": "2026-12-05",
+            "isPartOf": { "@id": "https://pitch-changer.com/#website" }
           }
         ]
       }
     </script>
 
 
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "@id": "https://pitch-changer.com/#faq",
-      "url": "https://pitch-changer.com/",
-      "inLanguage": "en",
-      "mainEntity": [{
-        "@type": "Question",
-        "name": "What's the difference between Pitch Changer Extension and Pitch Changer App?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Pitch Changer Extension is a browser extension that changes the key of songs directly on websites like YouTube and other audio or video platforms. Pitch Changer App is a standalone iPhone, iPad and Mac app that works offline with your own audio files and can batch process multiple tracks at once."
-        }
-      },{
-        "@type": "Question",
-        "name": "Do I need an internet connection to use Pitch Changer?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The Pitch Changer extension runs in your browser and is designed for online content, so you will typically use it while connected to the internet. The iPhone, iPad and Mac app works fully offline with local audio files, so once it is installed you can use it without an active connection."
-        }
-      },{
-        "@type": "Question",
-        "name": "Which audio formats does Pitch Changer App support?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The iPhone, iPad and Mac app works with common audio formats such as MP3, WAV, FLAC and more, so you can process the files you already have without converting them first. You can also add videos, regions from your DAW and whole folders. Pitch Changer extracts the audio for you."
-        }
-      },{
-        "@type": "Question",
-        "name": "Will changing pitch affect audio quality?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Pitch Changer is designed to preserve audio quality while you adjust the key. Our users regularly say the pitch shift quality is excellent. As with any digital pitch shifting, very extreme changes may sound less natural, but in most cases the result stays clean and musical."
-        }
-      },{
-        "@type": "Question",
-        "name": "I can't find instrumental versions of songs. Can you help?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Check out our Vocal Remover. It removes vocals from a song online or offline and works beautifully with Pitch Changer."
-        }
-      },{
-        "@type": "Question",
-        "name": "How can I change the tempo of a song?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "If you want to slow down or speed up music on a website while it is already playing, use BPM Changer."
-        }
-      },{
-        "@type": "Question",
-        "name": "Is there a free trial? How does pricing work?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Both the extension and the iPhone, iPad and Mac app include a free trial period with no card required. After the trial, Pitch Changer Extension offers weekly, yearly and one-time purchase options, and Pitch Changer App offers weekly and yearly subscriptions. All payments are handled securely through Paddle for the extension or Apple for the app."
-        }
-      },{
-        "@type": "Question",
-        "name": "How do I cancel my subscription?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Click the Manage Subscription button inside the app or extension and follow the instructions there. The process is fully automatic, so there is no need to call or write emails."
-        }
-      },{
-        "@type": "Question",
-        "name": "Who is Pitch Changer for?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Pitch Changer is made for singers, musicians, producers, DJs, teachers and anyone who needs to adjust the key of songs. Whether you are practicing at home, performing live, teaching students or preparing content, it gives you a quick way to get music into the key that works for you."
-        }
-      }]
-    }
-  </script>
-
 
   </head>
   <body class="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100">
 
-<div class="site-topbar-shell" data-ui-review="site-topbar">
+<header class="site-topbar-shell" data-ui-review="site-topbar">
   <div class="site-topbar">
     <a class="site-brand" href="/">
-      <img src="/icons/128.png" width="32" height="32" alt="" />
+      <img src="/assets/images/128-d51569c73bfb6c70.png" width="32" height="32" alt="" />
       Pitch Changer
     </a>
     <nav class="site-navigation" aria-label="Main navigation">
@@ -740,10 +645,11 @@
     </div>
 
   </div>
-</div>
+</header>
 
 
 
+<main>
 <header class="py-8 px-4 mx-auto max-w-screen-xl lg:py-12 lg:px-12">
   <div class="mt-6 text-center">
 
@@ -961,7 +867,7 @@
   </div>
   <div class="hidden ml-auto lg:mt-0 lg:col-span-5 lg:flex">
     <a href="/pitch-changer-extension/">
-      <img src="/extension.png" alt="Install Pitch Changer Extension and add it to your browser in seconds." />
+      <img src="/assets/images/extension-752f47ff2e133505.png" width="440" height="280" alt="Install Pitch Changer Extension and add it to your browser in seconds." loading="lazy" decoding="async" />
     </a>
   </div>
 </section>
@@ -994,7 +900,7 @@
   </div>
   <div class="hidden ml-auto lg:mt-0 lg:col-span-5 lg:flex" style="margin-left: 50px; margin-right: -50px">
     <a target="_blank" href="https://apps.apple.com/app/id6749900880">
-      <img src="/app.png" alt="Download Pitch Changer for iPhone, iPad or Mac and keep your projects in the right key." />
+      <img src="/assets/images/app-c81245186d912761.png" width="1024" height="1310" alt="Download Pitch Changer for iPhone, iPad or Mac and keep your projects in the right key." loading="lazy" decoding="async" />
     </a>
   </div>
 </section>
@@ -1150,7 +1056,7 @@
 <p class="text-xl mb-4">Pitch Changer is made for singers, musicians, producers, DJs, teachers and anyone who needs to adjust the key of songs.</p>
 <p class="text-xl mb-4">Whether you are practicing at home, performing live, teaching students or preparing content, it gives you a quick way to get music into the key that works for you.</p>
 
-  <p class="mt-8 text-base text-gray-500 dark:text-gray-400">Last updated: <time datetime="2026-12-01">December 1, 2026</time></p></section>
+  <p class="mt-8 text-base text-gray-500 dark:text-gray-400">Last updated: <time datetime="2026-12-05">December 5, 2026</time></p></section>
 
 <section class="py-8 px-4 mx-auto max-w-screen-xl text-center lg:py-16 lg:px-12" id="get-started">
   <h2 class="mb-10 text-4xl font-extrabold tracking-tight leading-none text-gray-900 dark:text-white md:text-5xl lg:text-6xl">Get started with Pitch Changer</h2>
@@ -1188,13 +1094,14 @@
     <span class="text-yellow-300">★</span> 4.4/5 · 210 reviews on Chrome Web Store
   </p>
 </section>
+</main>
 
 
 <footer class="w-full max-w-screen-xl mx-auto p-4 md:py-8">
   <div class="sm:flex sm:items-center sm:justify-between">
     <div class="flex items-center mb-4 sm:mb-0 space-x-3 rtl:space-x-reverse">
       <div class="block text-sm text-gray-500 dark:text-gray-400 sm:text-center">
-        <nobr>© 2024–<script>document.write(new Date().getFullYear())</script>
+        <nobr>© 2024–2026
           <a href="https://extensions.ee/" class="underline">extensions.ee</a>.
         </nobr>
         <nobr>Contact: info@extensions.ee.</nobr>
@@ -1205,9 +1112,9 @@
       </div>
     </div>
     <ul class="flex flex-wrap items-center mb-6 text-sm font-medium text-gray-500 dark:text-gray-400 sm:mb-0">
-      <li><a href="/terms-and-conditions.html" class="hover:underline me-4 md:me-6">Terms and Conditions</a></li>
-      <li><a href="/refund-policy.html" class="hover:underline me-4 md:me-6">Refund Policy</a></li>
-      <li><a href="/privacy-policy.html" class="hover:underline me-4 md:me-6">Privacy Policy</a></li>
+      <li><a href="https://extensions.ee/terms-and-conditions.html?from=pitch-changer.com" class="hover:underline me-4 md:me-6">Terms and Conditions</a></li>
+      <li><a href="https://extensions.ee/refund-policy.html?from=pitch-changer.com" class="hover:underline me-4 md:me-6">Refund Policy</a></li>
+      <li><a href="https://extensions.ee/privacy-policy.html?from=pitch-changer.com" class="hover:underline me-4 md:me-6">Privacy Policy</a></li>
     </ul>
   </div>
   <hr class="my-6 border-gray-200 dark:border-gray-700 sm:mx-auto lg:my-8" />
@@ -1356,44 +1263,22 @@
             localeAliases["zh-hant-tw"] = "zh-TW";
           }
 
-          function resolveLocale(value, allowLanguageFallback) {
+          function resolveLocale(value) {
             var normalizedValue = normalizeLocaleCode(value);
 
             if (!normalizedValue) {
               return null;
             }
 
-            var exactLocale = localeAliases[normalizedValue];
-            if (exactLocale && localePaths[exactLocale]) {
-              return exactLocale;
-            }
-
-            if (!allowLanguageFallback) {
-              return null;
-            }
-
-            var languageCode = normalizedValue.split("-")[0];
-            var fallbackLocale = localeAliases[languageCode];
-
-            if (fallbackLocale && localePaths[fallbackLocale]) {
-              return fallbackLocale;
-            }
-
-            return null;
+            return Object.prototype.hasOwnProperty.call(localeAliases, normalizedValue)
+              ? localeAliases[normalizedValue]
+              : null;
           }
 
           var targetLocale = null;
           try {
-            targetLocale = resolveLocale(window.localStorage.getItem("preferred_locale"), false);
+            targetLocale = resolveLocale(window.localStorage.getItem("preferred_locale"));
           } catch (error) {
-          }
-
-          if (!targetLocale) {
-            var requestedLanguages = window.navigator.languages || [window.navigator.language || ""];
-            requestedLanguages.some(function(language) {
-              targetLocale = resolveLocale(language, true);
-              return !!targetLocale;
-            });
           }
 
           if (targetLocale && targetLocale !== "en" && localePaths[targetLocale]) {
