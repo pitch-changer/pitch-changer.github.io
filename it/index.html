@@ -53,7 +53,9 @@
       gtag('js', new Date());
 
       gtag('config', 'G-BMQN6C9B1Q');
+
     </script>
+
 <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
 
     <link rel="canonical" href="https://pitch-changer.com/it/" />
@@ -1091,7 +1093,11 @@
         if (source) {
           document.querySelectorAll("a").forEach(function(link) {
             if (link.href.startsWith("https://chromewebstore.google.com/")) {
-              link.href += "?utm_source=" + encodeURIComponent(source);
+              var storeUrl = new URL(link.href);
+              if (!storeUrl.searchParams.has("utm_source")) {
+                storeUrl.searchParams.set("utm_source", source);
+                link.href = storeUrl.href;
+              }
             } else if (link.href.startsWith("https://apps.apple.com/")) {
               link.href += "?ct=" + encodeURIComponent(source);
             }
