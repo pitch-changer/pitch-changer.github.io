@@ -352,7 +352,29 @@
 </style>
 
 
-    <style>      .welcome-guide {
+    <style>      .youtube-play-symbol::before,
+      .youtube-play-symbol::after {
+        content: "";
+        grid-area: 1 / 1;
+      }
+
+      .youtube-play-symbol::before {
+        width: var(--play-width, 4.5rem);
+        height: var(--play-height, 3rem);
+        border-radius: var(--play-radius, 0.75rem);
+        background: var(--play-color, #d5002c);
+      }
+
+      .youtube-play-symbol:hover::before { background: var(--play-hover, #b60025); }
+
+      .youtube-play-symbol::after {
+        width: var(--play-glyph-width, 1.125rem);
+        height: var(--play-glyph-height, 1.25rem);
+        margin-left: 0.1875rem;
+        background: currentColor;
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
+      }
+      .welcome-guide {
         display: grid;
         gap: 1.25rem;
         max-width: 28rem;
@@ -369,12 +391,25 @@
         }
       }
 
-      .welcome-guide > li {
+      .welcome-guide-card {
         padding: 1rem;
         border: 1px solid #dce5f1;
         border-radius: 1rem;
         background: #fff;
         box-shadow: 0 6px 18px rgb(15 23 42 / 5%);
+      }
+
+      .welcome-guide-link {
+        display: block;
+        height: 100%;
+        border-color: #bfdbfe;
+      }
+
+      .welcome-guide-link:hover { border-color: #3b82f6; }
+
+      .welcome-guide-link:focus-visible {
+        outline: 3px solid #2563eb;
+        outline-offset: 3px;
       }
 
       .welcome-guide-title {
@@ -386,6 +421,8 @@
         font-weight: 700;
         line-height: 1.5;
       }
+
+      .welcome-guide-link .welcome-guide-title { color: #1d4ed8; }
 
       .welcome-guide-number {
         display: grid;
@@ -409,7 +446,6 @@
           linear-gradient(145deg, #e5efff, #f8fbff);
       }
 
-      .welcome-guide .youtube-guide-music,
       .welcome-guide-toolbar .youtube-guide-toolbar {
         box-shadow: 0 7px 18px rgb(30 64 175 / 15%);
       }
@@ -443,11 +479,15 @@
         line-height: 1.5;
       }
 
-      html.dark .welcome-guide > li {
+      html.dark .welcome-guide-card {
         border-color: #334155;
         background: #1a2435;
       }
 
+      html.dark .welcome-guide-link { border-color: #496490; }
+      html.dark .welcome-guide-link:hover { border-color: #93c5fd; }
+      html.dark .welcome-guide-link:focus-visible { outline-color: #93c5fd; }
+      html.dark .welcome-guide-link .welcome-guide-title { color: #bfdbfe; }
       html.dark .welcome-guide-title { color: #f9fafb; }
       html.dark .welcome-guide-number { background: #1e3a8a; color: #dbeafe; }
       html.dark .welcome-guide-caption { color: #cbd5e1; }
@@ -776,34 +816,13 @@
       <div id="toolbar-instructions" hidden>
         <ol class="welcome-guide" role="list" data-ui-review="extension-welcome-guide">
           <li>
-            <h2 class="welcome-guide-title"><span class="welcome-guide-number" aria-hidden="true">1</span>Open a music website</h2>
-            <div class="youtube-guide-art youtube-guide-browser" role="img" aria-label="A music website with album art, a progress bar, and previous, play, and next controls.">
-
-  <div class="youtube-guide-window youtube-guide-music" aria-hidden="true">
-    <div class="youtube-guide-toolbar">
-      <span class="youtube-guide-window-dots">● ● ●</span>
-      <span class="youtube-guide-address"></span>
-    </div>
-    <div class="youtube-guide-music-body">
-      <span class="youtube-guide-cover">♫</span>
-      <div class="youtube-guide-song">
-        <span class="youtube-guide-song-title"></span>
-        <span class="youtube-guide-song-subtitle"></span>
-        <span class="youtube-guide-song-progress"></span>
-        <div class="youtube-guide-transport">
-          <span class="youtube-guide-skip youtube-guide-previous"></span>
-          <span class="youtube-guide-start"></span>
-          <span class="youtube-guide-skip"></span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-            <p class="welcome-guide-caption">Play a song on YouTube or another music website.</p>
+            <a class="welcome-guide-card welcome-guide-link" href="https://www.youtube.com/" aria-labelledby="welcome-play-title">
+              <h2 id="welcome-play-title" class="welcome-guide-title"><span class="welcome-guide-number" aria-hidden="true">1</span>Open YouTube</h2>
+              <div class="youtube-guide-art youtube-guide-play youtube-play-symbol" aria-hidden="true"></div>
+              <p class="welcome-guide-caption">Play a song on YouTube or another music website.</p>
+            </a>
           </li>
-          <li>
+          <li class="welcome-guide-card">
             <h2 class="welcome-guide-title"><span class="welcome-guide-number" aria-hidden="true">2</span>Open Pitch Changer</h2>
             <div class="youtube-guide-art youtube-guide-browser" role="img" aria-label="The highlighted Pitch Changer icon at the right end of the browser toolbar.">
 
@@ -821,7 +840,7 @@
 
             <p class="welcome-guide-caption">Click the Pitch Changer icon in your toolbar.</p>
           </li>
-          <li>
+          <li class="welcome-guide-card">
             <h2 class="welcome-guide-title"><span class="welcome-guide-number" aria-hidden="true">3</span>Change the pitch</h2>
             <div class="youtube-guide-art youtube-guide-browser" role="img" aria-label="The Pitch Changer popup below its toolbar icon, with the slider set to plus two semitones.">
 
