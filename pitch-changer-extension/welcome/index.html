@@ -84,6 +84,381 @@
 
 
 
+    <style>      .youtube-guide { max-width: 36rem; }
+
+      .youtube-guide-steps {
+        display: grid;
+        gap: 2rem;
+        padding: 0;
+        list-style: none;
+      }
+
+      @media (min-width: 64rem) {
+        .youtube-guide { max-width: 80rem; }
+        .youtube-guide-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
+
+      .youtube-guide-step-title {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.5rem;
+        font-weight: 600;
+        line-height: 2rem;
+      }
+
+      .youtube-guide-installed-status,
+      [data-youtube-install-step][data-installed] .youtube-guide-number {
+        display: none;
+      }
+
+      [data-youtube-install-step][data-installed] .youtube-guide-installed-status { display: block; }
+
+      .youtube-guide-art {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 3 / 2;
+        min-height: 12rem;
+        margin-top: 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.5rem;
+        background: #f9fafb;
+      }
+
+      html.dark .youtube-guide-art {
+        border-color: #4b5563;
+        background: #1f2937;
+      }
+
+      a.youtube-guide-art:focus-visible {
+        outline: 3px solid #3b82f6;
+        outline-offset: 3px;
+      }
+
+      .youtube-guide-store-button {
+        position: relative;
+        transform: translate(-0.5rem, -0.75rem);
+        padding: 0.75rem 1.5rem;
+        border-radius: 999px;
+        background: #0b57d0;
+        color: #fff;
+        font: 500 1rem/1.5 Roboto, Arial, sans-serif;
+      }
+
+      .youtube-guide-store:hover .youtube-guide-store-button { background: #0842a0; }
+
+      .youtube-guide-store-button img {
+        position: absolute;
+        top: 65%;
+        left: calc(100% - 3rem);
+        width: 5rem;
+        max-width: none;
+        height: auto;
+      }
+
+      html.dark .youtube-guide-store-button img { filter: invert(1); }
+
+      .youtube-guide-play {
+        --play-width: 7.5rem;
+        --play-height: 5rem;
+        --play-radius: 1.25rem;
+        --play-glyph-width: 1.875rem;
+        --play-glyph-height: 2.125rem;
+        color: #fff;
+      }
+
+      .youtube-guide-browser { padding: 0.75rem; }
+
+      .youtube-guide-window {
+        width: min(100%, 22rem);
+        color: #111827;
+      }
+
+      .youtube-guide-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.25rem 0.375rem;
+        border: 1px solid #cdd4df;
+        border-radius: 0.625rem;
+        background: #fff;
+      }
+
+      .youtube-guide-address {
+        flex: 1;
+        height: 1.75rem;
+        border-radius: 999px;
+        background: #eaf0f8;
+      }
+
+      .youtube-guide-music {
+        overflow: hidden;
+        border: 1px solid #cdd4df;
+        border-radius: 0.625rem;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+
+      .youtube-guide-music .youtube-guide-toolbar {
+        border: 0;
+        border-radius: 0;
+      }
+
+      .youtube-guide-music .youtube-guide-address { height: 1.125rem; }
+
+      .youtube-guide-window-dots {
+        color: #64748b;
+        font-size: 0.5rem;
+        white-space: nowrap;
+      }
+
+      .youtube-guide-music-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+        align-items: center;
+        gap: clamp(0.75rem, 3vw, 1.25rem);
+        padding: clamp(0.75rem, 3vw, 1.25rem);
+      }
+
+      .youtube-guide-cover {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1;
+        border-radius: 0.375rem;
+        background: linear-gradient(145deg, #1d4ed8, #312e81);
+        color: #fff;
+        font-size: clamp(1.75rem, 4vw, 3rem);
+      }
+
+      .youtube-guide-song span { display: block; }
+
+      .youtube-guide-song-title,
+      .youtube-guide-song-subtitle,
+      .youtube-guide-song-progress {
+        border-radius: 999px;
+      }
+
+      .youtube-guide-song-title { width: 70%; height: 0.45rem; background: #e2e8f0; }
+      .youtube-guide-song-subtitle { width: 46%; height: 0.3rem; margin-top: 0.45rem; background: #94a3b8; }
+      .youtube-guide-song-progress {
+        height: 0.25rem;
+        margin-top: 0.85rem;
+        background: linear-gradient(to right, #93c5fd 36%, #475569 36%);
+      }
+
+      .youtube-guide-transport {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.7rem;
+        margin-top: 0.55rem;
+      }
+
+      .youtube-guide-transport .youtube-guide-start {
+        display: grid;
+        place-items: center;
+        width: 1.75rem;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #1d4ed8;
+      }
+
+      .youtube-guide-start::before,
+      .youtube-guide-skip {
+        width: 0.65rem;
+        height: 0.7rem;
+        background: currentColor;
+      }
+
+      .youtube-guide-start::before {
+        content: "";
+        margin-left: 0.1rem;
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
+      }
+
+      .youtube-guide-skip { clip-path: polygon(0 0, 79% 44%, 79% 0, 100% 0, 100% 100%, 79% 100%, 79% 56%, 0 100%); }
+      .youtube-guide-previous { transform: scaleX(-1); }
+
+      .youtube-guide-extension {
+        display: grid;
+        place-items: center;
+        width: 2rem;
+        height: 2rem;
+        border: 1px solid #adb5c0;
+        border-radius: 50%;
+        background: #e3e4e6;
+      }
+
+      .youtube-guide-popup {
+        --pitch-position: 58.333%;
+        position: relative;
+        margin: -0.25rem 0.375rem 0.875rem 0.625rem;
+        padding: 0.625rem 0.75rem;
+        border: 1px solid #e0e3e9;
+        background: #f6f7f8;
+        box-shadow: 0 2px 5px rgb(0 0 0 / 18%);
+        font-size: 0.875rem;
+      }
+
+      .youtube-guide-track {
+        position: relative;
+        height: 0.5rem;
+        margin-top: 0.625rem;
+        border-radius: 999px;
+        background: #cdd2d9;
+      }
+
+      .youtube-guide-track::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: var(--pitch-position);
+        width: 1.125rem;
+        height: 1.125rem;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: #155eef;
+      }
+
+      .youtube-guide-readout {
+        position: relative;
+        height: 1.25rem;
+        margin-top: 0.375rem;
+      }
+
+      .youtube-guide-readout span {
+        position: absolute;
+        left: var(--pitch-position);
+        transform: translateX(-50%);
+      }
+
+      .youtube-guide-reset {
+        display: block;
+        width: fit-content;
+        margin-top: 0.25rem;
+        margin-inline: auto;
+        padding: 0.125rem 0.5rem;
+        border: 1px solid currentColor;
+        border-radius: 0.375rem;
+        color: #174ee7;
+        font-weight: 500;
+      }
+
+      .youtube-guide-caption {
+        margin-top: 0.75rem;
+        font-size: 1.125rem;
+        line-height: 1.5;
+      }
+</style>
+
+
+    <style>      .welcome-guide {
+        display: grid;
+        gap: 1.25rem;
+        max-width: 28rem;
+        margin: 2rem auto 0;
+        padding: 0;
+        list-style: none;
+        text-align: left;
+      }
+
+      @media (min-width: 60rem) {
+        .welcome-guide {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          max-width: 70rem;
+        }
+      }
+
+      .welcome-guide > li {
+        padding: 1rem;
+        border: 1px solid #dce5f1;
+        border-radius: 1rem;
+        background: #fff;
+        box-shadow: 0 6px 18px rgb(15 23 42 / 5%);
+      }
+
+      .welcome-guide-title {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        color: #111827;
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+
+      .welcome-guide-number {
+        display: grid;
+        flex: 0 0 2rem;
+        place-items: center;
+        height: 2rem;
+        border-radius: 50%;
+        background: #dbeafe;
+        color: #1e40af;
+        font-size: 1rem;
+      }
+
+      .welcome-guide .youtube-guide-art {
+        min-height: 11.25rem;
+        margin-top: 0.875rem;
+        padding: 1rem;
+        border: 0;
+        border-radius: 0.75rem;
+        background:
+          radial-gradient(circle, rgb(59 130 246 / 20%) 1px, transparent 1px) 0 0 / 12px 12px,
+          linear-gradient(145deg, #e5efff, #f8fbff);
+      }
+
+      .welcome-guide .youtube-guide-music,
+      .welcome-guide-toolbar .youtube-guide-toolbar {
+        box-shadow: 0 7px 18px rgb(30 64 175 / 15%);
+      }
+
+      .welcome-guide-toolbar {
+        position: relative;
+        margin-bottom: 1.25rem;
+      }
+
+      .welcome-guide-toolbar .youtube-guide-toolbar {
+        gap: 0.875rem;
+        padding: 0.625rem 0.75rem;
+      }
+
+      .welcome-guide-toolbar .youtube-guide-extension {
+        border-color: #60a5fa;
+        background: #fff;
+        box-shadow: 0 0 0 4px #dbeafe;
+      }
+
+      .welcome-guide-cursor {
+        position: absolute;
+        top: calc(50% + 0.375rem);
+        right: -0.375rem;
+      }
+
+      .welcome-guide-caption {
+        margin-top: 0.875rem;
+        color: #475569;
+        font-size: 1.0625rem;
+        line-height: 1.5;
+      }
+
+      html.dark .welcome-guide > li {
+        border-color: #334155;
+        background: #1a2435;
+      }
+
+      html.dark .welcome-guide-title { color: #f9fafb; }
+      html.dark .welcome-guide-number { background: #1e3a8a; color: #dbeafe; }
+      html.dark .welcome-guide-caption { color: #cbd5e1; }
+
+      html.dark .welcome-guide .youtube-guide-art {
+        background:
+          radial-gradient(circle, rgb(147 197 253 / 23%) 1px, transparent 1px) 0 0 / 12px 12px,
+          linear-gradient(145deg, #243658, #192640);
+      }
+</style>
+
 
     <link rel="canonical" href="https://pitch-changer.com/pitch-changer-extension/welcome/" />
 <link rel="alternate" hreflang="en" href="https://pitch-changer.com/pitch-changer-extension/welcome/" />
@@ -373,8 +748,8 @@
 
 
 <main class="py-8 px-4 mx-auto max-w-screen-xl text-center lg:py-12 lg:px-12" data-ui-review="extension-welcome">
-  <div class="mx-auto" style="max-width: 48rem" aria-live="polite">
-    <div id="install-instructions">
+  <div aria-live="polite">
+    <div id="install-instructions" class="mx-auto" style="max-width: 48rem">
       <h1 class="mb-6 text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white md:text-5xl">Install Pitch Changer to change the key of songs as they play.</h1>
       <div class="mx-auto" style="max-width: 24rem">
         <a
@@ -392,13 +767,85 @@
       </div>
     </div>
     <div id="installed-instructions" hidden>
-      <h1 class="mb-6 text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white md:text-5xl">Welcome to Pitch Changer!</h1>
-      <div id="pin-instructions" hidden>
+      <h1 class="mx-auto mb-6 text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white md:text-5xl" style="max-width: 48rem">Welcome to Pitch Changer!</h1>
+      <div id="pin-instructions" class="mx-auto" style="max-width: 48rem" hidden>
         <p class="text-xl">Click the puzzle icon in the top-right corner, then pin the extension as shown below.</p>
         <img src="/assets/images/pin-pitch-changer-e4188b070ac50cb4.png" width="1577" height="1035" class="mx-auto my-6 max-w-full h-auto rounded-lg" alt="The pin button next to Pitch Changer in the Extensions menu" />
         <p class="text-xl">After pinning, go to YouTube or another music website, click the extension icon, and adjust the pitch as desired!</p>
       </div>
-      <p id="toolbar-instructions" class="text-xl" hidden>Go to YouTube or another music website, click the Pitch Changer icon in your toolbar, and adjust the pitch as desired!</p>
+      <div id="toolbar-instructions" hidden>
+        <ol class="welcome-guide" role="list" data-ui-review="extension-welcome-guide">
+          <li>
+            <h2 class="welcome-guide-title"><span class="welcome-guide-number" aria-hidden="true">1</span>Open a music website</h2>
+            <div class="youtube-guide-art youtube-guide-browser" role="img" aria-label="A music website with album art, a progress bar, and previous, play, and next controls.">
+
+  <div class="youtube-guide-window youtube-guide-music" aria-hidden="true">
+    <div class="youtube-guide-toolbar">
+      <span class="youtube-guide-window-dots">● ● ●</span>
+      <span class="youtube-guide-address"></span>
+    </div>
+    <div class="youtube-guide-music-body">
+      <span class="youtube-guide-cover">♫</span>
+      <div class="youtube-guide-song">
+        <span class="youtube-guide-song-title"></span>
+        <span class="youtube-guide-song-subtitle"></span>
+        <span class="youtube-guide-song-progress"></span>
+        <div class="youtube-guide-transport">
+          <span class="youtube-guide-skip youtube-guide-previous"></span>
+          <span class="youtube-guide-start"></span>
+          <span class="youtube-guide-skip"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+            <p class="welcome-guide-caption">Play a song on YouTube or another music website.</p>
+          </li>
+          <li>
+            <h2 class="welcome-guide-title"><span class="welcome-guide-number" aria-hidden="true">2</span>Open Pitch Changer</h2>
+            <div class="youtube-guide-art youtube-guide-browser" role="img" aria-label="The highlighted Pitch Changer icon at the right end of the browser toolbar.">
+
+  <div class="youtube-guide-window welcome-guide-toolbar" aria-hidden="true">
+    <div class="youtube-guide-toolbar">
+      <span class="youtube-guide-address"></span>
+      <span class="youtube-guide-extension"><img src="/assets/images/128-d51569c73bfb6c70.png" width="32" height="32" alt="" loading="lazy" /></span>
+    </div>
+
+    <img class="welcome-guide-cursor" src="/assets/images/cursor-262319790ba112da.svg" width="44" height="44" alt="" loading="lazy" />
+
+  </div>
+
+</div>
+
+            <p class="welcome-guide-caption">Click the Pitch Changer icon in your toolbar.</p>
+          </li>
+          <li>
+            <h2 class="welcome-guide-title"><span class="welcome-guide-number" aria-hidden="true">3</span>Change the pitch</h2>
+            <div class="youtube-guide-art youtube-guide-browser" role="img" aria-label="The Pitch Changer popup below its toolbar icon, with the slider set to plus two semitones.">
+
+  <div class="youtube-guide-window" aria-hidden="true">
+    <div class="youtube-guide-toolbar">
+      <span class="youtube-guide-address"></span>
+      <span class="youtube-guide-extension"><img src="/assets/images/128-d51569c73bfb6c70.png" width="32" height="32" alt="" loading="lazy" /></span>
+    </div>
+
+    <div class="youtube-guide-popup">
+      <div>Pitch Change (semitones):</div>
+      <div class="youtube-guide-track"></div>
+      <div class="youtube-guide-readout"><span>+2</span></div>
+      <span class="youtube-guide-reset">Reset</span>
+    </div>
+
+  </div>
+
+</div>
+
+            <p class="welcome-guide-caption">Move the slider left to lower the key or right to raise it.</p>
+          </li>
+        </ol>
+      </div>
     </div>
   </div>
 </main>
