@@ -485,8 +485,14 @@
       }
 
       .welcome-guide .youtube-guide-track .welcome-guide-cursor {
-        top: 50%;
-        left: calc(var(--pitch-position) + 0.125rem);
+        top: calc(50% + 0.125rem);
+        left: calc(var(--pitch-position) - 0.21875rem);
+        width: 2.25rem;
+        height: auto;
+      }
+
+      .welcome-guide .youtube-guide-readout span {
+        left: calc(var(--pitch-position) - 0.5rem);
       }
 
       .welcome-guide-caption {
