@@ -444,24 +444,29 @@
           linear-gradient(145deg, #e5efff, #f8fbff);
       }
 
-      .welcome-guide-toolbar .youtube-guide-toolbar {
-        box-shadow: 0 7px 18px rgb(30 64 175 / 15%);
-      }
-
       .welcome-guide-toolbar {
         position: relative;
         margin-bottom: 1.25rem;
       }
 
+      .welcome-guide .youtube-guide-toolbar { border-color: #e1e3e1; }
+      .welcome-guide .youtube-guide-address { background: #edf2f9; }
+
       .welcome-guide-toolbar .youtube-guide-toolbar {
         gap: 0.875rem;
         padding: 0.625rem 0.75rem;
+        box-shadow: 0 7px 18px rgb(30 64 175 / 15%);
+      }
+
+      .welcome-guide .youtube-guide-extension {
+        border-color: #aeaeae;
+        background: #e1e1e1;
+        color: #000;
       }
 
       .welcome-guide-toolbar .youtube-guide-extension {
-        border-color: #60a5fa;
-        background: #fff;
-        box-shadow: 0 0 0 4px #dbeafe;
+        border-color: #bdbdbd;
+        background: #f2f2f2;
       }
 
       .welcome-guide-cursor {
@@ -484,7 +489,12 @@
 
       .welcome-guide .youtube-guide-popup {
         padding-bottom: 1.5rem;
+        border-color: #e1e3e1;
+        background: #f9fafb;
       }
+
+      .welcome-guide .youtube-guide-track { background: #d1d5db; }
+      .welcome-guide .youtube-guide-track::after { background: #1c64f2; }
 
       .welcome-guide .youtube-guide-track .welcome-guide-cursor {
         top: calc(50% + 0.125rem);
@@ -526,11 +536,12 @@
       html.dark .welcome-guide .youtube-guide-extension {
         border-color: #969696;
         background: #6b6b6b;
+        color: #fff;
       }
 
       html.dark .welcome-guide-toolbar .youtube-guide-extension {
-        border-color: #3f83f8;
-        box-shadow: 0 0 0 4px rgb(63 131 248 / 22%);
+        border-color: #838383;
+        background: #505050;
       }
 
       html.dark .welcome-guide .youtube-guide-popup {
@@ -540,7 +551,6 @@
       }
 
       html.dark .welcome-guide .youtube-guide-track { background: #384151; }
-      html.dark .welcome-guide .youtube-guide-track::after { background: #1c64f2; }
 </style>
 
 
@@ -878,7 +888,13 @@
   <div class="youtube-guide-window welcome-guide-toolbar" aria-hidden="true">
     <div class="youtube-guide-toolbar">
       <span class="youtube-guide-address"></span>
-      <span class="youtube-guide-extension"><img src="/assets/images/128-d51569c73bfb6c70.png" width="32" height="32" alt="" loading="lazy" /></span>
+      <span class="youtube-guide-extension"><svg viewBox="14.5 13 98 98" width="20" height="20" aria-hidden="true">
+  <g fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+    <path d="M56.3 18.8h-3l-.1 17.1-16.5 2.3-.1-15.6h-2.8l-.1 16.1-13.1 1.9v5l13.1-1.8v21.6l-13.1 2v4.9l13.1-1.7V87h2.9l.2-17 16.4-2.3.1 15.6h3V67.2l13.2-2-.1-4.9-13.1 1.7V40.5l13.2-2-.1-5-13.1 1.8zm-3.1 22.1.1 21.7-16.6 2.4-.1-21.7z"/>
+    <path d="M76.4 38.4l4.8.1v31.7c4.2-4.9 8.6-7.5 13.5-7.5 6.8 0 11.7 4.4 11.7 10.5 0 9.7-9.6 18-21.5 26.9-2.1 1.6-3.7 3.2-4.9 4.7h-3.7zm4.8 36.6c3.2-5 7.9-8.5 12.6-8.5 3.7 0 6.3 3 6.3 7.4 0 8.5-7.5 15.9-18.8 25.2z"/>
+  </g>
+</svg>
+</span>
     </div>
 
     <img class="welcome-guide-cursor" src="/assets/images/cursor-262319790ba112da.svg" width="44" height="44" alt="" loading="lazy" />
@@ -897,7 +913,13 @@
   <div class="youtube-guide-window" aria-hidden="true">
     <div class="youtube-guide-toolbar">
       <span class="youtube-guide-address"></span>
-      <span class="youtube-guide-extension"><img src="/assets/images/128-d51569c73bfb6c70.png" width="32" height="32" alt="" loading="lazy" /></span>
+      <span class="youtube-guide-extension"><svg viewBox="14.5 13 98 98" width="20" height="20" aria-hidden="true">
+  <g fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+    <path d="M56.3 18.8h-3l-.1 17.1-16.5 2.3-.1-15.6h-2.8l-.1 16.1-13.1 1.9v5l13.1-1.8v21.6l-13.1 2v4.9l13.1-1.7V87h2.9l.2-17 16.4-2.3.1 15.6h3V67.2l13.2-2-.1-4.9-13.1 1.7V40.5l13.2-2-.1-5-13.1 1.8zm-3.1 22.1.1 21.7-16.6 2.4-.1-21.7z"/>
+    <path d="M76.4 38.4l4.8.1v31.7c4.2-4.9 8.6-7.5 13.5-7.5 6.8 0 11.7 4.4 11.7 10.5 0 9.7-9.6 18-21.5 26.9-2.1 1.6-3.7 3.2-4.9 4.7h-3.7zm4.8 36.6c3.2-5 7.9-8.5 12.6-8.5 3.7 0 6.3 3 6.3 7.4 0 8.5-7.5 15.9-18.8 25.2z"/>
+  </g>
+</svg>
+</span>
     </div>
 
     <div class="youtube-guide-popup">
