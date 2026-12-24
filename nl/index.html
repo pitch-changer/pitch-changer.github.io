@@ -745,16 +745,16 @@
   <div data-role="empty-state">
     <h2 id="pitch-widget-title" class="pw-heading text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100">De toonsoort van een nummer veranderen</h2>
     <div class="pw-picker" data-role="picker">
-      <label class="text-3xl">Audiobestand kiezen<input data-role="file" type="file" accept="audio/*,video/*,.wav,.mp3,.flac,.m4a,.ogg,.aac,.aiff,.aif,.mp4,.webm,.mov,.m4v" aria-label="Audiobestand kiezen" /></label>
+      <label class="text-3xl">Kies audiobestand<input data-role="file" type="file" accept="audio/*,video/*,.wav,.mp3,.flac,.m4a,.ogg,.aac,.aiff,.aif,.mp4,.webm,.mov,.m4v" aria-label="Kies audiobestand" /></label>
       
-      <span class="text-3xl">of een bestand hierheen slepen</span>
+      <span class="text-3xl">of sleep een bestand hierheen</span>
     </div>
     
     <p class="pw-intro text-xl text-gray-500 dark:text-gray-400">Vind een toonsoort die prettig is om mee te zingen of te spelen. Exporteer het resultaat indien nodig.</p>
   </div>
   <div class="pw-file" data-role="file-details" hidden>
     <span class="pw-filename" data-role="filename"></span><time data-role="duration"></time>
-    <button type="button" class="text-xl" data-role="clear">Bestand verwijderen</button>
+    <button type="button" class="text-xl" data-role="clear">Verwijder bestand</button>
   </div>
   <div data-role="controls" hidden>
     <button type="button" class="pw-video-preview" data-role="video-preview" aria-label="Afspelen" aria-pressed="false" disabled hidden></button>
@@ -771,18 +771,18 @@
   <output data-role="pitch-value" for="pitch-widget-pitch">0</output>
 </div>
 <div class="pw-pitch-controls">
-  <button type="button" class="text-xl" data-role="minus" aria-label="Toonhoogte met een halve toon verlagen" disabled>−</button>
+  <button type="button" class="text-xl" data-role="minus" aria-label="Verlaag de toonhoogte met een halve toon" disabled>−</button>
   <div>
     <input id="pitch-widget-pitch" type="range" data-role="pitch" min="-12" max="12" step="1" value="0" aria-valuetext="Halve tonen: 0" disabled />
     <div class="pw-pitch-scale" aria-hidden="true"><span>−12</span><span>0</span><span>+12</span></div>
   </div>
-  <button type="button" class="text-xl" data-role="plus" aria-label="Toonhoogte met een halve toon verhogen" disabled>+</button>
+  <button type="button" class="text-xl" data-role="plus" aria-label="Verhoog de toonhoogte met een halve toon" disabled>+</button>
 </div>
 
 
     <div class="pw-actions" data-role="actions" hidden>
       
-      <button type="button" class="text-xl" data-role="reset" disabled>Toonhoogte herstellen</button>
+      <button type="button" class="text-xl" data-role="reset" disabled>Herstel toonhoogte</button>
       
       <button type="button" data-role="download" class="pw-primary text-xl" disabled>Resultaat opslaan</button>
     </div>
@@ -792,7 +792,7 @@
   <span class="pw-status" role="status" aria-live="polite" data-role="status"></span>
   <p class="pw-error text-xl text-red-700 dark:text-red-300" role="alert" data-role="error"></p>
   <noscript><p class="pw-noscript text-xl text-red-700 dark:text-red-300">Schakel JavaScript in om de toonsoort van een audio- of videobestand te veranderen.</p></noscript>
-  <script type="application/json" data-config>{"strings":{"title":"De toonsoort van een nummer veranderen","intro":"Vind een toonsoort die prettig is om mee te zingen of te spelen. Exporteer het resultaat indien nodig.","choose":"Audiobestand kiezen","drop":"of een bestand hierheen slepen","no_file":"Geen bestand geselecteerd","clear":"Bestand verwijderen","play":"Afspelen","stop":"Stoppen","seek":"Afspeelpositie","pitch":"Toonhoogte in halve tonen","pitch_value":"Halve tonen: VALUE","lower":"Toonhoogte met een halve toon verlagen","higher":"Toonhoogte met een halve toon verhogen","reset":"Toonhoogte herstellen","download":"Resultaat opslaan","download_audio":"Audio opslaan","video_preview":"Videovoorbeeld","cancel":"Exporteren annuleren","loading":"Bezig met verwerken…","ready":"Klaar. Klik op Afspelen en pas de toonsoort tijdens het luisteren aan.","preparing":"Audio voorbereiden (halve tonen: PITCH)…","exporting":"Resultaat voorbereiden (halve tonen: PITCH): PROGRESS%","exported":"Resultaat gereed (halve tonen: PITCH).","canceled":"Exporteren geannuleerd.","noscript":"Schakel JavaScript in om de toonsoort van een audio- of videobestand te veranderen.","errors":{"empty":"Dit bestand is leeg. Kies een audio- of videobestand.","export_memory":"Deze opname is te groot om hier op te slaan. Probeer een andere browser of gebruik een kortere versie.","one_file":"Kies één audio- of videobestand tegelijk.","decode":"Dit bestand kon niet worden geopend. Probeer een ander audio- of videobestand in een ondersteund formaat.","processor":"De toonhoogtebewerking kon niet starten. Klik opnieuw op Afspelen of laad de pagina opnieuw en kies je bestand.","capability":"De toonhoogte kan in deze browser niet worden aangepast. Probeer een andere browser.","export":"Het resultaat kon niet worden voorbereid. Probeer het opnieuw op te slaan."}},"limits":{"buffered_export_bytes":536870912,"max_sample_rate":48000},"assets":{"worklet":"/assets/widget/worklet-d9e763dfcfac0076.js","worker":"/assets/widget/worker-63562a4b13629c6d.js","stream":"/assets/widget/stream-f094e8371f357095.js"}}</script>
+  <script type="application/json" data-config>{"strings":{"title":"De toonsoort van een nummer veranderen","intro":"Vind een toonsoort die prettig is om mee te zingen of te spelen. Exporteer het resultaat indien nodig.","choose":"Kies audiobestand","drop":"of sleep een bestand hierheen","no_file":"Geen bestand geselecteerd","clear":"Verwijder bestand","play":"Afspelen","stop":"Stoppen","seek":"Afspeelpositie","pitch":"Toonhoogte in halve tonen","pitch_value":"Halve tonen: VALUE","lower":"Verlaag de toonhoogte met een halve toon","higher":"Verhoog de toonhoogte met een halve toon","reset":"Herstel toonhoogte","download":"Resultaat opslaan","download_audio":"Audio opslaan","video_preview":"Videovoorbeeld","cancel":"Exporteren annuleren","loading":"Bezig met verwerken…","ready":"Klaar. Klik op Afspelen en pas de toonsoort tijdens het luisteren aan.","preparing":"Audio voorbereiden (halve tonen: PITCH)…","exporting":"Resultaat voorbereiden (halve tonen: PITCH): PROGRESS%","exported":"Resultaat gereed (halve tonen: PITCH).","canceled":"Exporteren geannuleerd.","noscript":"Schakel JavaScript in om de toonsoort van een audio- of videobestand te veranderen.","errors":{"empty":"Dit bestand is leeg. Kies een audio- of videobestand.","export_memory":"Deze opname is te groot om hier op te slaan. Probeer een andere browser of gebruik een kortere versie.","one_file":"Kies één audio- of videobestand tegelijk.","decode":"Dit bestand kon niet worden geopend. Probeer een ander audio- of videobestand in een ondersteund formaat.","processor":"De toonhoogtebewerking kon niet starten. Klik opnieuw op Afspelen of laad de pagina opnieuw en kies je bestand.","capability":"De toonhoogte kan in deze browser niet worden aangepast. Probeer een andere browser.","export":"Het resultaat kon niet worden voorbereid. Probeer het opnieuw op te slaan."}},"limits":{"buffered_export_bytes":536870912,"max_sample_rate":48000},"assets":{"worklet":"/assets/widget/worklet-d9e763dfcfac0076.js","worker":"/assets/widget/worker-63562a4b13629c6d.js","stream":"/assets/widget/stream-f094e8371f357095.js"}}</script>
 </section>
 
     <div>
@@ -863,16 +863,16 @@
   <div data-role="empty-state">
     <h3 id="pitch-widget-online-title" class="pw-heading text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100">De toonsoort van een nummer veranderen</h3>
     <div class="pw-picker" data-role="picker">
-      <label class="text-3xl">Audiobestand kiezen<input data-role="file" type="file" accept="audio/*,video/*,.wav,.mp3,.flac,.m4a,.ogg,.aac,.aiff,.aif,.mp4,.webm,.mov,.m4v" aria-label="Audiobestand kiezen" /></label>
+      <label class="text-3xl">Kies audiobestand<input data-role="file" type="file" accept="audio/*,video/*,.wav,.mp3,.flac,.m4a,.ogg,.aac,.aiff,.aif,.mp4,.webm,.mov,.m4v" aria-label="Kies audiobestand" /></label>
       
-      <span class="text-3xl">of een bestand hierheen slepen</span>
+      <span class="text-3xl">of sleep een bestand hierheen</span>
     </div>
     
     <p class="pw-intro text-xl text-gray-500 dark:text-gray-400">Vind een toonsoort die prettig is om mee te zingen of te spelen. Exporteer het resultaat indien nodig.</p>
   </div>
   <div class="pw-file" data-role="file-details" hidden>
     <span class="pw-filename" data-role="filename"></span><time data-role="duration"></time>
-    <button type="button" class="text-xl" data-role="clear">Bestand verwijderen</button>
+    <button type="button" class="text-xl" data-role="clear">Verwijder bestand</button>
   </div>
   <div data-role="controls" hidden>
     <button type="button" class="pw-video-preview" data-role="video-preview" aria-label="Afspelen" aria-pressed="false" disabled hidden></button>
@@ -889,18 +889,18 @@
   <output data-role="pitch-value" for="pitch-widget-online-pitch">0</output>
 </div>
 <div class="pw-pitch-controls">
-  <button type="button" class="text-xl" data-role="minus" aria-label="Toonhoogte met een halve toon verlagen" disabled>−</button>
+  <button type="button" class="text-xl" data-role="minus" aria-label="Verlaag de toonhoogte met een halve toon" disabled>−</button>
   <div>
     <input id="pitch-widget-online-pitch" type="range" data-role="pitch" min="-12" max="12" step="1" value="0" aria-valuetext="Halve tonen: 0" disabled />
     <div class="pw-pitch-scale" aria-hidden="true"><span>−12</span><span>0</span><span>+12</span></div>
   </div>
-  <button type="button" class="text-xl" data-role="plus" aria-label="Toonhoogte met een halve toon verhogen" disabled>+</button>
+  <button type="button" class="text-xl" data-role="plus" aria-label="Verhoog de toonhoogte met een halve toon" disabled>+</button>
 </div>
 
 
     <div class="pw-actions" data-role="actions" hidden>
       
-      <button type="button" class="text-xl" data-role="reset" disabled>Toonhoogte herstellen</button>
+      <button type="button" class="text-xl" data-role="reset" disabled>Herstel toonhoogte</button>
       
       <button type="button" data-role="download" class="pw-primary text-xl" disabled>Resultaat opslaan</button>
     </div>
@@ -910,7 +910,7 @@
   <span class="pw-status" aria-live="off" data-role="status"></span>
   <p class="pw-error text-xl text-red-700 dark:text-red-300" aria-live="off" data-role="error"></p>
   <noscript><p class="pw-noscript text-xl text-red-700 dark:text-red-300">Schakel JavaScript in om de toonsoort van een audio- of videobestand te veranderen.</p></noscript>
-  <script type="application/json" data-config>{"strings":{"title":"De toonsoort van een nummer veranderen","intro":"Vind een toonsoort die prettig is om mee te zingen of te spelen. Exporteer het resultaat indien nodig.","choose":"Audiobestand kiezen","drop":"of een bestand hierheen slepen","no_file":"Geen bestand geselecteerd","clear":"Bestand verwijderen","play":"Afspelen","stop":"Stoppen","seek":"Afspeelpositie","pitch":"Toonhoogte in halve tonen","pitch_value":"Halve tonen: VALUE","lower":"Toonhoogte met een halve toon verlagen","higher":"Toonhoogte met een halve toon verhogen","reset":"Toonhoogte herstellen","download":"Resultaat opslaan","download_audio":"Audio opslaan","video_preview":"Videovoorbeeld","cancel":"Exporteren annuleren","loading":"Bezig met verwerken…","ready":"Klaar. Klik op Afspelen en pas de toonsoort tijdens het luisteren aan.","preparing":"Audio voorbereiden (halve tonen: PITCH)…","exporting":"Resultaat voorbereiden (halve tonen: PITCH): PROGRESS%","exported":"Resultaat gereed (halve tonen: PITCH).","canceled":"Exporteren geannuleerd.","noscript":"Schakel JavaScript in om de toonsoort van een audio- of videobestand te veranderen.","errors":{"empty":"Dit bestand is leeg. Kies een audio- of videobestand.","export_memory":"Deze opname is te groot om hier op te slaan. Probeer een andere browser of gebruik een kortere versie.","one_file":"Kies één audio- of videobestand tegelijk.","decode":"Dit bestand kon niet worden geopend. Probeer een ander audio- of videobestand in een ondersteund formaat.","processor":"De toonhoogtebewerking kon niet starten. Klik opnieuw op Afspelen of laad de pagina opnieuw en kies je bestand.","capability":"De toonhoogte kan in deze browser niet worden aangepast. Probeer een andere browser.","export":"Het resultaat kon niet worden voorbereid. Probeer het opnieuw op te slaan."}},"limits":{"buffered_export_bytes":536870912,"max_sample_rate":48000},"assets":{"worklet":"/assets/widget/worklet-d9e763dfcfac0076.js","worker":"/assets/widget/worker-63562a4b13629c6d.js","stream":"/assets/widget/stream-f094e8371f357095.js"}}</script>
+  <script type="application/json" data-config>{"strings":{"title":"De toonsoort van een nummer veranderen","intro":"Vind een toonsoort die prettig is om mee te zingen of te spelen. Exporteer het resultaat indien nodig.","choose":"Kies audiobestand","drop":"of sleep een bestand hierheen","no_file":"Geen bestand geselecteerd","clear":"Verwijder bestand","play":"Afspelen","stop":"Stoppen","seek":"Afspeelpositie","pitch":"Toonhoogte in halve tonen","pitch_value":"Halve tonen: VALUE","lower":"Verlaag de toonhoogte met een halve toon","higher":"Verhoog de toonhoogte met een halve toon","reset":"Herstel toonhoogte","download":"Resultaat opslaan","download_audio":"Audio opslaan","video_preview":"Videovoorbeeld","cancel":"Exporteren annuleren","loading":"Bezig met verwerken…","ready":"Klaar. Klik op Afspelen en pas de toonsoort tijdens het luisteren aan.","preparing":"Audio voorbereiden (halve tonen: PITCH)…","exporting":"Resultaat voorbereiden (halve tonen: PITCH): PROGRESS%","exported":"Resultaat gereed (halve tonen: PITCH).","canceled":"Exporteren geannuleerd.","noscript":"Schakel JavaScript in om de toonsoort van een audio- of videobestand te veranderen.","errors":{"empty":"Dit bestand is leeg. Kies een audio- of videobestand.","export_memory":"Deze opname is te groot om hier op te slaan. Probeer een andere browser of gebruik een kortere versie.","one_file":"Kies één audio- of videobestand tegelijk.","decode":"Dit bestand kon niet worden geopend. Probeer een ander audio- of videobestand in een ondersteund formaat.","processor":"De toonhoogtebewerking kon niet starten. Klik opnieuw op Afspelen of laad de pagina opnieuw en kies je bestand.","capability":"De toonhoogte kan in deze browser niet worden aangepast. Probeer een andere browser.","export":"Het resultaat kon niet worden voorbereid. Probeer het opnieuw op te slaan."}},"limits":{"buffered_export_bytes":536870912,"max_sample_rate":48000},"assets":{"worklet":"/assets/widget/worklet-d9e763dfcfac0076.js","worker":"/assets/widget/worker-63562a4b13629c6d.js","stream":"/assets/widget/stream-f094e8371f357095.js"}}</script>
 </section>
 <p class="mt-6">Als je het audiobestand niet hebt, kun je de browserextensie <a class="underline" href="https://chromewebstore.google.com/detail/pitch-changer/ledkjiplmbjfmnblpkpckbahgphoajfb">Toonhoogte veranderen</a> gebruiken om de toonsoort van nummers op YouTube en andere websites te veranderen.</p>
 </section>
