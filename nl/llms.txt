@@ -1,12 +1,12 @@
 # Pitch Changer
 
-> Pitch Changer helpt je om te oefenen, les te geven, te zingen en tracks voor te bereiden in een comfortabelere toonsoort, of je nu in de browser werkt of met audiobestanden op Apple-apparaten.
+> Pitch Changer helpt je om te oefenen, les te geven, te zingen en tracks voor te bereiden in een comfortabelere toonsoort, of je nu op een website luistert, een audiobestand in de browser bewerkt of de app op Apple-apparaten gebruikt.
 
 Deze referentie bundelt de beschikbare Pitch Changer-pagina's in deze taal en houdt de focus op muzikale taken, bestandsbeheer en het kiezen van de juiste versie van het hulpmiddel.
 
 ## Site
 
-- [Pitch Changer](https://pitch-changer.com/nl/): Begin hier om te zien hoe Pitch Changer zangers, docenten, instrumentalisten, producers en dj's helpt bij het veranderen van toonsoorten, het transponeren van nummers en het kiezen tussen de website-extensie en de offline-app voor bestanden.
+- [Pitch Changer](https://pitch-changer.com/nl/): Verander toonsoorten en transponeer nummers met de browserextensie voor websites, het online hulpmiddel voor audiobestanden of de offline-app voor iPhone, iPad en Mac.
 
 
 ## Kies de juiste versie
@@ -23,6 +23,10 @@ Van oefenen tot productie: Pitch Changer helpt je om nummers te transponeren, to
 
 Perfect voor: producers, dj's, docenten en muzikanten die met lokale audiobestanden werken.
 
+### Pitch Changer Online
+
+Kies een audiobestand en verhoog of verlaag de toonsoort zonder het tempo te veranderen. Pas de toonsoort tijdens het afspelen aan tot je prettig kunt meezingen of meespelen. Je kunt de getransponeerde audio ook exporteren.
+
 ## Wie gebruikt Pitch Changer?
 
 - **Zangcoaches en zangers**: Pas de toonsoort van elk nummer snel aan de stemomvang van een leerling aan. Oefen in verschillende toonsoorten, probeer alternatieven uit en maak lastige nummers comfortabeler om te zingen.
@@ -31,10 +35,11 @@ Perfect voor: producers, dj's, docenten en muzikanten die met lokale audiobestan
 - **Docenten en leerlingen**: Maak aangepaste versies van nummers voor lessen, muziektheorie-demo's en gerichte oefensessies.
 ## Veelgestelde vragen
 
-### Wat is het verschil tussen Pitch Changer Extension en Pitch Changer App?
+### Wat is het verschil tussen de drie versies van Pitch Changer?
 
-- Pitch Changer Extension is een browserextensie die de toonsoort van nummers direct verandert op websites zoals YouTube en andere audio- of videoplatforms.
+- Toonhoogte veranderen is een browserextensie die de toonsoort van nummers direct verandert op websites zoals YouTube en andere audio- of videoplatforms.
 - Pitch Changer App is een zelfstandige iPhone-, iPad- en Mac-app die offline werkt met je eigen audiobestanden en meerdere tracks tegelijk kan batchverwerken.
+- Met Pitch Changer Online kun je de toonsoort van een audiobestand direct in de browser veranderen, het resultaat beluisteren en de getransponeerde audio opslaan.
 
 
 
@@ -42,6 +47,7 @@ Perfect voor: producers, dj's, docenten en muzikanten die met lokale audiobestan
 
 - De Pitch Changer-extensie draait in je browser en is bedoeld voor online content, dus meestal gebruik je die terwijl je verbonden bent met internet.
 - De iPhone-, iPad- en Mac-app werkt volledig offline met lokale audiobestanden, dus na installatie kun je hem zonder actieve verbinding gebruiken.
+- Je hebt een internetverbinding nodig om Pitch Changer Online te openen. Het audiobestand wordt direct in je browser verwerkt.
 
 
 

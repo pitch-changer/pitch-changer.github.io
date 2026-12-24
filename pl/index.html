@@ -4,9 +4,9 @@
     <title>Pitch Changer: zmień tonację utworu online i offline</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Zmieniaj tonację utworów na dowolnej stronie i transponuj muzykę do ćwiczeń, karaoke lub produkcji. Dostępne jako rozszerzenie przeglądarki i aplikacja na iPhone&#39;a, iPada oraz Maca." />
+    <meta name="description" content="Zmieniaj tonację utworów i transponuj muzykę do ćwiczeń, karaoke lub produkcji. Korzystaj z plików audio online, rozszerzenia do stron lub aplikacji na iPhone&#39;a, iPada i Maca." />
     <meta property="og:title" content="Pitch Changer: zmień tonację utworu online i offline" />
-    <meta property="og:description" content="Zmieniaj tonację utworów na dowolnej stronie i transponuj muzykę do ćwiczeń, karaoke lub produkcji. Dostępne jako rozszerzenie przeglądarki i aplikacja na iPhone&#39;a, iPada oraz Maca." />
+    <meta property="og:description" content="Zmieniaj tonację utworów i transponuj muzykę do ćwiczeń, karaoke lub produkcji. Korzystaj z plików audio online, rozszerzenia do stron lub aplikacji na iPhone&#39;a, iPada i Maca." />
     <meta property="og:url" content="https://pitch-changer.com/pl/" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://pitch-changer.com/extension.png" />
@@ -57,6 +57,12 @@
     </script>
 
 <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/assets/widget/css-438df754bf3b26a0.css" />
+
+
+    <script type="module" src="/assets/widget/ui-81ea728bf39725eb.js"></script>
+
 
     <link rel="canonical" href="https://pitch-changer.com/pl/" />
 <link rel="alternate" hreflang="en" href="https://pitch-changer.com/" />
@@ -170,6 +176,11 @@
           white-space: normal;
         }
 
+        .site-navigation a:only-child {
+          flex: 0 1 auto;
+          padding-inline: 1rem;
+        }
+
         .site-topbar-locale {
           grid-column: 2;
           grid-row: 1;
@@ -181,33 +192,75 @@
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
         }
+
+        .site-navigation:has(> a:only-child) {
+          display: flex;
+        }
+
+        .home-page {
+          overflow-wrap: anywhere;
+        }
+
+        .home-page h2 {
+          word-break: keep-all;
+        }
+
+        .home-page [data-ui-review="page-nav"] a {
+          display: inline-block;
+          max-width: 100%;
+          white-space: normal;
+        }
+
+        .home-page header a,
+        .home-page #get-started a,
+        .home-page #extension a.inline-flex,
+        .home-page #app a.inline-flex {
+          max-width: 100%;
+          padding-inline: clamp(1rem, 5vw, 2rem);
+          font-size: clamp(1.375rem, 6.9vw, 1.875rem);
+          word-break: keep-all;
+        }
+
+        .home-page header a,
+        .home-page #get-started a {
+          max-width: calc(100% - 1rem);
+        }
+
+        .home-page header a > div,
+        .home-page #get-started a > div,
+        .home-page #extension > div,
+        .home-page #app > div {
+          min-width: 0;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .site-topbar {
+          gap: 0.625rem;
+          padding: 0.75rem;
+        }
+
+        .site-brand {
+          font-size: 1.125rem;
+        }
+
+        .site-topbar .locale-switcher summary {
+          gap: 0.375rem;
+          padding-inline: 0.5rem;
+        }
+
+        .site-topbar .locale-switcher summary .locale-switcher-abbr {
+          display: none;
+        }
+
+        footer nobr {
+          white-space: normal;
+        }
       }
 
       .locale-switcher {
         position: relative;
         display: inline-flex;
-      }
-
-      .hero-topbar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: 0.75rem;
-      }
-
-      .hero-topbar-spacer {
-        display: none;
-      }
-
-      .hero-topbar-update {
-        max-width: 100%;
-      }
-
-      .hero-topbar-switcher {
-        display: flex;
-        justify-content: center;
-        width: 100%;
       }
 
       .locale-switcher summary {
@@ -218,6 +271,18 @@
         display: none;
       }
 
+
+      @media (pointer: coarse) {
+        .locale-switcher summary {
+          position: relative;
+        }
+
+        .locale-switcher summary::after {
+          position: absolute;
+          inset: -4px 0;
+          content: "";
+        }
+      }
       .locale-switcher-menu {
         position: absolute;
         right: 0;
@@ -251,7 +316,7 @@
         outline: none;
       }
 
-      .locale-switcher-link[aria-current="true"] {
+      .locale-switcher-link[aria-current="page"] {
         background: #dbeafe;
         color: #1d4ed8;
       }
@@ -280,7 +345,7 @@
         color: #93c5fd;
       }
 
-      html.dark .locale-switcher-link[aria-current="true"] {
+      html.dark .locale-switcher-link[aria-current="page"] {
         background: #1e3a8a;
         color: #dbeafe;
       }
@@ -296,25 +361,6 @@
         }
       }
 
-      @media (min-width: 768px) {
-        .hero-topbar {
-          display: grid;
-          grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-        }
-
-        .hero-topbar-spacer {
-          display: block;
-        }
-
-        .hero-topbar-update {
-          justify-self: center;
-        }
-
-        .hero-topbar-switcher {
-          justify-self: end;
-          width: auto;
-        }
-      }
     </style>
 
     <script type="application/ld+json">
@@ -366,17 +412,17 @@
       "inLanguage": "pl",
       "mainEntity": [{
         "@type": "Question",
-        "name": "Jaka jest różnica między Pitch Changer Extension a Pitch Changer App?",
+        "name": "Czym różnią się trzy wersje Pitch Changer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Pitch Changer Extension to rozszerzenie przeglądarki, które zmienia tonację utworów bezpośrednio na stronach takich jak YouTube i innych platformach audio lub wideo. Pitch Changer App to samodzielna aplikacja na iPhone'a, iPada i Maca, działająca offline z własnymi plikami audio i potrafiąca wsadowo przetwarzać wiele ścieżek naraz."
+          "text": "Zmieniacz tonacji to rozszerzenie przeglądarki, które zmienia tonację utworów bezpośrednio na YouTube oraz innych platformach audio i wideo. Pitch Changer App to samodzielna aplikacja na iPhone'a, iPada i Maca, działająca offline z własnymi plikami audio i potrafiąca wsadowo przetwarzać wiele ścieżek naraz. Pitch Changer Online pozwala zmieniać tonację pliku audio bez zmiany tempa i zapisywać rezultat bezpośrednio w przeglądarce."
         }
       },{
         "@type": "Question",
         "name": "Czy potrzebuję internetu, żeby korzystać z Pitch Changer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Rozszerzenie Pitch Changer działa w przeglądarce i jest przeznaczone do treści online, więc zwykle używasz go, gdy masz połączenie z internetem. Aplikacja na iPhone'a, iPada i Maca działa całkowicie offline z lokalnymi plikami audio, więc po instalacji możesz używać jej bez aktywnego połączenia."
+          "text": "Rozszerzenie Pitch Changer działa w przeglądarce i jest przeznaczone do treści online, więc zwykle używasz go, gdy masz połączenie z internetem. Aplikacja na iPhone'a, iPada i Maca działa całkowicie offline z lokalnymi plikami audio, więc po instalacji możesz używać jej bez aktywnego połączenia. Do uruchomienia Pitch Changer Online potrzebujesz połączenia z internetem. Plik audio jest przetwarzany bezpośrednio w przeglądarce."
         }
       },{
         "@type": "Question",
@@ -435,26 +481,17 @@
   </head>
   <body class="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100">
 
+<header class="site-topbar-shell" data-ui-review="site-topbar">
+  <div class="site-topbar">
+    <a class="site-brand" href="/pl/">
+      <img src="/assets/images/128-d51569c73bfb6c70.png" width="32" height="32" alt="" />
+      Pitch Changer
+    </a>
+    <nav class="site-navigation" aria-label="Nawigacja główna">
+<a href="/pl/" aria-current="page">Do utworów</a></nav>
 
-<header class="py-8 px-4 mx-auto max-w-screen-xl lg:py-12 lg:px-12">
-  <div class="mt-6 text-center">
-
-    <div class="hero-topbar mb-7 w-full" data-ui-review="hero-topbar">
-      <div aria-hidden="true" class="hero-topbar-spacer"></div>
-      <a
-        target="_blank"
-        href="#app"
-        class="hero-topbar-update inline-flex items-center rounded-full bg-gray-100 px-1 py-1 pr-4 text-sm text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
-        role="alert"
-      >
-        <span class="mr-3 shrink-0 rounded-full bg-blue-600 px-4 py-1.5 text-xs text-white">Nowość</span>
-        <span class="text-left text-sm font-medium">Pitch Changer na iPhone'a i iPada już jest. Zobacz, co nowego</span>
-        <svg class="ml-2 h-5 w-5 shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-          <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
-        </svg>
-      </a>
-      <div class="hero-topbar-switcher">
-        <nav aria-label="Przełącznik języka" class="flex items-center justify-end">
+    <div class="site-topbar-locale">
+      <nav aria-label="Przełącznik języka" class="flex items-center justify-end">
   <details class="locale-switcher group relative" data-locale-switcher>
     <summary class="flex cursor-pointer items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-900 transition hover:border-blue-700 hover:text-blue-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:border-blue-400 dark:hover:text-blue-300">
       <span class="sr-only">Wybierz język</span>
@@ -693,18 +730,71 @@
   </details>
 </nav>
 
-      </div>
     </div>
 
+  </div>
+</header>
+
+
+
+<main class="home-page">
+<header class="py-8 px-4 mx-auto max-w-screen-xl lg:py-12 lg:px-12">
+  <div class="mt-6 text-center">
     <h1 class="mb-4 text-4xl font-extrabold tracking-tight leading-none text-gray-900 dark:text-white md:text-5xl lg:text-6xl">Pitch Changer</h1>
+    <section class="pitch-widget" data-pitch-widget="pitch-widget" data-ui-review="pitch-widget" aria-labelledby="pitch-widget-title">
+  <div data-role="empty-state">
+    <h2 id="pitch-widget-title" class="pw-heading text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100">Zmień tonację utworu</h2>
+    <div class="pw-picker" data-role="picker">
+      <label class="text-3xl">Wybierz plik audio<input data-role="file" type="file" accept="audio/*,video/*,.wav,.mp3,.flac,.m4a,.ogg,.aac,.aiff,.aif,.mp4,.webm,.mov,.m4v" aria-label="Wybierz plik audio" /></label>
+      
+      <span class="text-3xl">lub przeciągnij go tutaj</span>
+    </div>
     
-    <h2 class="mb-6 text-3xl tracking-tight leading-none text-gray-900 dark:text-gray-100 md:text-3xl lg:text-4xl">Łatwo zmieniaj tonację utworów</h2>
-    <p class="text-2xl mb-4">
-      Pitch Changer ułatwia przesuwanie wysokości, zmianę tonacji i transponowanie utworów<br />
-      do ćwiczeń, karaoke, nauczania lub produkcji.
-    </p>
-    <p class="text-2xl">Używaj go online na dowolnej stronie w przeglądarce albo offline na iPhonie, iPadzie lub Macu.</p>
+    <p class="pw-intro text-xl text-gray-500 dark:text-gray-400">Znajdź wygodną tonację do śpiewania lub grania. W razie potrzeby zapisz rezultat.</p>
+  </div>
+  <div class="pw-file" data-role="file-details" hidden>
+    <span class="pw-filename" data-role="filename"></span><time data-role="duration"></time>
+    <button type="button" class="text-xl" data-role="clear">Usuń plik</button>
+  </div>
+  <div data-role="controls" hidden>
+    <button type="button" class="pw-video-preview" data-role="video-preview" aria-label="Odtwórz" aria-pressed="false" disabled hidden></button>
+    <div class="pw-transport">
+      <button type="button" class="pw-primary pw-play text-xl" data-role="play" disabled aria-label="Odtwórz" aria-pressed="false">▶</button>
+      <div class="pw-seek">
+        <input type="range" data-role="seek" aria-label="Pozycja odtwarzania" min="0" max="1" step="0.01" value="0" disabled />
+        <div class="pw-times" aria-hidden="true"><span data-role="elapsed">0:00</span><span data-role="total">0:00</span></div>
+      </div>
+    </div>
     
+    <div class="pw-pitch-label">
+  <label for="pitch-widget-pitch">Zmiana wysokości w półtonach</label>
+  <output data-role="pitch-value" for="pitch-widget-pitch">0</output>
+</div>
+<div class="pw-pitch-controls">
+  <button type="button" class="text-xl" data-role="minus" aria-label="Obniż wysokość o półton" disabled>−</button>
+  <div>
+    <input id="pitch-widget-pitch" type="range" data-role="pitch" min="-12" max="12" step="1" value="0" aria-valuetext="Przesunięcie w półtonach: 0" disabled />
+    <div class="pw-pitch-scale" aria-hidden="true"><span>−12</span><span>0</span><span>+12</span></div>
+  </div>
+  <button type="button" class="text-xl" data-role="plus" aria-label="Podnieś wysokość o półton" disabled>+</button>
+</div>
+
+
+    <div class="pw-actions" data-role="actions" hidden>
+      
+      <button type="button" class="text-xl" data-role="reset" disabled>Zresetuj wysokość</button>
+      
+      <button type="button" data-role="download" class="pw-primary text-xl" disabled>Zapisz wynik</button>
+    </div>
+    <p id="pitch-widget-export-limit" class="pw-export-limit text-xl text-gray-500 dark:text-gray-400" data-role="export-limit" hidden>To nagranie jest zbyt duże, aby je tutaj zapisać. Spróbuj w innej przeglądarce lub użyj krótszej kopii.</p>
+    <div class="pw-export" data-role="export" hidden><progress data-role="progress" max="100" value="0" aria-label="Zapisz wynik"></progress><button type="button" class="text-xl" data-role="cancel">Anuluj eksport</button></div>
+  </div>
+  <span class="pw-status" role="status" aria-live="polite" data-role="status"></span>
+  <p class="pw-error text-xl text-red-700 dark:text-red-300" role="alert" data-role="error"></p>
+  <noscript><p class="pw-noscript text-xl text-red-700 dark:text-red-300">Włącz JavaScript, aby zmieniać tonację plików audio i wideo.</p></noscript>
+  <script type="application/json" data-config>{"strings":{"title":"Zmień tonację utworu","intro":"Znajdź wygodną tonację do śpiewania lub grania. W razie potrzeby zapisz rezultat.","choose":"Wybierz plik audio","drop":"lub przeciągnij go tutaj","no_file":"Nie wybrano pliku","clear":"Usuń plik","play":"Odtwórz","stop":"Zatrzymaj","seek":"Pozycja odtwarzania","pitch":"Zmiana wysokości w półtonach","pitch_value":"Przesunięcie w półtonach: VALUE","lower":"Obniż wysokość o półton","higher":"Podnieś wysokość o półton","reset":"Zresetuj wysokość","download":"Zapisz wynik","download_audio":"Zapisz audio","video_preview":"Podgląd wideo","cancel":"Anuluj eksport","loading":"Przetwarzanie…","ready":"Gotowe. Włącz odtwarzanie i reguluj tonację na słuch.","preparing":"Przygotowywanie audio (przesunięcie w półtonach: PITCH)…","exporting":"Przygotowywanie wyniku (przesunięcie w półtonach: PITCH): PROGRESS%","exported":"Wynik gotowy (przesunięcie w półtonach: PITCH).","canceled":"Anulowano eksport.","noscript":"Włącz JavaScript, aby zmieniać tonację plików audio i wideo.","errors":{"empty":"Ten plik jest pusty. Wybierz plik audio lub wideo.","export_memory":"To nagranie jest zbyt duże, aby je tutaj zapisać. Spróbuj w innej przeglądarce lub użyj krótszej kopii.","one_file":"Wybieraj po jednym pliku audio lub wideo.","decode":"Nie udało się otworzyć tego pliku. Spróbuj użyć innego pliku audio lub wideo w obsługiwanym formacie.","processor":"Nie udało się rozpocząć zmiany wysokości. Spróbuj ponownie włączyć odtwarzanie lub odśwież stronę i wybierz plik.","capability":"Zmiana wysokości nie jest dostępna w tej przeglądarce. Spróbuj użyć innej.","export":"Nie udało się przygotować wyniku. Spróbuj zapisać go ponownie."}},"limits":{"buffered_export_bytes":536870912,"max_sample_rate":48000},"assets":{"worklet":"/assets/widget/worklet-d9e763dfcfac0076.js","worker":"/assets/widget/worker-63562a4b13629c6d.js","stream":"/assets/widget/stream-f094e8371f357095.js"}}</script>
+</section>
+
     <div>
       <a
   href="https://chromewebstore.google.com/detail/pitch-changer/ledkjiplmbjfmnblpkpckbahgphoajfb"
@@ -736,9 +826,9 @@
 
 <nav aria-label="Sekcje strony" class="text-center text-3xl mb-10 mt-10 px-4" data-ui-review="page-nav">
   <a class="underline whitespace-nowrap" href="#overview">Czym jest Pitch Changer?</a> ·
-
-  <a class="underline whitespace-nowrap" href="#extension">Dla stron</a> ·
-  <a class="underline whitespace-nowrap" href="#app">Dla plików</a> ·
+  <a class="underline whitespace-nowrap" href="#online">Online</a> ·
+  <a class="underline whitespace-nowrap" href="#extension">Rozszerzenie</a> ·
+  <a class="underline whitespace-nowrap" href="#app">Aplikacja</a> ·
   <a class="underline whitespace-nowrap" href="#use-cases">Dla kogo?</a> ·
   <a class="underline whitespace-nowrap" href="#reviews">Opinie</a> ·
   <a class="underline whitespace-nowrap" href="#faq">FAQ</a>
@@ -759,14 +849,71 @@
 <li>Eksperymentować z aranżacjami, harmoniami i kreatywnymi zmianami wysokości.</li>
 </ul>
   <p class="mb-4">
-    Pitch Changer jest dostępny w dwóch wersjach:
-    <strong><a href="#extension" class="underline">Zmieniacz tonacji</a></strong> rozszerzenie przeglądarki do stron, a
-    <strong><a href="#app" class="underline">Pitch Changer App</a></strong> aplikacja na iPhone'a, iPada i Maca do pracy z plikami.
-
+    Pitch Changer jest dostępny w trzech wersjach:
+    <strong><a href="#extension" class="underline">Zmieniacz tonacji</a></strong> – rozszerzenie przeglądarki do stron,
+    <strong><a href="#app" class="underline">Pitch Changer App</a></strong> – aplikacja na iPhone'a, iPada i Maca do pracy z plikami audio oraz
+    <strong><a href="#online" class="underline">Pitch Changer Online</a></strong> – narzędzie do zmiany tonacji pliku audio oraz zapisywania rezultatu bezpośrednio w przeglądarce.
   </p>
 </section>
 
+<section class="py-8 px-4 mx-auto max-w-screen-xl text-left text-xl lg:py-16" id="online" aria-labelledby="online-title" data-ui-review="online-section">
+  <h2 id="online-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-900 dark:text-white">Pitch Changer Online</h2>
+  <p class="mb-4">Wybierz plik audio i podnieś lub obniż tonację bez zmiany tempa. Reguluj wysokość w trakcie odtwarzania, aby znaleźć wygodną tonację do śpiewania lub grania. Możesz także zapisać zmieniony dźwięk.</p>
+  <section class="pitch-widget" data-pitch-widget="pitch-widget-online" data-ui-review="pitch-widget-online" aria-labelledby="pitch-widget-online-title">
+  <div data-role="empty-state">
+    <h3 id="pitch-widget-online-title" class="pw-heading text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100">Zmień tonację utworu</h3>
+    <div class="pw-picker" data-role="picker">
+      <label class="text-3xl">Wybierz plik audio<input data-role="file" type="file" accept="audio/*,video/*,.wav,.mp3,.flac,.m4a,.ogg,.aac,.aiff,.aif,.mp4,.webm,.mov,.m4v" aria-label="Wybierz plik audio" /></label>
+      
+      <span class="text-3xl">lub przeciągnij go tutaj</span>
+    </div>
+    
+    <p class="pw-intro text-xl text-gray-500 dark:text-gray-400">Znajdź wygodną tonację do śpiewania lub grania. W razie potrzeby zapisz rezultat.</p>
+  </div>
+  <div class="pw-file" data-role="file-details" hidden>
+    <span class="pw-filename" data-role="filename"></span><time data-role="duration"></time>
+    <button type="button" class="text-xl" data-role="clear">Usuń plik</button>
+  </div>
+  <div data-role="controls" hidden>
+    <button type="button" class="pw-video-preview" data-role="video-preview" aria-label="Odtwórz" aria-pressed="false" disabled hidden></button>
+    <div class="pw-transport">
+      <button type="button" class="pw-primary pw-play text-xl" data-role="play" disabled aria-label="Odtwórz" aria-pressed="false">▶</button>
+      <div class="pw-seek">
+        <input type="range" data-role="seek" aria-label="Pozycja odtwarzania" min="0" max="1" step="0.01" value="0" disabled />
+        <div class="pw-times" aria-hidden="true"><span data-role="elapsed">0:00</span><span data-role="total">0:00</span></div>
+      </div>
+    </div>
+    
+    <div class="pw-pitch-label">
+  <label for="pitch-widget-online-pitch">Zmiana wysokości w półtonach</label>
+  <output data-role="pitch-value" for="pitch-widget-online-pitch">0</output>
+</div>
+<div class="pw-pitch-controls">
+  <button type="button" class="text-xl" data-role="minus" aria-label="Obniż wysokość o półton" disabled>−</button>
+  <div>
+    <input id="pitch-widget-online-pitch" type="range" data-role="pitch" min="-12" max="12" step="1" value="0" aria-valuetext="Przesunięcie w półtonach: 0" disabled />
+    <div class="pw-pitch-scale" aria-hidden="true"><span>−12</span><span>0</span><span>+12</span></div>
+  </div>
+  <button type="button" class="text-xl" data-role="plus" aria-label="Podnieś wysokość o półton" disabled>+</button>
+</div>
 
+
+    <div class="pw-actions" data-role="actions" hidden>
+      
+      <button type="button" class="text-xl" data-role="reset" disabled>Zresetuj wysokość</button>
+      
+      <button type="button" data-role="download" class="pw-primary text-xl" disabled>Zapisz wynik</button>
+    </div>
+    <p id="pitch-widget-online-export-limit" class="pw-export-limit text-xl text-gray-500 dark:text-gray-400" data-role="export-limit" hidden>To nagranie jest zbyt duże, aby je tutaj zapisać. Spróbuj w innej przeglądarce lub użyj krótszej kopii.</p>
+    <div class="pw-export" data-role="export" hidden><progress data-role="progress" max="100" value="0" aria-label="Zapisz wynik"></progress><button type="button" class="text-xl" data-role="cancel">Anuluj eksport</button></div>
+  </div>
+  <span class="pw-status" aria-live="off" data-role="status"></span>
+  <p class="pw-error text-xl text-red-700 dark:text-red-300" aria-live="off" data-role="error"></p>
+  <noscript><p class="pw-noscript text-xl text-red-700 dark:text-red-300">Włącz JavaScript, aby zmieniać tonację plików audio i wideo.</p></noscript>
+  <script type="application/json" data-config>{"strings":{"title":"Zmień tonację utworu","intro":"Znajdź wygodną tonację do śpiewania lub grania. W razie potrzeby zapisz rezultat.","choose":"Wybierz plik audio","drop":"lub przeciągnij go tutaj","no_file":"Nie wybrano pliku","clear":"Usuń plik","play":"Odtwórz","stop":"Zatrzymaj","seek":"Pozycja odtwarzania","pitch":"Zmiana wysokości w półtonach","pitch_value":"Przesunięcie w półtonach: VALUE","lower":"Obniż wysokość o półton","higher":"Podnieś wysokość o półton","reset":"Zresetuj wysokość","download":"Zapisz wynik","download_audio":"Zapisz audio","video_preview":"Podgląd wideo","cancel":"Anuluj eksport","loading":"Przetwarzanie…","ready":"Gotowe. Włącz odtwarzanie i reguluj tonację na słuch.","preparing":"Przygotowywanie audio (przesunięcie w półtonach: PITCH)…","exporting":"Przygotowywanie wyniku (przesunięcie w półtonach: PITCH): PROGRESS%","exported":"Wynik gotowy (przesunięcie w półtonach: PITCH).","canceled":"Anulowano eksport.","noscript":"Włącz JavaScript, aby zmieniać tonację plików audio i wideo.","errors":{"empty":"Ten plik jest pusty. Wybierz plik audio lub wideo.","export_memory":"To nagranie jest zbyt duże, aby je tutaj zapisać. Spróbuj w innej przeglądarce lub użyj krótszej kopii.","one_file":"Wybieraj po jednym pliku audio lub wideo.","decode":"Nie udało się otworzyć tego pliku. Spróbuj użyć innego pliku audio lub wideo w obsługiwanym formacie.","processor":"Nie udało się rozpocząć zmiany wysokości. Spróbuj ponownie włączyć odtwarzanie lub odśwież stronę i wybierz plik.","capability":"Zmiana wysokości nie jest dostępna w tej przeglądarce. Spróbuj użyć innej.","export":"Nie udało się przygotować wyniku. Spróbuj zapisać go ponownie."}},"limits":{"buffered_export_bytes":536870912,"max_sample_rate":48000},"assets":{"worklet":"/assets/widget/worklet-d9e763dfcfac0076.js","worker":"/assets/widget/worker-63562a4b13629c6d.js","stream":"/assets/widget/stream-f094e8371f357095.js"}}</script>
+</section>
+<p class="mt-6">Jeśli nie masz pliku audio, użyj rozszerzenia „<a class="underline" href="https://chromewebstore.google.com/detail/pitch-changer/ledkjiplmbjfmnblpkpckbahgphoajfb">Zmieniacz tonacji</a>”, aby zmieniać tonację utworów na YouTube i innych stronach.</p>
+</section>
 
 <section class="grid max-w-screen-xl px-4 py-8 mx-auto lg:gap-8 xl:gap-0 lg:py-16 lg:grid-cols-12" id="extension">
   <div class="mr-auto place-self-center lg:col-span-7">
@@ -960,12 +1107,14 @@
 
 <section class="py-8 px-4 mx-auto max-w-screen-xl text-left text-xl lg:py-16" id="faq">
   <h2 class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-900 dark:text-white">Najczęściej zadawane pytania</h2>
-<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Jaka jest różnica między Pitch Changer Extension a Pitch Changer App?</h3>
-<p class="text-xl mb-4">Pitch Changer Extension to rozszerzenie przeglądarki, które zmienia tonację utworów bezpośrednio na stronach takich jak YouTube i innych platformach audio lub wideo.</p>
+<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Czym różnią się trzy wersje Pitch Changer?</h3>
+<p class="text-xl mb-4">Zmieniacz tonacji to rozszerzenie przeglądarki, które zmienia tonację utworów bezpośrednio na YouTube oraz innych platformach audio i wideo.</p>
 <p class="text-xl mb-4">Pitch Changer App to samodzielna aplikacja na iPhone'a, iPada i Maca, działająca offline z własnymi plikami audio i potrafiąca wsadowo przetwarzać wiele ścieżek naraz.</p>
+<p class="text-xl mb-4">Pitch Changer Online pozwala zmieniać tonację pliku audio bez zmiany tempa i zapisywać rezultat bezpośrednio w przeglądarce.</p>
 <h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Czy potrzebuję internetu, żeby korzystać z Pitch Changer?</h3>
 <p class="text-xl mb-4">Rozszerzenie Pitch Changer działa w przeglądarce i jest przeznaczone do treści online, więc zwykle używasz go, gdy masz połączenie z internetem.</p>
 <p class="text-xl mb-4">Aplikacja na iPhone'a, iPada i Maca działa całkowicie offline z lokalnymi plikami audio, więc po instalacji możesz używać jej bez aktywnego połączenia.</p>
+<p class="text-xl mb-4">Do uruchomienia Pitch Changer Online potrzebujesz połączenia z internetem. Plik audio jest przetwarzany bezpośrednio w przeglądarce.</p>
 <h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Jakie formaty audio obsługuje Pitch Changer App?</h3>
 <p class="text-xl mb-4">Aplikacja na iPhone'a, iPada i Maca działa z popularnymi formatami audio, takimi jak MP3, WAV, FLAC i inne, więc możesz od razu przetwarzać pliki, które już masz, bez wcześniejszej konwersji.</p>
 <p class="text-xl mb-4">Możesz też dodawać wideo, regiony z DAW i całe foldery. Pitch Changer sam wyodrębni z nich audio.</p>
@@ -990,7 +1139,7 @@
 <section class="py-8 px-4 mx-auto max-w-screen-xl text-center lg:py-16 lg:px-12" id="get-started">
   <h2 class="mb-10 text-4xl font-extrabold tracking-tight leading-none text-gray-900 dark:text-white md:text-5xl lg:text-6xl">Zacznij z Pitch Changer</h2>
   <p class="text-2xl mb-4">
-    Niezależnie od tego, czy wolisz pracować w przeglądarce, czy z lokalnymi plikami na iPhonie, iPadzie albo Macu,<br />
+    Niezależnie od tego, czy wolisz pracować z plikami audio online, słuchać utworów na stronach, czy korzystać z aplikacji na iPhonie, iPadzie lub Macu,<br />
     Pitch Changer pomaga zmieniać tonację utworów, przesuwać wysokość i dopasowywać muzykę do ciebie, a nie odwrotnie.
   </p>
   <div>
@@ -1023,6 +1172,7 @@
     <span class="text-yellow-300">★</span> 4.4/5 · 210 opinii w Chrome Web Store
   </p>
 </section>
+</main>
 
 
 <footer class="w-full max-w-screen-xl mx-auto p-4 md:py-8">

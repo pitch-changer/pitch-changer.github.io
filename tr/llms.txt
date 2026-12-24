@@ -1,12 +1,12 @@
 # Pitch Changer
 
-> Pitch Changer, ister tarayıcıda ister Apple aygıtlarındaki ses dosyalarıyla çalışıyor olun, daha rahat bir tonda pratik yapmanıza, öğretmenlik yapmanıza, şarkı söylemenize ve parçalar hazırlamanıza yardımcı olur.
+> Pitch Changer, online ses dosyalarıyla, web sitelerindeki müzikle veya Apple aygıtlarınızdaki dosyalarla çalışırken daha rahat bir tonda pratik yapmanıza, müzik öğretmenize, şarkı söylemenize ve parçalar hazırlamanıza yardımcı olur.
 
 Bu referans, bu dilde mevcut Pitch Changer sayfalarını bir araya getirir ve odağı müzikal görevler, dosya kullanımı ve doğru araç sürümünü seçme üzerinde tutar.
 
 ## Site
 
-- [Pitch Changer](https://pitch-changer.com/tr/): Pitch Changer'ın şarkıcılara, öğretmenlere, enstrümancılara, prodüktörlere ve DJ'lere ton değiştirme, şarkı transpoze etme ve siteler için uzantı ile dosyalar için offline uygulama arasında seçim yapma konularında nasıl yardımcı olduğunu görmek için buradan başlayın.
+- [Pitch Changer](https://pitch-changer.com/tr/): Şarkı söylemek, pratik yapmak ve ders vermek için şarkı tonunu değiştirin ve müziği transpoze edin. Ses dosyalarını online işleyin, siteler için uzantıyı veya iPhone, iPad ve Mac için offline uygulamayı kullanın.
 
 
 ## Doğru sürümü seçin
@@ -23,6 +23,10 @@ Tonu Değiştirici'yi kullanarak çalarken bile şarkı tonunu kolayca değişti
 
 Şunlar için ideal: yerel ses dosyalarıyla çalışan prodüktörler, DJ'ler, öğretmenler ve müzisyenler.
 
+### Pitch Changer Online
+
+Bir ses dosyası seçin ve temposunu değiştirmeden tonunu yükseltin ya da düşürün. Şarkı çalarken ayar yaparak şarkı söylemek veya eşlik etmek için rahat bir ton bulun. Tonu değiştirilmiş sesi de kaydedebilirsiniz.
+
 ## Pitch Changer'ı kimler kullanıyor?
 
 - **Vokal koçları ve şarkıcılar**: Herhangi bir şarkının tonunu öğrencinin ses aralığına hızla uyarlayın. Farklı tonlarda alıştırmalar yapın, alternatifler deneyin ve zor şarkıları söylemesi daha rahat hale getirin.
@@ -31,10 +35,11 @@ Tonu Değiştirici'yi kullanarak çalarken bile şarkı tonunu kolayca değişti
 - **Öğretmenler ve öğrenciler**: Dersler, müzik teorisi gösterimleri ve odaklı çalışma oturumları için şarkıların özel sürümlerini hazırlayın.
 ## Sık sorulan sorular
 
-### Pitch Changer Extension ile Pitch Changer App arasındaki fark nedir?
+### Pitch Changer'ın üç sürümü arasındaki fark nedir?
 
-- Pitch Changer Extension, YouTube gibi sitelerde ve diğer ses ya da video platformlarında şarkı tonunu doğrudan değiştiren bir tarayıcı uzantısıdır.
+- Tonu Değiştirici, YouTube gibi sitelerde ve diğer ses ya da video platformlarında şarkı tonunu doğrudan değiştiren bir tarayıcı uzantısıdır.
 - Pitch Changer App, kendi ses dosyalarınızla offline çalışan ve aynı anda birden fazla parçayı toplu işleyebilen bağımsız bir iPhone, iPad ve Mac uygulamasıdır.
+- Pitch Changer Online, bir ses dosyasının tonunu temposunu değiştirmeden ayarlamanızı ve sonucu doğrudan tarayıcıda kaydetmenizi sağlar.
 
 
 
@@ -42,6 +47,7 @@ Tonu Değiştirici'yi kullanarak çalarken bile şarkı tonunu kolayca değişti
 
 - Pitch Changer uzantısı tarayıcınızda çalışır ve online içerik için tasarlanmıştır, bu yüzden genelde internete bağlıyken kullanırsınız.
 - iPhone, iPad ve Mac uygulaması yerel ses dosyalarıyla tamamen offline çalışır, bu nedenle kurulduktan sonra aktif bağlantı gerekmez.
+- Pitch Changer Online'ı açmak için internet bağlantısı gerekir. Ses dosyanız doğrudan tarayıcıda işlenir.
 
 
 

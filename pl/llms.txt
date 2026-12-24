@@ -1,12 +1,12 @@
 # Pitch Changer
 
-> Pitch Changer pomaga ćwiczyć, uczyć, śpiewać i przygotowywać ścieżki w wygodniejszej tonacji, niezależnie od tego, czy pracujesz w przeglądarce, czy z plikami audio na urządzeniach Apple.
+> Pitch Changer pomaga ćwiczyć, uczyć, śpiewać i przygotowywać ścieżki w wygodniejszej tonacji, dzięki plikom audio przetwarzanym online, muzyce na stronach i plikom na urządzeniach Apple.
 
 To zestawienie zbiera strony Pitch Changer dostępne w tym języku i skupia się na zadaniach muzycznych, pracy z plikami oraz wyborze właściwej wersji narzędzia.
 
 ## Strona
 
-- [Pitch Changer](https://pitch-changer.com/pl/): Zacznij tutaj, aby zobaczyć, jak Pitch Changer pomaga wokalistom, nauczycielom, instrumentalistom, producentom i DJ-om zmieniać tonacje, transponować utwory oraz wybierać między rozszerzeniem do stron i aplikacją offline do plików.
+- [Pitch Changer](https://pitch-changer.com/pl/): Zmieniaj tonację i transponuj utwory do śpiewania, ćwiczeń i prowadzenia lekcji. Przetwarzaj pliki audio online, korzystaj z rozszerzenia do stron lub aplikacji offline na iPhone'a, iPada i Maca.
 
 
 ## Wybierz odpowiednią wersję
@@ -23,6 +23,10 @@ Od ćwiczeń po produkcję, Pitch Changer pomaga transponować, przesuwać wysok
 
 Idealne dla: producentów, DJ-ów, nauczycieli i muzyków pracujących z lokalnymi plikami audio.
 
+### Pitch Changer Online
+
+Wybierz plik audio i podnieś lub obniż tonację bez zmiany tempa. Reguluj wysokość w trakcie odtwarzania, aby znaleźć wygodną tonację do śpiewania lub grania. Możesz także zapisać zmieniony dźwięk.
+
 ## Kto używa Pitch Changer?
 
 - **Nauczyciele śpiewu i wokaliści**: Szybko dopasuj tonację dowolnego utworu do skali głosu ucznia. Ćwicz w różnych tonacjach, sprawdzaj inne rozwiązania i sprawiaj, że trudne utwory śpiewa się wygodniej.
@@ -31,10 +35,11 @@ Idealne dla: producentów, DJ-ów, nauczycieli i muzyków pracujących z lokalny
 - **Nauczyciele i uczniowie**: Twórz własne wersje utworów do lekcji, pokazów z teorii muzyki i bardziej skupionych sesji ćwiczeniowych.
 ## Najczęściej zadawane pytania
 
-### Jaka jest różnica między Pitch Changer Extension a Pitch Changer App?
+### Czym różnią się trzy wersje Pitch Changer?
 
-- Pitch Changer Extension to rozszerzenie przeglądarki, które zmienia tonację utworów bezpośrednio na stronach takich jak YouTube i innych platformach audio lub wideo.
+- Zmieniacz tonacji to rozszerzenie przeglądarki, które zmienia tonację utworów bezpośrednio na YouTube oraz innych platformach audio i wideo.
 - Pitch Changer App to samodzielna aplikacja na iPhone'a, iPada i Maca, działająca offline z własnymi plikami audio i potrafiąca wsadowo przetwarzać wiele ścieżek naraz.
+- Pitch Changer Online pozwala zmieniać tonację pliku audio bez zmiany tempa i zapisywać rezultat bezpośrednio w przeglądarce.
 
 
 
@@ -42,6 +47,7 @@ Idealne dla: producentów, DJ-ów, nauczycieli i muzyków pracujących z lokalny
 
 - Rozszerzenie Pitch Changer działa w przeglądarce i jest przeznaczone do treści online, więc zwykle używasz go, gdy masz połączenie z internetem.
 - Aplikacja na iPhone'a, iPada i Maca działa całkowicie offline z lokalnymi plikami audio, więc po instalacji możesz używać jej bez aktywnego połączenia.
+- Do uruchomienia Pitch Changer Online potrzebujesz połączenia z internetem. Plik audio jest przetwarzany bezpośrednio w przeglądarce.
 
 
 

@@ -1,12 +1,12 @@
 # Pitch Changer
 
-> Pitch Changer helps you rehearse, teach, sing, and prepare tracks in a more comfortable key, whether you work in the browser or with audio files on Apple devices.
+> Pitch Changer helps you rehearse, teach, sing and prepare tracks in a more comfortable key. Change the key of an audio file online, use the browser extension on music websites or work with files on Apple devices.
 
 This reference covers the available Pitch Changer pages in this language and keeps the focus on musical tasks, file handling, and choosing the right version of the tool.
 
 ## Site
 
-- [Pitch Changer](https://pitch-changer.com/): Start here to see how Pitch Changer helps singers, teachers, instrumentalists, producers, and DJs change key, transpose songs, and choose between the browser extension for websites and the offline app for files.
+- [Pitch Changer](https://pitch-changer.com/): Change the key of an audio file and save the result, shift pitch on music websites with the browser extension, or transpose tracks with the offline app for Apple devices.
 - [Voice pitch changer](https://pitch-changer.com/voice-pitch-changer/): Raise or lower a spoken or sung recording, adjust the formants separately, and save a WAV at the original timing.
 - [Video pitch changer](https://pitch-changer.com/video-pitch-changer/): Watch a video file while raising or lowering its audio without changing the tempo, then save the shifted audio for rehearsal.
 - [YouTube pitch changer](https://pitch-changer.com/youtube-pitch-changer/): Try a sample video in a different key, then use Pitch Changer Extension to change the pitch of songs on YouTube at the original tempo.
@@ -28,6 +28,10 @@ From practice to production, Pitch Changer helps you transpose, shift pitch, cha
 
 Perfect for: producers, DJs, teachers and musicians working with local audio files.
 
+### Pitch Changer Online
+
+Choose an audio file and raise or lower the key without changing the tempo. Adjust it while the song plays to find a comfortable key for singing or playing along. You can also export the shifted audio.
+
 ## Who uses Pitch Changer?
 
 - **Vocal coaches & singers**: Quickly adjust the key of any song to match a student's vocal range. Run exercises in different keys, explore alternative tonalities and make challenging songs more comfortable to sing.
@@ -36,8 +40,9 @@ Perfect for: producers, DJs, teachers and musicians working with local audio fil
 - **Teachers & learners**: Create custom versions of songs for lessons, music theory demonstrations and focused practice sessions.
 ## Frequently Asked Questions
 
-### What's the difference between Pitch Changer Extension and Pitch Changer App?
+### What's the difference between Pitch Changer Online, Pitch Changer Extension and Pitch Changer App?
 
+- Pitch Changer Online changes the key of your audio file at its original tempo and lets you save the result directly from this page.
 - Pitch Changer Extension is a browser extension that changes the key of songs directly on websites like YouTube and other audio or video platforms.
 - Pitch Changer App is a standalone iPhone, iPad and Mac app that works offline with your own audio files and can batch process multiple tracks at once.
 
@@ -45,6 +50,7 @@ Perfect for: producers, DJs, teachers and musicians working with local audio fil
 
 ### Do I need an internet connection to use Pitch Changer?
 
+- Pitch Changer Online needs an internet connection to load the tool. It processes your audio file directly in the browser.
 - The Pitch Changer extension runs in your browser and is designed for online content, so you will typically use it while connected to the internet.
 - The iPhone, iPad and Mac app works fully offline with local audio files, so once it is installed you can use it without an active connection.
 

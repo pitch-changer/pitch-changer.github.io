@@ -4,9 +4,9 @@
     <title>Pitch Changer: verander de toonsoort van nummers online en offline</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Verander op elke website de toonsoort van nummers en transponeer muziek voor oefenen, karaoke of productie. Beschikbaar als browserextensie en als app voor iPhone, iPad en Mac." />
+    <meta name="description" content="Verander de toonsoort van nummers en audiobestanden zonder het tempo aan te passen. Gebruik Pitch Changer online, als browserextensie of als app voor iPhone, iPad en Mac." />
     <meta property="og:title" content="Pitch Changer: verander de toonsoort van nummers online en offline" />
-    <meta property="og:description" content="Verander op elke website de toonsoort van nummers en transponeer muziek voor oefenen, karaoke of productie. Beschikbaar als browserextensie en als app voor iPhone, iPad en Mac." />
+    <meta property="og:description" content="Verander de toonsoort van nummers en audiobestanden zonder het tempo aan te passen. Gebruik Pitch Changer online, als browserextensie of als app voor iPhone, iPad en Mac." />
     <meta property="og:url" content="https://pitch-changer.com/nl/" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://pitch-changer.com/extension.png" />
@@ -57,6 +57,12 @@
     </script>
 
 <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/assets/widget/css-438df754bf3b26a0.css" />
+
+
+    <script type="module" src="/assets/widget/ui-81ea728bf39725eb.js"></script>
+
 
     <link rel="canonical" href="https://pitch-changer.com/nl/" />
 <link rel="alternate" hreflang="en" href="https://pitch-changer.com/" />
@@ -170,6 +176,11 @@
           white-space: normal;
         }
 
+        .site-navigation a:only-child {
+          flex: 0 1 auto;
+          padding-inline: 1rem;
+        }
+
         .site-topbar-locale {
           grid-column: 2;
           grid-row: 1;
@@ -181,33 +192,75 @@
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
         }
+
+        .site-navigation:has(> a:only-child) {
+          display: flex;
+        }
+
+        .home-page {
+          overflow-wrap: anywhere;
+        }
+
+        .home-page h2 {
+          word-break: keep-all;
+        }
+
+        .home-page [data-ui-review="page-nav"] a {
+          display: inline-block;
+          max-width: 100%;
+          white-space: normal;
+        }
+
+        .home-page header a,
+        .home-page #get-started a,
+        .home-page #extension a.inline-flex,
+        .home-page #app a.inline-flex {
+          max-width: 100%;
+          padding-inline: clamp(1rem, 5vw, 2rem);
+          font-size: clamp(1.375rem, 6.9vw, 1.875rem);
+          word-break: keep-all;
+        }
+
+        .home-page header a,
+        .home-page #get-started a {
+          max-width: calc(100% - 1rem);
+        }
+
+        .home-page header a > div,
+        .home-page #get-started a > div,
+        .home-page #extension > div,
+        .home-page #app > div {
+          min-width: 0;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .site-topbar {
+          gap: 0.625rem;
+          padding: 0.75rem;
+        }
+
+        .site-brand {
+          font-size: 1.125rem;
+        }
+
+        .site-topbar .locale-switcher summary {
+          gap: 0.375rem;
+          padding-inline: 0.5rem;
+        }
+
+        .site-topbar .locale-switcher summary .locale-switcher-abbr {
+          display: none;
+        }
+
+        footer nobr {
+          white-space: normal;
+        }
       }
 
       .locale-switcher {
         position: relative;
         display: inline-flex;
-      }
-
-      .hero-topbar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: 0.75rem;
-      }
-
-      .hero-topbar-spacer {
-        display: none;
-      }
-
-      .hero-topbar-update {
-        max-width: 100%;
-      }
-
-      .hero-topbar-switcher {
-        display: flex;
-        justify-content: center;
-        width: 100%;
       }
 
       .locale-switcher summary {
@@ -218,6 +271,18 @@
         display: none;
       }
 
+
+      @media (pointer: coarse) {
+        .locale-switcher summary {
+          position: relative;
+        }
+
+        .locale-switcher summary::after {
+          position: absolute;
+          inset: -4px 0;
+          content: "";
+        }
+      }
       .locale-switcher-menu {
         position: absolute;
         right: 0;
@@ -251,7 +316,7 @@
         outline: none;
       }
 
-      .locale-switcher-link[aria-current="true"] {
+      .locale-switcher-link[aria-current="page"] {
         background: #dbeafe;
         color: #1d4ed8;
       }
@@ -280,7 +345,7 @@
         color: #93c5fd;
       }
 
-      html.dark .locale-switcher-link[aria-current="true"] {
+      html.dark .locale-switcher-link[aria-current="page"] {
         background: #1e3a8a;
         color: #dbeafe;
       }
@@ -296,25 +361,6 @@
         }
       }
 
-      @media (min-width: 768px) {
-        .hero-topbar {
-          display: grid;
-          grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-        }
-
-        .hero-topbar-spacer {
-          display: block;
-        }
-
-        .hero-topbar-update {
-          justify-self: center;
-        }
-
-        .hero-topbar-switcher {
-          justify-self: end;
-          width: auto;
-        }
-      }
     </style>
 
     <script type="application/ld+json">
@@ -366,17 +412,17 @@
       "inLanguage": "nl",
       "mainEntity": [{
         "@type": "Question",
-        "name": "Wat is het verschil tussen Pitch Changer Extension en Pitch Changer App?",
+        "name": "Wat is het verschil tussen de drie versies van Pitch Changer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Pitch Changer Extension is een browserextensie die de toonsoort van nummers direct verandert op websites zoals YouTube en andere audio- of videoplatforms. Pitch Changer App is een zelfstandige iPhone-, iPad- en Mac-app die offline werkt met je eigen audiobestanden en meerdere tracks tegelijk kan batchverwerken."
+          "text": "Toonhoogte veranderen is een browserextensie die de toonsoort van nummers direct verandert op websites zoals YouTube en andere audio- of videoplatforms. Pitch Changer App is een zelfstandige iPhone-, iPad- en Mac-app die offline werkt met je eigen audiobestanden en meerdere tracks tegelijk kan batchverwerken. Met Pitch Changer Online kun je de toonsoort van een audiobestand direct in de browser veranderen, het resultaat beluisteren en de getransponeerde audio opslaan."
         }
       },{
         "@type": "Question",
         "name": "Heb ik een internetverbinding nodig om Pitch Changer te gebruiken?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "De Pitch Changer-extensie draait in je browser en is bedoeld voor online content, dus meestal gebruik je die terwijl je verbonden bent met internet. De iPhone-, iPad- en Mac-app werkt volledig offline met lokale audiobestanden, dus na installatie kun je hem zonder actieve verbinding gebruiken."
+          "text": "De Pitch Changer-extensie draait in je browser en is bedoeld voor online content, dus meestal gebruik je die terwijl je verbonden bent met internet. De iPhone-, iPad- en Mac-app werkt volledig offline met lokale audiobestanden, dus na installatie kun je hem zonder actieve verbinding gebruiken. Je hebt een internetverbinding nodig om Pitch Changer Online te openen. Het audiobestand wordt direct in je browser verwerkt."
         }
       },{
         "@type": "Question",
@@ -435,26 +481,17 @@
   </head>
   <body class="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100">
 
+<header class="site-topbar-shell" data-ui-review="site-topbar">
+  <div class="site-topbar">
+    <a class="site-brand" href="/nl/">
+      <img src="/assets/images/128-d51569c73bfb6c70.png" width="32" height="32" alt="" />
+      Pitch Changer
+    </a>
+    <nav class="site-navigation" aria-label="Hoofdnavigatie">
+<a href="/nl/" aria-current="page">Voor nummers</a></nav>
 
-<header class="py-8 px-4 mx-auto max-w-screen-xl lg:py-12 lg:px-12">
-  <div class="mt-6 text-center">
-
-    <div class="hero-topbar mb-7 w-full" data-ui-review="hero-topbar">
-      <div aria-hidden="true" class="hero-topbar-spacer"></div>
-      <a
-        target="_blank"
-        href="#app"
-        class="hero-topbar-update inline-flex items-center rounded-full bg-gray-100 px-1 py-1 pr-4 text-sm text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
-        role="alert"
-      >
-        <span class="mr-3 shrink-0 rounded-full bg-blue-600 px-4 py-1.5 text-xs text-white">Nieuw</span>
-        <span class="text-left text-sm font-medium">Pitch Changer voor iPhone en iPad is uit. Bekijk wat er nieuw is</span>
-        <svg class="ml-2 h-5 w-5 shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-          <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
-        </svg>
-      </a>
-      <div class="hero-topbar-switcher">
-        <nav aria-label="Taalkiezer" class="flex items-center justify-end">
+    <div class="site-topbar-locale">
+      <nav aria-label="Taalkiezer" class="flex items-center justify-end">
   <details class="locale-switcher group relative" data-locale-switcher>
     <summary class="flex cursor-pointer items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-900 transition hover:border-blue-700 hover:text-blue-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:border-blue-400 dark:hover:text-blue-300">
       <span class="sr-only">Kies taal</span>
@@ -693,18 +730,71 @@
   </details>
 </nav>
 
-      </div>
     </div>
 
+  </div>
+</header>
+
+
+
+<main class="home-page">
+<header class="py-8 px-4 mx-auto max-w-screen-xl lg:py-12 lg:px-12">
+  <div class="mt-6 text-center">
     <h1 class="mb-4 text-4xl font-extrabold tracking-tight leading-none text-gray-900 dark:text-white md:text-5xl lg:text-6xl">Pitch Changer</h1>
+    <section class="pitch-widget" data-pitch-widget="pitch-widget" data-ui-review="pitch-widget" aria-labelledby="pitch-widget-title">
+  <div data-role="empty-state">
+    <h2 id="pitch-widget-title" class="pw-heading text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100">Verander de toonsoort van een nummer</h2>
+    <div class="pw-picker" data-role="picker">
+      <label class="text-3xl">Kies audiobestand<input data-role="file" type="file" accept="audio/*,video/*,.wav,.mp3,.flac,.m4a,.ogg,.aac,.aiff,.aif,.mp4,.webm,.mov,.m4v" aria-label="Kies audiobestand" /></label>
+      
+      <span class="text-3xl">of sleep een bestand hierheen</span>
+    </div>
     
-    <h2 class="mb-6 text-3xl tracking-tight leading-none text-gray-900 dark:text-gray-100 md:text-3xl lg:text-4xl">Verander eenvoudig de toonsoort van nummers</h2>
-    <p class="text-2xl mb-4">
-      Pitch Changer maakt het makkelijk om toonhoogte te verschuiven, de toonsoort te veranderen en nummers te transponeren<br />
-      voor oefenen, karaoke, lesgeven of productie.
-    </p>
-    <p class="text-2xl">Gebruik het online op elke website in je browser of offline op je iPhone, iPad of Mac.</p>
+    <p class="pw-intro text-xl text-gray-500 dark:text-gray-400">Vind een toonsoort die prettig is om mee te zingen of te spelen. Exporteer het resultaat indien nodig.</p>
+  </div>
+  <div class="pw-file" data-role="file-details" hidden>
+    <span class="pw-filename" data-role="filename"></span><time data-role="duration"></time>
+    <button type="button" class="text-xl" data-role="clear">Verwijder bestand</button>
+  </div>
+  <div data-role="controls" hidden>
+    <button type="button" class="pw-video-preview" data-role="video-preview" aria-label="Afspelen" aria-pressed="false" disabled hidden></button>
+    <div class="pw-transport">
+      <button type="button" class="pw-primary pw-play text-xl" data-role="play" disabled aria-label="Afspelen" aria-pressed="false">▶</button>
+      <div class="pw-seek">
+        <input type="range" data-role="seek" aria-label="Afspeelpositie" min="0" max="1" step="0.01" value="0" disabled />
+        <div class="pw-times" aria-hidden="true"><span data-role="elapsed">0:00</span><span data-role="total">0:00</span></div>
+      </div>
+    </div>
     
+    <div class="pw-pitch-label">
+  <label for="pitch-widget-pitch">Toonhoogte in halve tonen</label>
+  <output data-role="pitch-value" for="pitch-widget-pitch">0</output>
+</div>
+<div class="pw-pitch-controls">
+  <button type="button" class="text-xl" data-role="minus" aria-label="Verlaag de toonhoogte met een halve toon" disabled>−</button>
+  <div>
+    <input id="pitch-widget-pitch" type="range" data-role="pitch" min="-12" max="12" step="1" value="0" aria-valuetext="Halve tonen: 0" disabled />
+    <div class="pw-pitch-scale" aria-hidden="true"><span>−12</span><span>0</span><span>+12</span></div>
+  </div>
+  <button type="button" class="text-xl" data-role="plus" aria-label="Verhoog de toonhoogte met een halve toon" disabled>+</button>
+</div>
+
+
+    <div class="pw-actions" data-role="actions" hidden>
+      
+      <button type="button" class="text-xl" data-role="reset" disabled>Herstel toonhoogte</button>
+      
+      <button type="button" data-role="download" class="pw-primary text-xl" disabled>Resultaat opslaan</button>
+    </div>
+    <p id="pitch-widget-export-limit" class="pw-export-limit text-xl text-gray-500 dark:text-gray-400" data-role="export-limit" hidden>Deze opname is te groot om hier op te slaan. Probeer een andere browser of gebruik een kortere versie.</p>
+    <div class="pw-export" data-role="export" hidden><progress data-role="progress" max="100" value="0" aria-label="Resultaat opslaan"></progress><button type="button" class="text-xl" data-role="cancel">Exporteren annuleren</button></div>
+  </div>
+  <span class="pw-status" role="status" aria-live="polite" data-role="status"></span>
+  <p class="pw-error text-xl text-red-700 dark:text-red-300" role="alert" data-role="error"></p>
+  <noscript><p class="pw-noscript text-xl text-red-700 dark:text-red-300">Schakel JavaScript in om de toonsoort van een audio- of videobestand te veranderen.</p></noscript>
+  <script type="application/json" data-config>{"strings":{"title":"Verander de toonsoort van een nummer","intro":"Vind een toonsoort die prettig is om mee te zingen of te spelen. Exporteer het resultaat indien nodig.","choose":"Kies audiobestand","drop":"of sleep een bestand hierheen","no_file":"Geen bestand geselecteerd","clear":"Verwijder bestand","play":"Afspelen","stop":"Stoppen","seek":"Afspeelpositie","pitch":"Toonhoogte in halve tonen","pitch_value":"Halve tonen: VALUE","lower":"Verlaag de toonhoogte met een halve toon","higher":"Verhoog de toonhoogte met een halve toon","reset":"Herstel toonhoogte","download":"Resultaat opslaan","download_audio":"Audio opslaan","video_preview":"Videovoorbeeld","cancel":"Exporteren annuleren","loading":"Bezig met verwerken…","ready":"Klaar. Klik op Afspelen en pas de toonsoort tijdens het luisteren aan.","preparing":"Audio voorbereiden (halve tonen: PITCH)…","exporting":"Resultaat voorbereiden (halve tonen: PITCH): PROGRESS%","exported":"Resultaat gereed (halve tonen: PITCH).","canceled":"Exporteren geannuleerd.","noscript":"Schakel JavaScript in om de toonsoort van een audio- of videobestand te veranderen.","errors":{"empty":"Dit bestand is leeg. Kies een audio- of videobestand.","export_memory":"Deze opname is te groot om hier op te slaan. Probeer een andere browser of gebruik een kortere versie.","one_file":"Kies één audio- of videobestand tegelijk.","decode":"Dit bestand kon niet worden geopend. Probeer een ander audio- of videobestand in een ondersteund formaat.","processor":"De toonhoogtebewerking kon niet starten. Klik opnieuw op Afspelen of laad de pagina opnieuw en kies je bestand.","capability":"De toonhoogte kan in deze browser niet worden aangepast. Probeer een andere browser.","export":"Het resultaat kon niet worden voorbereid. Probeer het opnieuw op te slaan."}},"limits":{"buffered_export_bytes":536870912,"max_sample_rate":48000},"assets":{"worklet":"/assets/widget/worklet-d9e763dfcfac0076.js","worker":"/assets/widget/worker-63562a4b13629c6d.js","stream":"/assets/widget/stream-f094e8371f357095.js"}}</script>
+</section>
+
     <div>
       <a
   href="https://chromewebstore.google.com/detail/pitch-changer/ledkjiplmbjfmnblpkpckbahgphoajfb"
@@ -736,9 +826,9 @@
 
 <nav aria-label="Paginadelen" class="text-center text-3xl mb-10 mt-10 px-4" data-ui-review="page-nav">
   <a class="underline whitespace-nowrap" href="#overview">Wat is Pitch Changer?</a> ·
-
-  <a class="underline whitespace-nowrap" href="#extension">Voor websites</a> ·
-  <a class="underline whitespace-nowrap" href="#app">Voor bestanden</a> ·
+  <a class="underline whitespace-nowrap" href="#online">Online</a> ·
+  <a class="underline whitespace-nowrap" href="#extension">Extensie</a> ·
+  <a class="underline whitespace-nowrap" href="#app">App</a> ·
   <a class="underline whitespace-nowrap" href="#use-cases">Voor wie is het?</a> ·
   <a class="underline whitespace-nowrap" href="#reviews">Reviews</a> ·
   <a class="underline whitespace-nowrap" href="#faq">FAQ</a>
@@ -759,14 +849,71 @@
 <li>Experimenteren met arrangementen, harmonieën en creatieve pitchverschuivingen.</li>
 </ul>
   <p class="mb-4">
-    Pitch Changer is beschikbaar in twee versies:
-    <strong><a href="#extension" class="underline">Toonhoogte veranderen</a></strong> een browserextensie voor websites, en
-    <strong><a href="#app" class="underline">Pitch Changer App</a></strong> een iPhone-, iPad- en Mac-app voor bestanden.
-
+    Pitch Changer is beschikbaar in drie versies:
+    <strong><a href="#extension" class="underline">Toonhoogte veranderen</a></strong> als browserextensie voor muziek op websites,
+    <strong><a href="#app" class="underline">Pitch Changer App</a></strong> voor audiobestanden op iPhone, iPad en Mac en
+    <strong><a href="#online" class="underline">Pitch Changer Online</a></strong> om de toonsoort van een audiobestand te veranderen en het resultaat direct hier op te slaan.
   </p>
 </section>
 
+<section class="py-8 px-4 mx-auto max-w-screen-xl text-left text-xl lg:py-16" id="online" aria-labelledby="online-title" data-ui-review="online-section">
+  <h2 id="online-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-900 dark:text-white">Pitch Changer Online</h2>
+  <p class="mb-4">Kies een audiobestand en verhoog of verlaag de toonsoort zonder het tempo te veranderen. Pas de toonsoort tijdens het afspelen aan tot je prettig kunt meezingen of meespelen. Je kunt de getransponeerde audio ook exporteren.</p>
+  <section class="pitch-widget" data-pitch-widget="pitch-widget-online" data-ui-review="pitch-widget-online" aria-labelledby="pitch-widget-online-title">
+  <div data-role="empty-state">
+    <h3 id="pitch-widget-online-title" class="pw-heading text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100">Verander de toonsoort van een nummer</h3>
+    <div class="pw-picker" data-role="picker">
+      <label class="text-3xl">Kies audiobestand<input data-role="file" type="file" accept="audio/*,video/*,.wav,.mp3,.flac,.m4a,.ogg,.aac,.aiff,.aif,.mp4,.webm,.mov,.m4v" aria-label="Kies audiobestand" /></label>
+      
+      <span class="text-3xl">of sleep een bestand hierheen</span>
+    </div>
+    
+    <p class="pw-intro text-xl text-gray-500 dark:text-gray-400">Vind een toonsoort die prettig is om mee te zingen of te spelen. Exporteer het resultaat indien nodig.</p>
+  </div>
+  <div class="pw-file" data-role="file-details" hidden>
+    <span class="pw-filename" data-role="filename"></span><time data-role="duration"></time>
+    <button type="button" class="text-xl" data-role="clear">Verwijder bestand</button>
+  </div>
+  <div data-role="controls" hidden>
+    <button type="button" class="pw-video-preview" data-role="video-preview" aria-label="Afspelen" aria-pressed="false" disabled hidden></button>
+    <div class="pw-transport">
+      <button type="button" class="pw-primary pw-play text-xl" data-role="play" disabled aria-label="Afspelen" aria-pressed="false">▶</button>
+      <div class="pw-seek">
+        <input type="range" data-role="seek" aria-label="Afspeelpositie" min="0" max="1" step="0.01" value="0" disabled />
+        <div class="pw-times" aria-hidden="true"><span data-role="elapsed">0:00</span><span data-role="total">0:00</span></div>
+      </div>
+    </div>
+    
+    <div class="pw-pitch-label">
+  <label for="pitch-widget-online-pitch">Toonhoogte in halve tonen</label>
+  <output data-role="pitch-value" for="pitch-widget-online-pitch">0</output>
+</div>
+<div class="pw-pitch-controls">
+  <button type="button" class="text-xl" data-role="minus" aria-label="Verlaag de toonhoogte met een halve toon" disabled>−</button>
+  <div>
+    <input id="pitch-widget-online-pitch" type="range" data-role="pitch" min="-12" max="12" step="1" value="0" aria-valuetext="Halve tonen: 0" disabled />
+    <div class="pw-pitch-scale" aria-hidden="true"><span>−12</span><span>0</span><span>+12</span></div>
+  </div>
+  <button type="button" class="text-xl" data-role="plus" aria-label="Verhoog de toonhoogte met een halve toon" disabled>+</button>
+</div>
 
+
+    <div class="pw-actions" data-role="actions" hidden>
+      
+      <button type="button" class="text-xl" data-role="reset" disabled>Herstel toonhoogte</button>
+      
+      <button type="button" data-role="download" class="pw-primary text-xl" disabled>Resultaat opslaan</button>
+    </div>
+    <p id="pitch-widget-online-export-limit" class="pw-export-limit text-xl text-gray-500 dark:text-gray-400" data-role="export-limit" hidden>Deze opname is te groot om hier op te slaan. Probeer een andere browser of gebruik een kortere versie.</p>
+    <div class="pw-export" data-role="export" hidden><progress data-role="progress" max="100" value="0" aria-label="Resultaat opslaan"></progress><button type="button" class="text-xl" data-role="cancel">Exporteren annuleren</button></div>
+  </div>
+  <span class="pw-status" aria-live="off" data-role="status"></span>
+  <p class="pw-error text-xl text-red-700 dark:text-red-300" aria-live="off" data-role="error"></p>
+  <noscript><p class="pw-noscript text-xl text-red-700 dark:text-red-300">Schakel JavaScript in om de toonsoort van een audio- of videobestand te veranderen.</p></noscript>
+  <script type="application/json" data-config>{"strings":{"title":"Verander de toonsoort van een nummer","intro":"Vind een toonsoort die prettig is om mee te zingen of te spelen. Exporteer het resultaat indien nodig.","choose":"Kies audiobestand","drop":"of sleep een bestand hierheen","no_file":"Geen bestand geselecteerd","clear":"Verwijder bestand","play":"Afspelen","stop":"Stoppen","seek":"Afspeelpositie","pitch":"Toonhoogte in halve tonen","pitch_value":"Halve tonen: VALUE","lower":"Verlaag de toonhoogte met een halve toon","higher":"Verhoog de toonhoogte met een halve toon","reset":"Herstel toonhoogte","download":"Resultaat opslaan","download_audio":"Audio opslaan","video_preview":"Videovoorbeeld","cancel":"Exporteren annuleren","loading":"Bezig met verwerken…","ready":"Klaar. Klik op Afspelen en pas de toonsoort tijdens het luisteren aan.","preparing":"Audio voorbereiden (halve tonen: PITCH)…","exporting":"Resultaat voorbereiden (halve tonen: PITCH): PROGRESS%","exported":"Resultaat gereed (halve tonen: PITCH).","canceled":"Exporteren geannuleerd.","noscript":"Schakel JavaScript in om de toonsoort van een audio- of videobestand te veranderen.","errors":{"empty":"Dit bestand is leeg. Kies een audio- of videobestand.","export_memory":"Deze opname is te groot om hier op te slaan. Probeer een andere browser of gebruik een kortere versie.","one_file":"Kies één audio- of videobestand tegelijk.","decode":"Dit bestand kon niet worden geopend. Probeer een ander audio- of videobestand in een ondersteund formaat.","processor":"De toonhoogtebewerking kon niet starten. Klik opnieuw op Afspelen of laad de pagina opnieuw en kies je bestand.","capability":"De toonhoogte kan in deze browser niet worden aangepast. Probeer een andere browser.","export":"Het resultaat kon niet worden voorbereid. Probeer het opnieuw op te slaan."}},"limits":{"buffered_export_bytes":536870912,"max_sample_rate":48000},"assets":{"worklet":"/assets/widget/worklet-d9e763dfcfac0076.js","worker":"/assets/widget/worker-63562a4b13629c6d.js","stream":"/assets/widget/stream-f094e8371f357095.js"}}</script>
+</section>
+<p class="mt-6">Als je het audiobestand niet hebt, kun je de browserextensie <a class="underline" href="https://chromewebstore.google.com/detail/pitch-changer/ledkjiplmbjfmnblpkpckbahgphoajfb">Toonhoogte veranderen</a> gebruiken om de toonsoort van nummers op YouTube en andere websites te veranderen.</p>
+</section>
 
 <section class="grid max-w-screen-xl px-4 py-8 mx-auto lg:gap-8 xl:gap-0 lg:py-16 lg:grid-cols-12" id="extension">
   <div class="mr-auto place-self-center lg:col-span-7">
@@ -851,7 +998,7 @@
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-10">
       <h2 class="mb-4 text-4xl font-extrabold tracking-tight leading-none text-gray-900 dark:text-white md:text-5xl lg:text-6xl">Wat onze gebruikers zeggen</h2>
-      <h3 class="mb-4 text-2xl tracking-tight leading-none text-gray-900 dark:text-gray-100 md:text-3xl lg:text-4xl">Zo klinkt het van mensen die Pitch Changer hebben geprobeerd</h3>
+      <h3 class="mb-4 text-2xl tracking-tight leading-none text-gray-900 dark:text-gray-100 md:text-3xl lg:text-4xl"></h3>
     </div>
     <div class="grid gap-8 lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1">
 <div class="bg-white p-6 shadow dark:bg-gray-800 dark:shadow-gray-950/30">
@@ -960,12 +1107,14 @@
 
 <section class="py-8 px-4 mx-auto max-w-screen-xl text-left text-xl lg:py-16" id="faq">
   <h2 class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-900 dark:text-white">Veelgestelde vragen</h2>
-<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Wat is het verschil tussen Pitch Changer Extension en Pitch Changer App?</h3>
-<p class="text-xl mb-4">Pitch Changer Extension is een browserextensie die de toonsoort van nummers direct verandert op websites zoals YouTube en andere audio- of videoplatforms.</p>
+<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Wat is het verschil tussen de drie versies van Pitch Changer?</h3>
+<p class="text-xl mb-4">Toonhoogte veranderen is een browserextensie die de toonsoort van nummers direct verandert op websites zoals YouTube en andere audio- of videoplatforms.</p>
 <p class="text-xl mb-4">Pitch Changer App is een zelfstandige iPhone-, iPad- en Mac-app die offline werkt met je eigen audiobestanden en meerdere tracks tegelijk kan batchverwerken.</p>
+<p class="text-xl mb-4">Met Pitch Changer Online kun je de toonsoort van een audiobestand direct in de browser veranderen, het resultaat beluisteren en de getransponeerde audio opslaan.</p>
 <h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Heb ik een internetverbinding nodig om Pitch Changer te gebruiken?</h3>
 <p class="text-xl mb-4">De Pitch Changer-extensie draait in je browser en is bedoeld voor online content, dus meestal gebruik je die terwijl je verbonden bent met internet.</p>
 <p class="text-xl mb-4">De iPhone-, iPad- en Mac-app werkt volledig offline met lokale audiobestanden, dus na installatie kun je hem zonder actieve verbinding gebruiken.</p>
+<p class="text-xl mb-4">Je hebt een internetverbinding nodig om Pitch Changer Online te openen. Het audiobestand wordt direct in je browser verwerkt.</p>
 <h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Welke audioformaten ondersteunt Pitch Changer App?</h3>
 <p class="text-xl mb-4">De iPhone-, iPad- en Mac-app werkt met gangbare audioformaten zoals MP3, WAV, FLAC en meer, zodat je bestanden die je al hebt direct kunt verwerken zonder eerst te converteren.</p>
 <p class="text-xl mb-4">Je kunt ook video's, regio's uit je DAW en complete mappen toevoegen. Pitch Changer haalt de audio er voor je uit.</p>
@@ -990,8 +1139,8 @@
 <section class="py-8 px-4 mx-auto max-w-screen-xl text-center lg:py-16 lg:px-12" id="get-started">
   <h2 class="mb-10 text-4xl font-extrabold tracking-tight leading-none text-gray-900 dark:text-white md:text-5xl lg:text-6xl">Begin met Pitch Changer</h2>
   <p class="text-2xl mb-4">
-    Of je nu liever in de browser werkt of met lokale bestanden op je iPhone, iPad of Mac,<br />
-    Pitch Changer helpt je de toonsoort van nummers te veranderen, pitch te verschuiven en muziek zich aan jou te laten aanpassen in plaats van andersom.
+    Of je nu de toonsoort van een online nummer wilt aanpassen, een audiobestand in de browser wilt bewerken of de app op je iPhone, iPad of Mac gebruikt,<br />
+    helpt Pitch Changer je de toonsoort te vinden die bij je stem of instrument past.
   </p>
   <div>
     <a
@@ -1023,6 +1172,7 @@
     <span class="text-yellow-300">★</span> 4.4/5 · 210 beoordelingen in de Chrome Web Store
   </p>
 </section>
+</main>
 
 
 <footer class="w-full max-w-screen-xl mx-auto p-4 md:py-8">

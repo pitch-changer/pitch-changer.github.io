@@ -1,12 +1,12 @@
 # Pitch Changer
 
-> Pitch Changer ti aiuta a studiare, insegnare, cantare e preparare tracce in una tonalità più comoda, sia nel browser sia con file audio sui dispositivi Apple.
+> Pitch Changer ti aiuta a studiare, insegnare, cantare e preparare tracce nella tonalità più comoda. Trasponi i brani che ascolti online o i tuoi file audio nel browser o sui dispositivi Apple.
 
 Questo riferimento raccoglie le pagine disponibili di Pitch Changer in questa lingua e mantiene il focus su compiti musicali, gestione dei file e scelta della versione giusta dello strumento.
 
 ## Sito
 
-- [Pitch Changer](https://pitch-changer.com/it/): Parti da qui per vedere come Pitch Changer aiuta cantanti, insegnanti, strumentisti, producer e DJ a cambiare tonalità, trasporre brani e scegliere tra l'estensione per i siti e l'app offline per i file.
+- [Pitch Changer](https://pitch-changer.com/it/): Trasponi un file audio direttamente nel browser, usa l’estensione per i siti o elabora file offline su iPhone, iPad e Mac.
 
 
 ## Scegli la versione giusta
@@ -23,6 +23,10 @@ Dallo studio alla produzione, Pitch Changer ti aiuta a trasporre, cambiare altez
 
 Ideale per: producer, DJ, insegnanti e musicisti che lavorano con file audio locali.
 
+### Pitch Changer online
+
+Scegli un file audio e alza o abbassa la tonalità senza cambiare il tempo. Regola l’altezza del suono durante la riproduzione finché non trovi una tonalità comoda per cantare o suonare. Puoi anche esportare l’audio trasposto.
+
 ## Chi usa Pitch Changer?
 
 - **Vocal coach e cantanti**: Regola velocemente la tonalità di qualsiasi brano sulla tessitura di uno studente. Fai esercizi in tonalità diverse, prova alternative e rendi più comodi da cantare i brani difficili.
@@ -31,10 +35,11 @@ Ideale per: producer, DJ, insegnanti e musicisti che lavorano con file audio loc
 - **Insegnanti e studenti**: Crea versioni personalizzate dei brani per lezioni, spiegazioni di teoria musicale e sessioni di studio più mirate.
 ## Domande frequenti
 
-### Qual è la differenza tra Pitch Changer Extension e Pitch Changer App?
+### Qual è la differenza tra le tre versioni di Pitch Changer?
 
-- Pitch Changer Extension è un'estensione per browser che cambia la tonalità dei brani direttamente su siti come YouTube e altre piattaforme audio o video.
+- Cambio Tonalità Online è un'estensione per il browser che cambia la tonalità dei brani direttamente su siti come YouTube e altre piattaforme audio o video.
 - Pitch Changer App è un'app autonoma per iPhone, iPad e Mac che lavora offline sui tuoi file audio e può elaborare più tracce insieme.
+- Pitch Changer online ti permette di trasporre un file audio direttamente nel browser ed esportare il risultato.
 
 
 
@@ -42,6 +47,7 @@ Ideale per: producer, DJ, insegnanti e musicisti che lavorano con file audio loc
 
 - L'estensione Pitch Changer funziona nel browser ed è pensata per contenuti online, quindi di solito la userai mentre sei connesso a internet.
 - L'app per iPhone, iPad e Mac lavora completamente offline con file audio locali, quindi una volta installata puoi usarla anche senza connessione attiva.
+- Per aprire Pitch Changer online serve una connessione a internet. Il file audio viene elaborato direttamente nel browser.
 
 
 

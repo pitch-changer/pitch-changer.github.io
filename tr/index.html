@@ -4,9 +4,9 @@
     <title>Tonu Değiştirici: şarkı tonunu online ve offline değiştirin</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Herhangi bir sitede şarkı tonunu değiştirin ve müziği çalışma, karaoke veya prodüksiyon için transpoze edin. Tarayıcı uzantısı ve iPhone, iPad, Mac uygulaması olarak kullanılabilir." />
+    <meta name="description" content="Şarkı tonunu değiştirin ve müziği çalışma, karaoke veya prodüksiyon için transpoze edin. Ses dosyalarını online, web sitelerinde uzantıyla veya iPhone, iPad ve Mac uygulamasında işleyin." />
     <meta property="og:title" content="Tonu Değiştirici: şarkı tonunu online ve offline değiştirin" />
-    <meta property="og:description" content="Herhangi bir sitede şarkı tonunu değiştirin ve müziği çalışma, karaoke veya prodüksiyon için transpoze edin. Tarayıcı uzantısı ve iPhone, iPad, Mac uygulaması olarak kullanılabilir." />
+    <meta property="og:description" content="Şarkı tonunu değiştirin ve müziği çalışma, karaoke veya prodüksiyon için transpoze edin. Ses dosyalarını online, web sitelerinde uzantıyla veya iPhone, iPad ve Mac uygulamasında işleyin." />
     <meta property="og:url" content="https://pitch-changer.com/tr/" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://pitch-changer.com/extension.png" />
@@ -57,6 +57,12 @@
     </script>
 
 <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/assets/widget/css-438df754bf3b26a0.css" />
+
+
+    <script type="module" src="/assets/widget/ui-81ea728bf39725eb.js"></script>
+
 
     <link rel="canonical" href="https://pitch-changer.com/tr/" />
 <link rel="alternate" hreflang="en" href="https://pitch-changer.com/" />
@@ -170,6 +176,11 @@
           white-space: normal;
         }
 
+        .site-navigation a:only-child {
+          flex: 0 1 auto;
+          padding-inline: 1rem;
+        }
+
         .site-topbar-locale {
           grid-column: 2;
           grid-row: 1;
@@ -181,33 +192,75 @@
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
         }
+
+        .site-navigation:has(> a:only-child) {
+          display: flex;
+        }
+
+        .home-page {
+          overflow-wrap: anywhere;
+        }
+
+        .home-page h2 {
+          word-break: keep-all;
+        }
+
+        .home-page [data-ui-review="page-nav"] a {
+          display: inline-block;
+          max-width: 100%;
+          white-space: normal;
+        }
+
+        .home-page header a,
+        .home-page #get-started a,
+        .home-page #extension a.inline-flex,
+        .home-page #app a.inline-flex {
+          max-width: 100%;
+          padding-inline: clamp(1rem, 5vw, 2rem);
+          font-size: clamp(1.375rem, 6.9vw, 1.875rem);
+          word-break: keep-all;
+        }
+
+        .home-page header a,
+        .home-page #get-started a {
+          max-width: calc(100% - 1rem);
+        }
+
+        .home-page header a > div,
+        .home-page #get-started a > div,
+        .home-page #extension > div,
+        .home-page #app > div {
+          min-width: 0;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .site-topbar {
+          gap: 0.625rem;
+          padding: 0.75rem;
+        }
+
+        .site-brand {
+          font-size: 1.125rem;
+        }
+
+        .site-topbar .locale-switcher summary {
+          gap: 0.375rem;
+          padding-inline: 0.5rem;
+        }
+
+        .site-topbar .locale-switcher summary .locale-switcher-abbr {
+          display: none;
+        }
+
+        footer nobr {
+          white-space: normal;
+        }
       }
 
       .locale-switcher {
         position: relative;
         display: inline-flex;
-      }
-
-      .hero-topbar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: 0.75rem;
-      }
-
-      .hero-topbar-spacer {
-        display: none;
-      }
-
-      .hero-topbar-update {
-        max-width: 100%;
-      }
-
-      .hero-topbar-switcher {
-        display: flex;
-        justify-content: center;
-        width: 100%;
       }
 
       .locale-switcher summary {
@@ -218,6 +271,18 @@
         display: none;
       }
 
+
+      @media (pointer: coarse) {
+        .locale-switcher summary {
+          position: relative;
+        }
+
+        .locale-switcher summary::after {
+          position: absolute;
+          inset: -4px 0;
+          content: "";
+        }
+      }
       .locale-switcher-menu {
         position: absolute;
         right: 0;
@@ -251,7 +316,7 @@
         outline: none;
       }
 
-      .locale-switcher-link[aria-current="true"] {
+      .locale-switcher-link[aria-current="page"] {
         background: #dbeafe;
         color: #1d4ed8;
       }
@@ -280,7 +345,7 @@
         color: #93c5fd;
       }
 
-      html.dark .locale-switcher-link[aria-current="true"] {
+      html.dark .locale-switcher-link[aria-current="page"] {
         background: #1e3a8a;
         color: #dbeafe;
       }
@@ -296,25 +361,6 @@
         }
       }
 
-      @media (min-width: 768px) {
-        .hero-topbar {
-          display: grid;
-          grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-        }
-
-        .hero-topbar-spacer {
-          display: block;
-        }
-
-        .hero-topbar-update {
-          justify-self: center;
-        }
-
-        .hero-topbar-switcher {
-          justify-self: end;
-          width: auto;
-        }
-      }
     </style>
 
     <script type="application/ld+json">
@@ -366,17 +412,17 @@
       "inLanguage": "tr",
       "mainEntity": [{
         "@type": "Question",
-        "name": "Pitch Changer Extension ile Pitch Changer App arasındaki fark nedir?",
+        "name": "Pitch Changer'ın üç sürümü arasındaki fark nedir?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Pitch Changer Extension, YouTube gibi sitelerde ve diğer ses ya da video platformlarında şarkı tonunu doğrudan değiştiren bir tarayıcı uzantısıdır. Pitch Changer App, kendi ses dosyalarınızla offline çalışan ve aynı anda birden fazla parçayı toplu işleyebilen bağımsız bir iPhone, iPad ve Mac uygulamasıdır."
+          "text": "Tonu Değiştirici, YouTube gibi sitelerde ve diğer ses ya da video platformlarında şarkı tonunu doğrudan değiştiren bir tarayıcı uzantısıdır. Pitch Changer App, kendi ses dosyalarınızla offline çalışan ve aynı anda birden fazla parçayı toplu işleyebilen bağımsız bir iPhone, iPad ve Mac uygulamasıdır. Pitch Changer Online, bir ses dosyasının tonunu temposunu değiştirmeden ayarlamanızı ve sonucu doğrudan tarayıcıda kaydetmenizi sağlar."
         }
       },{
         "@type": "Question",
         "name": "Pitch Changer kullanmak için internet bağlantısı gerekir mi?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Pitch Changer uzantısı tarayıcınızda çalışır ve online içerik için tasarlanmıştır, bu yüzden genelde internete bağlıyken kullanırsınız. iPhone, iPad ve Mac uygulaması yerel ses dosyalarıyla tamamen offline çalışır, bu nedenle kurulduktan sonra aktif bağlantı gerekmez."
+          "text": "Pitch Changer uzantısı tarayıcınızda çalışır ve online içerik için tasarlanmıştır, bu yüzden genelde internete bağlıyken kullanırsınız. iPhone, iPad ve Mac uygulaması yerel ses dosyalarıyla tamamen offline çalışır, bu nedenle kurulduktan sonra aktif bağlantı gerekmez. Pitch Changer Online'ı açmak için internet bağlantısı gerekir. Ses dosyanız doğrudan tarayıcıda işlenir."
         }
       },{
         "@type": "Question",
@@ -435,26 +481,17 @@
   </head>
   <body class="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100">
 
+<header class="site-topbar-shell" data-ui-review="site-topbar">
+  <div class="site-topbar">
+    <a class="site-brand" href="/tr/">
+      <img src="/assets/images/128-d51569c73bfb6c70.png" width="32" height="32" alt="" />
+      Pitch Changer
+    </a>
+    <nav class="site-navigation" aria-label="Ana gezinme">
+<a href="/tr/" aria-current="page">Şarkılar için</a></nav>
 
-<header class="py-8 px-4 mx-auto max-w-screen-xl lg:py-12 lg:px-12">
-  <div class="mt-6 text-center">
-
-    <div class="hero-topbar mb-7 w-full" data-ui-review="hero-topbar">
-      <div aria-hidden="true" class="hero-topbar-spacer"></div>
-      <a
-        target="_blank"
-        href="#app"
-        class="hero-topbar-update inline-flex items-center rounded-full bg-gray-100 px-1 py-1 pr-4 text-sm text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
-        role="alert"
-      >
-        <span class="mr-3 shrink-0 rounded-full bg-blue-600 px-4 py-1.5 text-xs text-white">Yeni</span>
-        <span class="text-left text-sm font-medium">iPhone ve iPad için Pitch Changer çıktı. Yeniliklere göz atın</span>
-        <svg class="ml-2 h-5 w-5 shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-          <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
-        </svg>
-      </a>
-      <div class="hero-topbar-switcher">
-        <nav aria-label="Dil değiştirici" class="flex items-center justify-end">
+    <div class="site-topbar-locale">
+      <nav aria-label="Dil değiştirici" class="flex items-center justify-end">
   <details class="locale-switcher group relative" data-locale-switcher>
     <summary class="flex cursor-pointer items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-900 transition hover:border-blue-700 hover:text-blue-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:border-blue-400 dark:hover:text-blue-300">
       <span class="sr-only">Dil seç</span>
@@ -693,18 +730,71 @@
   </details>
 </nav>
 
-      </div>
     </div>
 
+  </div>
+</header>
+
+
+
+<main class="home-page">
+<header class="py-8 px-4 mx-auto max-w-screen-xl lg:py-12 lg:px-12">
+  <div class="mt-6 text-center">
     <h1 class="mb-4 text-4xl font-extrabold tracking-tight leading-none text-gray-900 dark:text-white md:text-5xl lg:text-6xl">Pitch Changer</h1>
+    <section class="pitch-widget" data-pitch-widget="pitch-widget" data-ui-review="pitch-widget" aria-labelledby="pitch-widget-title">
+  <div data-role="empty-state">
+    <h2 id="pitch-widget-title" class="pw-heading text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100">Şarkının tonunu değiştirin</h2>
+    <div class="pw-picker" data-role="picker">
+      <label class="text-3xl">Ses dosyası seç<input data-role="file" type="file" accept="audio/*,video/*,.wav,.mp3,.flac,.m4a,.ogg,.aac,.aiff,.aif,.mp4,.webm,.mov,.m4v" aria-label="Ses dosyası seç" /></label>
+      
+      <span class="text-3xl">veya buraya sürükleyin</span>
+    </div>
     
-    <h2 class="mb-6 text-3xl tracking-tight leading-none text-gray-900 dark:text-gray-100 md:text-3xl lg:text-4xl">Şarkı tonunu kolayca değiştirin</h2>
-    <p class="text-2xl mb-4">
-      Pitch Changer, pitch kaydırmayı, ton değiştirmeyi ve şarkıları transpoze etmeyi<br />
-      çalışma, karaoke, öğretim veya prodüksiyon için kolaylaştırır.
-    </p>
-    <p class="text-2xl">Tarayıcınızda herhangi bir sitede online ya da iPhone, iPad ve Mac'te offline kullanın.</p>
+    <p class="pw-intro text-xl text-gray-500 dark:text-gray-400">Şarkı söylemek veya eşlik etmek için rahat bir ton bulun. Gerekirse sonucu kaydedin.</p>
+  </div>
+  <div class="pw-file" data-role="file-details" hidden>
+    <span class="pw-filename" data-role="filename"></span><time data-role="duration"></time>
+    <button type="button" class="text-xl" data-role="clear">Dosyayı kaldır</button>
+  </div>
+  <div data-role="controls" hidden>
+    <button type="button" class="pw-video-preview" data-role="video-preview" aria-label="Oynat" aria-pressed="false" disabled hidden></button>
+    <div class="pw-transport">
+      <button type="button" class="pw-primary pw-play text-xl" data-role="play" disabled aria-label="Oynat" aria-pressed="false">▶</button>
+      <div class="pw-seek">
+        <input type="range" data-role="seek" aria-label="Oynatma konumu" min="0" max="1" step="0.01" value="0" disabled />
+        <div class="pw-times" aria-hidden="true"><span data-role="elapsed">0:00</span><span data-role="total">0:00</span></div>
+      </div>
+    </div>
     
+    <div class="pw-pitch-label">
+  <label for="pitch-widget-pitch">Ton değişimi (yarım ses)</label>
+  <output data-role="pitch-value" for="pitch-widget-pitch">0</output>
+</div>
+<div class="pw-pitch-controls">
+  <button type="button" class="text-xl" data-role="minus" aria-label="Tonu bir yarım ses düşür" disabled>−</button>
+  <div>
+    <input id="pitch-widget-pitch" type="range" data-role="pitch" min="-12" max="12" step="1" value="0" aria-valuetext="0 yarım ses" disabled />
+    <div class="pw-pitch-scale" aria-hidden="true"><span>−12</span><span>0</span><span>+12</span></div>
+  </div>
+  <button type="button" class="text-xl" data-role="plus" aria-label="Tonu bir yarım ses yükselt" disabled>+</button>
+</div>
+
+
+    <div class="pw-actions" data-role="actions" hidden>
+      
+      <button type="button" class="text-xl" data-role="reset" disabled>Tonu sıfırla</button>
+      
+      <button type="button" data-role="download" class="pw-primary text-xl" disabled>Sonucu kaydet</button>
+    </div>
+    <p id="pitch-widget-export-limit" class="pw-export-limit text-xl text-gray-500 dark:text-gray-400" data-role="export-limit" hidden>Bu kayıt burada indirilemeyecek kadar büyük. Başka bir tarayıcı deneyin veya daha kısa bir kopyasını kullanın.</p>
+    <div class="pw-export" data-role="export" hidden><progress data-role="progress" max="100" value="0" aria-label="Sonucu kaydet"></progress><button type="button" class="text-xl" data-role="cancel">Dışa aktarmayı iptal et</button></div>
+  </div>
+  <span class="pw-status" role="status" aria-live="polite" data-role="status"></span>
+  <p class="pw-error text-xl text-red-700 dark:text-red-300" role="alert" data-role="error"></p>
+  <noscript><p class="pw-noscript text-xl text-red-700 dark:text-red-300">Ses veya video dosyasının tonunu değiştirmek için JavaScript’i etkinleştirin.</p></noscript>
+  <script type="application/json" data-config>{"strings":{"title":"Şarkının tonunu değiştirin","intro":"Şarkı söylemek veya eşlik etmek için rahat bir ton bulun. Gerekirse sonucu kaydedin.","choose":"Ses dosyası seç","drop":"veya buraya sürükleyin","no_file":"Dosya seçilmedi","clear":"Dosyayı kaldır","play":"Oynat","stop":"Durdur","seek":"Oynatma konumu","pitch":"Ton değişimi (yarım ses)","pitch_value":"VALUE yarım ses","lower":"Tonu bir yarım ses düşür","higher":"Tonu bir yarım ses yükselt","reset":"Tonu sıfırla","download":"Sonucu kaydet","download_audio":"Sesi kaydet","video_preview":"Video önizleme","cancel":"Dışa aktarmayı iptal et","loading":"İşleniyor…","ready":"Hazır. Oynatmaya başlayın ve dinlerken tonu ayarlayın.","preparing":"Ses hazırlanıyor (PITCH yarım ses)…","exporting":"Sonuç hazırlanıyor (PITCH yarım ses): %PROGRESS","exported":"Sonuç hazır (PITCH yarım ses).","canceled":"Dışa aktarma iptal edildi.","noscript":"Ses veya video dosyasının tonunu değiştirmek için JavaScript’i etkinleştirin.","errors":{"empty":"Bu dosya boş. Bir ses veya video dosyası seçin.","export_memory":"Bu kayıt burada indirilemeyecek kadar büyük. Başka bir tarayıcı deneyin veya daha kısa bir kopyasını kullanın.","one_file":"Bir seferde bir ses veya video dosyası seçin.","decode":"Bu dosya açılamadı. Desteklenen başka bir ses veya video dosyası deneyin.","processor":"Ton değiştirme işlemi başlatılamadı. Tekrar oynatmayı deneyin veya sayfayı yenileyip dosyayı seçin.","capability":"Bu tarayıcıda ton ayarı yapılamıyor. Başka bir tarayıcı deneyin.","export":"Sonuç hazırlanamadı. Tekrar kaydetmeyi deneyin."}},"limits":{"buffered_export_bytes":536870912,"max_sample_rate":48000},"assets":{"worklet":"/assets/widget/worklet-d9e763dfcfac0076.js","worker":"/assets/widget/worker-63562a4b13629c6d.js","stream":"/assets/widget/stream-f094e8371f357095.js"}}</script>
+</section>
+
     <div>
       <a
   href="https://chromewebstore.google.com/detail/pitch-changer/ledkjiplmbjfmnblpkpckbahgphoajfb"
@@ -736,9 +826,9 @@
 
 <nav aria-label="Sayfa bölümleri" class="text-center text-3xl mb-10 mt-10 px-4" data-ui-review="page-nav">
   <a class="underline whitespace-nowrap" href="#overview">Pitch Changer nedir?</a> ·
-
-  <a class="underline whitespace-nowrap" href="#extension">Siteler için</a> ·
-  <a class="underline whitespace-nowrap" href="#app">Dosyalar için</a> ·
+  <a class="underline whitespace-nowrap" href="#online">Online</a> ·
+  <a class="underline whitespace-nowrap" href="#extension">Uzantı</a> ·
+  <a class="underline whitespace-nowrap" href="#app">Uygulama</a> ·
   <a class="underline whitespace-nowrap" href="#use-cases">Kimler için?</a> ·
   <a class="underline whitespace-nowrap" href="#reviews">Yorumlar</a> ·
   <a class="underline whitespace-nowrap" href="#faq">FAQ</a>
@@ -759,14 +849,71 @@
 <li>Düzenleme, armoni ve yaratıcı pitch değişimleri denemek.</li>
 </ul>
   <p class="mb-4">
-    Pitch Changer iki sürümle sunulur:
-    <strong><a href="#extension" class="underline">Tonu Değiştirici</a></strong> siteler için bir tarayıcı uzantısıdır, ve
-    <strong><a href="#app" class="underline">Pitch Changer App</a></strong> dosyalar için bir iPhone, iPad ve Mac uygulamasıdır.
-
+    Pitch Changer'ın üç sürümü var:
+    <strong><a href="#extension" class="underline">Tonu Değiştirici</a></strong> — sitelerde çalan şarkılar için tarayıcı uzantısıdır.
+    <strong><a href="#app" class="underline">Pitch Changer App</a></strong> — iPhone, iPad ve Mac’te ses dosyalarıyla çalışmak için bir uygulamadır.
+    <strong><a href="#online" class="underline">Pitch Changer Online</a></strong> — bir ses dosyasının tonunu doğrudan tarayıcıda değiştirip sonucu kaydetmenizi sağlar.
   </p>
 </section>
 
+<section class="py-8 px-4 mx-auto max-w-screen-xl text-left text-xl lg:py-16" id="online" aria-labelledby="online-title" data-ui-review="online-section">
+  <h2 id="online-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-900 dark:text-white">Pitch Changer Online</h2>
+  <p class="mb-4">Bir ses dosyası seçin ve temposunu değiştirmeden tonunu yükseltin ya da düşürün. Şarkı çalarken ayar yaparak şarkı söylemek veya eşlik etmek için rahat bir ton bulun. Tonu değiştirilmiş sesi de kaydedebilirsiniz.</p>
+  <section class="pitch-widget" data-pitch-widget="pitch-widget-online" data-ui-review="pitch-widget-online" aria-labelledby="pitch-widget-online-title">
+  <div data-role="empty-state">
+    <h3 id="pitch-widget-online-title" class="pw-heading text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100">Şarkının tonunu değiştirin</h3>
+    <div class="pw-picker" data-role="picker">
+      <label class="text-3xl">Ses dosyası seç<input data-role="file" type="file" accept="audio/*,video/*,.wav,.mp3,.flac,.m4a,.ogg,.aac,.aiff,.aif,.mp4,.webm,.mov,.m4v" aria-label="Ses dosyası seç" /></label>
+      
+      <span class="text-3xl">veya buraya sürükleyin</span>
+    </div>
+    
+    <p class="pw-intro text-xl text-gray-500 dark:text-gray-400">Şarkı söylemek veya eşlik etmek için rahat bir ton bulun. Gerekirse sonucu kaydedin.</p>
+  </div>
+  <div class="pw-file" data-role="file-details" hidden>
+    <span class="pw-filename" data-role="filename"></span><time data-role="duration"></time>
+    <button type="button" class="text-xl" data-role="clear">Dosyayı kaldır</button>
+  </div>
+  <div data-role="controls" hidden>
+    <button type="button" class="pw-video-preview" data-role="video-preview" aria-label="Oynat" aria-pressed="false" disabled hidden></button>
+    <div class="pw-transport">
+      <button type="button" class="pw-primary pw-play text-xl" data-role="play" disabled aria-label="Oynat" aria-pressed="false">▶</button>
+      <div class="pw-seek">
+        <input type="range" data-role="seek" aria-label="Oynatma konumu" min="0" max="1" step="0.01" value="0" disabled />
+        <div class="pw-times" aria-hidden="true"><span data-role="elapsed">0:00</span><span data-role="total">0:00</span></div>
+      </div>
+    </div>
+    
+    <div class="pw-pitch-label">
+  <label for="pitch-widget-online-pitch">Ton değişimi (yarım ses)</label>
+  <output data-role="pitch-value" for="pitch-widget-online-pitch">0</output>
+</div>
+<div class="pw-pitch-controls">
+  <button type="button" class="text-xl" data-role="minus" aria-label="Tonu bir yarım ses düşür" disabled>−</button>
+  <div>
+    <input id="pitch-widget-online-pitch" type="range" data-role="pitch" min="-12" max="12" step="1" value="0" aria-valuetext="0 yarım ses" disabled />
+    <div class="pw-pitch-scale" aria-hidden="true"><span>−12</span><span>0</span><span>+12</span></div>
+  </div>
+  <button type="button" class="text-xl" data-role="plus" aria-label="Tonu bir yarım ses yükselt" disabled>+</button>
+</div>
 
+
+    <div class="pw-actions" data-role="actions" hidden>
+      
+      <button type="button" class="text-xl" data-role="reset" disabled>Tonu sıfırla</button>
+      
+      <button type="button" data-role="download" class="pw-primary text-xl" disabled>Sonucu kaydet</button>
+    </div>
+    <p id="pitch-widget-online-export-limit" class="pw-export-limit text-xl text-gray-500 dark:text-gray-400" data-role="export-limit" hidden>Bu kayıt burada indirilemeyecek kadar büyük. Başka bir tarayıcı deneyin veya daha kısa bir kopyasını kullanın.</p>
+    <div class="pw-export" data-role="export" hidden><progress data-role="progress" max="100" value="0" aria-label="Sonucu kaydet"></progress><button type="button" class="text-xl" data-role="cancel">Dışa aktarmayı iptal et</button></div>
+  </div>
+  <span class="pw-status" aria-live="off" data-role="status"></span>
+  <p class="pw-error text-xl text-red-700 dark:text-red-300" aria-live="off" data-role="error"></p>
+  <noscript><p class="pw-noscript text-xl text-red-700 dark:text-red-300">Ses veya video dosyasının tonunu değiştirmek için JavaScript’i etkinleştirin.</p></noscript>
+  <script type="application/json" data-config>{"strings":{"title":"Şarkının tonunu değiştirin","intro":"Şarkı söylemek veya eşlik etmek için rahat bir ton bulun. Gerekirse sonucu kaydedin.","choose":"Ses dosyası seç","drop":"veya buraya sürükleyin","no_file":"Dosya seçilmedi","clear":"Dosyayı kaldır","play":"Oynat","stop":"Durdur","seek":"Oynatma konumu","pitch":"Ton değişimi (yarım ses)","pitch_value":"VALUE yarım ses","lower":"Tonu bir yarım ses düşür","higher":"Tonu bir yarım ses yükselt","reset":"Tonu sıfırla","download":"Sonucu kaydet","download_audio":"Sesi kaydet","video_preview":"Video önizleme","cancel":"Dışa aktarmayı iptal et","loading":"İşleniyor…","ready":"Hazır. Oynatmaya başlayın ve dinlerken tonu ayarlayın.","preparing":"Ses hazırlanıyor (PITCH yarım ses)…","exporting":"Sonuç hazırlanıyor (PITCH yarım ses): %PROGRESS","exported":"Sonuç hazır (PITCH yarım ses).","canceled":"Dışa aktarma iptal edildi.","noscript":"Ses veya video dosyasının tonunu değiştirmek için JavaScript’i etkinleştirin.","errors":{"empty":"Bu dosya boş. Bir ses veya video dosyası seçin.","export_memory":"Bu kayıt burada indirilemeyecek kadar büyük. Başka bir tarayıcı deneyin veya daha kısa bir kopyasını kullanın.","one_file":"Bir seferde bir ses veya video dosyası seçin.","decode":"Bu dosya açılamadı. Desteklenen başka bir ses veya video dosyası deneyin.","processor":"Ton değiştirme işlemi başlatılamadı. Tekrar oynatmayı deneyin veya sayfayı yenileyip dosyayı seçin.","capability":"Bu tarayıcıda ton ayarı yapılamıyor. Başka bir tarayıcı deneyin.","export":"Sonuç hazırlanamadı. Tekrar kaydetmeyi deneyin."}},"limits":{"buffered_export_bytes":536870912,"max_sample_rate":48000},"assets":{"worklet":"/assets/widget/worklet-d9e763dfcfac0076.js","worker":"/assets/widget/worker-63562a4b13629c6d.js","stream":"/assets/widget/stream-f094e8371f357095.js"}}</script>
+</section>
+<p class="mt-6">Ses dosyanız yoksa YouTube ve diğer web sitelerindeki şarkıların tonunu değiştirmek için <a class="underline" href="https://chromewebstore.google.com/detail/pitch-changer/ledkjiplmbjfmnblpkpckbahgphoajfb">Tonu Değiştirici</a> uzantısını kullanın.</p>
+</section>
 
 <section class="grid max-w-screen-xl px-4 py-8 mx-auto lg:gap-8 xl:gap-0 lg:py-16 lg:grid-cols-12" id="extension">
   <div class="mr-auto place-self-center lg:col-span-7">
@@ -960,12 +1107,14 @@
 
 <section class="py-8 px-4 mx-auto max-w-screen-xl text-left text-xl lg:py-16" id="faq">
   <h2 class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-900 dark:text-white">Sık sorulan sorular</h2>
-<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Pitch Changer Extension ile Pitch Changer App arasındaki fark nedir?</h3>
-<p class="text-xl mb-4">Pitch Changer Extension, YouTube gibi sitelerde ve diğer ses ya da video platformlarında şarkı tonunu doğrudan değiştiren bir tarayıcı uzantısıdır.</p>
+<h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Pitch Changer'ın üç sürümü arasındaki fark nedir?</h3>
+<p class="text-xl mb-4">Tonu Değiştirici, YouTube gibi sitelerde ve diğer ses ya da video platformlarında şarkı tonunu doğrudan değiştiren bir tarayıcı uzantısıdır.</p>
 <p class="text-xl mb-4">Pitch Changer App, kendi ses dosyalarınızla offline çalışan ve aynı anda birden fazla parçayı toplu işleyebilen bağımsız bir iPhone, iPad ve Mac uygulamasıdır.</p>
+<p class="text-xl mb-4">Pitch Changer Online, bir ses dosyasının tonunu temposunu değiştirmeden ayarlamanızı ve sonucu doğrudan tarayıcıda kaydetmenizi sağlar.</p>
 <h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Pitch Changer kullanmak için internet bağlantısı gerekir mi?</h3>
 <p class="text-xl mb-4">Pitch Changer uzantısı tarayıcınızda çalışır ve online içerik için tasarlanmıştır, bu yüzden genelde internete bağlıyken kullanırsınız.</p>
 <p class="text-xl mb-4">iPhone, iPad ve Mac uygulaması yerel ses dosyalarıyla tamamen offline çalışır, bu nedenle kurulduktan sonra aktif bağlantı gerekmez.</p>
+<p class="text-xl mb-4">Pitch Changer Online'ı açmak için internet bağlantısı gerekir. Ses dosyanız doğrudan tarayıcıda işlenir.</p>
 <h3 class="mb-4 mt-10 text-3xl tracking-tight text-gray-900 dark:text-gray-100">Pitch Changer App hangi ses formatlarını destekler?</h3>
 <p class="text-xl mb-4">iPhone, iPad ve Mac uygulaması MP3, WAV, FLAC gibi yaygın ses formatlarıyla çalışır; böylece elinizdeki dosyaları dönüştürmeden işleyebilirsiniz.</p>
 <p class="text-xl mb-4">Videoları, DAW bölümlerini ve tüm klasörleri de ekleyebilirsiniz. Pitch Changer sesi sizin için çıkarır.</p>
@@ -990,7 +1139,7 @@
 <section class="py-8 px-4 mx-auto max-w-screen-xl text-center lg:py-16 lg:px-12" id="get-started">
   <h2 class="mb-10 text-4xl font-extrabold tracking-tight leading-none text-gray-900 dark:text-white md:text-5xl lg:text-6xl">Pitch Changer ile başlayın</h2>
   <p class="text-2xl mb-4">
-    İster tarayıcıda çalışmayı ister iPhone, iPad veya Mac'inizdeki yerel dosyalarla uğraşmayı tercih edin,<br />
+    İster ses dosyalarını online işleyin, ister web sitelerinde müzik dinleyin, ister iPhone, iPad veya Mac'inizdeki uygulamayı kullanın,<br />
     Pitch Changer şarkı tonunu değiştirmenize, pitch'i kaydırmanıza ve müziğin size uymasını sağlamanıza yardımcı olur.
   </p>
   <div>
@@ -1023,6 +1172,7 @@
     <span class="text-yellow-300">★</span> Chrome Web Store'da 4.4/5 · 210 değerlendirme
   </p>
 </section>
+</main>
 
 
 <footer class="w-full max-w-screen-xl mx-auto p-4 md:py-8">

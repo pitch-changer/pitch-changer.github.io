@@ -1,12 +1,12 @@
 # Pitch Changer
 
-> Pitch Changer hjelper deg å øve, undervise, synge og klargjøre spor i en mer behagelig toneart, enten du jobber i nettleseren eller med lydfiler på Apple-enheter.
+> Pitch Changer hjelper deg å øve, undervise, synge og klargjøre lydspor i en mer behagelig toneart, enten du lytter på en nettside, jobber med en lydfil i nettleseren eller bruker appen på Apple-enheter.
 
 Denne oversikten samler Pitch Changer-sidene som finnes på dette språket og holder fokuset på musikalske oppgaver, filhåndtering og valg av riktig verktøyversjon.
 
 ## Nettsted
 
-- [Pitch Changer](https://pitch-changer.com/nb/): Start her for å se hvordan Pitch Changer hjelper sangere, lærere, instrumentalister, produsenter og DJ-er med å endre tonearter, transponere sanger og velge mellom nettstedsutvidelsen og offlineappen for filer.
+- [Pitch Changer](https://pitch-changer.com/nb/): Endre toneart og transponer sanger med nettleserutvidelsen for nettsider, nettverktøyet for lydfiler eller offlineappen for iPhone, iPad og Mac.
 
 
 ## Velg riktig versjon
@@ -23,6 +23,10 @@ Fra øving til produksjon hjelper Pitch Changer deg med å transponere, flytte p
 
 Perfekt for: produsenter, DJ-er, lærere og musikere som arbeider med lokale lydfiler.
 
+### Pitch Changer Online
+
+Velg en lydfil og hev eller senk tonearten uten å endre tempoet. Juster tonearten mens sangen spilles av, og finn et leie som passer stemmen eller instrumentet ditt. Du kan også eksportere den transponerte lyden.
+
 ## Hvem bruker Pitch Changer?
 
 - **Vokalpedagoger og sangere**: Juster raskt tonearten på hvilken som helst sang til elevens stemmeleie. Kjør øvelser i ulike tonearter, prøv alternativer og gjør krevende sanger mer behagelige å synge.
@@ -31,10 +35,11 @@ Perfekt for: produsenter, DJ-er, lærere og musikere som arbeider med lokale lyd
 - **Lærere og elever**: Lag egne versjoner av sanger til timer, musikkteori-demonstrasjoner og mer fokuserte økter.
 ## Ofte stilte spørsmål
 
-### Hva er forskjellen mellom Pitch Changer Extension og Pitch Changer App?
+### Hva er forskjellen mellom de tre versjonene av Pitch Changer?
 
-- Pitch Changer Extension er en nettleserutvidelse som endrer tonearten på sanger direkte på nettsider som YouTube og andre lyd- eller videoplattformer.
+- Transponera musik er en nettleserutvidelse som endrer tonearten på sanger direkte på nettsider som YouTube og andre lyd- eller videoplattformer.
 - Pitch Changer App er en frittstående app for iPhone, iPad og Mac som fungerer offline med egne lydfiler og kan batchbehandle flere spor samtidig.
+- Med Pitch Changer Online kan du endre tonearten i en lydfil direkte i nettleseren, lytte til resultatet og lagre den transponerte lyden.
 
 
 
@@ -42,6 +47,7 @@ Perfekt for: produsenter, DJ-er, lærere og musikere som arbeider med lokale lyd
 
 - Pitch Changer-utvidelsen kjører i nettleseren og er laget for innhold på nett, så du bruker den vanligvis mens du er koblet til internett.
 - Appen for iPhone, iPad og Mac fungerer helt offline med lokale lydfiler, så når den først er installert kan du bruke den uten aktiv tilkobling.
+- Du trenger en internettforbindelse for å åpne Pitch Changer Online. Lydfilen behandles direkte i nettleseren.
 
 
 
