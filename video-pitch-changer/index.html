@@ -305,7 +305,14 @@
       }
 
       .video-guide-seek-track { --track-position: 0%; }
-      .video-guide-pitch-track { --track-position: 45.833333%; }
+      .video-guide-pitch-track { --track-position: 58.333333%; }
+
+      .video-guide-pitch-track .video-guide-cursor {
+        top: calc(50% + 0.125rem);
+        left: calc(var(--track-position) - 0.25rem);
+        width: 1.75rem;
+        height: 1.75rem;
+      }
 
       .video-guide-seek-track::after,
       .video-guide-pitch-track::after {
@@ -820,11 +827,11 @@
       <div class="video-guide-art" aria-hidden="true">
   <div class="video-guide-widget">
 
-    <div class="video-guide-pitch-label"><span>Pitch in semitones</span><span class="video-guide-pitch-value">−1</span></div>
+    <div class="video-guide-pitch-label"><span>Pitch in semitones</span><span class="video-guide-pitch-value">+2</span></div>
     <div class="video-guide-pitch-controls">
       <span class="video-guide-secondary video-guide-adjust">−</span>
       <div>
-        <div class="video-guide-pitch-track"></div>
+        <div class="video-guide-pitch-track"><img class="video-guide-cursor" src="/assets/images/cursor-262319790ba112da.svg" width="36" height="36" alt="" loading="lazy" /></div>
         <div class="video-guide-scale"><span>−12</span><span>0</span><span>+12</span></div>
       </div>
       <span class="video-guide-secondary video-guide-adjust">+</span>
