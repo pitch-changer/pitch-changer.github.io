@@ -258,9 +258,15 @@
         background: #e11d48;
       }
 
-      .file-guide-voice-picker > span:last-child {
-        flex-basis: 100%;
-        margin-top: 0.625rem;
+      .file-guide-voice-picker {
+        display: grid;
+        grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+        column-gap: 1.25rem;
+      }
+
+      .file-guide-voice-picker > .file-guide-primary {
+        grid-column: 1 / -1;
+        justify-self: start;
       }
 
       .file-guide-cursor {
