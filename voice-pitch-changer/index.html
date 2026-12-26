@@ -79,6 +79,349 @@
 
 
 
+    <style>      .file-pitch-guide {
+        --guide-card: #fff;
+        --guide-card-border: #dce5f1;
+        --guide-text: #111827;
+        --guide-caption: #475569;
+        --guide-number: #1e40af;
+        --guide-number-bg: #dbeafe;
+        --guide-surface: #fff;
+        --guide-muted-surface: #f9fafb;
+        --guide-border: #d1d5db;
+        --guide-muted: #6b7280;
+        --guide-blue: #1d4ed8;
+        --guide-accent: #1d4ed8;
+        --guide-track: #d1d5db;
+        max-width: calc(860px + 2rem);
+      }
+
+      .file-guide-intro {
+        margin-bottom: 1.25rem;
+        color: var(--guide-caption);
+        font-size: 1.125rem;
+        line-height: 1.5;
+        text-align: center;
+      }
+
+      .file-guide-steps {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+        max-width: 34rem;
+        margin: 0 auto;
+        padding: 0;
+        list-style: none;
+      }
+
+      .file-guide-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.875rem;
+        padding: 1rem;
+        border: 1px solid var(--guide-card-border);
+        border-radius: 1rem;
+        background: var(--guide-card);
+        box-shadow: 0 6px 18px rgb(15 23 42 / 5%);
+      }
+
+      .file-guide-step-title {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        color: var(--guide-text);
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+
+      .file-guide-number {
+        display: grid;
+        flex: 0 0 2rem;
+        place-items: center;
+        height: 2rem;
+        border-radius: 50%;
+        background: var(--guide-number-bg);
+        color: var(--guide-number);
+        font-size: 1rem;
+      }
+
+      .file-guide-caption {
+        color: var(--guide-caption);
+        font-size: 1.0625rem;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+
+      .file-guide-art {
+        display: grid;
+        place-items: center;
+        min-width: 0;
+        min-height: 8.5rem;
+        padding: 0.875rem;
+        border-radius: 0.75rem;
+        background:
+          radial-gradient(circle, rgb(59 130 246 / 20%) 1px, transparent 1px) 0 0 / 12px 12px,
+          linear-gradient(145deg, #e5efff, #f8fbff);
+      }
+
+      @media (min-width: 48rem) {
+        .file-guide-steps { max-width: none; }
+
+        .file-guide-card {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+          grid-template-areas: "title art" "caption art";
+          gap: 0.5rem 1.5rem;
+        }
+
+        .file-guide-step-title {
+          grid-area: title;
+          align-self: end;
+        }
+
+        .file-guide-caption {
+          grid-area: caption;
+          align-self: start;
+        }
+
+        .file-guide-art {
+          grid-area: art;
+          align-self: center;
+        }
+      }
+
+      .file-guide-widget {
+        width: min(100%, 22rem);
+        min-width: 0;
+        padding: 0.75rem;
+        border: 1px solid var(--guide-border);
+        border-radius: 0.625rem;
+        background: var(--guide-surface);
+        box-shadow: 0 2px 6px rgb(15 23 42 / 10%);
+        color: var(--guide-text);
+        font-size: 0.9375rem;
+        line-height: 1.3;
+      }
+
+      .file-guide-picker,
+      .file-guide-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.625rem;
+        overflow-wrap: anywhere;
+      }
+
+      .file-guide-picker {
+        padding: 0.625rem;
+        border: 1px dashed var(--guide-border);
+        border-radius: 0.5rem;
+        background: var(--guide-muted-surface);
+        color: var(--guide-muted);
+      }
+
+      .file-guide-primary,
+      .file-guide-secondary {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        max-width: 100%;
+        min-height: 2.25rem;
+        padding: 0.5rem 0.625rem;
+        border: 1px solid var(--guide-border);
+        border-radius: 0.375rem;
+        font-weight: 600;
+        text-align: center;
+        overflow-wrap: anywhere;
+      }
+
+      .file-guide-primary {
+        border-color: var(--guide-blue);
+        background: var(--guide-blue);
+        color: #fff;
+      }
+
+      .file-guide-secondary {
+        background: var(--guide-surface);
+        color: var(--guide-text);
+      }
+
+      .file-guide-record { gap: 0.375rem; }
+
+      .file-guide-record::before {
+        content: "";
+        flex: 0 0 0.875rem;
+        height: 0.875rem;
+        border-radius: 50%;
+        background: #e11d48;
+      }
+
+      .file-guide-voice-picker > span:last-child { flex-basis: 100%; }
+
+      .file-guide-cursor {
+        position: absolute;
+        z-index: 1;
+        top: calc(100% - 0.625rem);
+        left: calc(100% - 1rem);
+        width: 2.25rem;
+        height: 2.25rem;
+        max-width: none;
+        pointer-events: none;
+      }
+
+      .file-guide-record .file-guide-cursor {
+        top: calc(50% - 0.125rem);
+        left: calc(100% - 0.25rem);
+      }
+
+      .file-guide-preview {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 16 / 9;
+        margin-bottom: 0.75rem;
+        border-radius: 0.375rem;
+        background: linear-gradient(145deg, #10233b, #263b5b);
+        color: #bfdbfe;
+        font-size: 2.5rem;
+      }
+
+      .file-guide-transport {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+      }
+
+      .file-guide-play {
+        flex: 0 0 2.25rem;
+        padding: 0;
+      }
+
+      .file-guide-seek {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .file-guide-seek-track,
+      .file-guide-pitch-track {
+        position: relative;
+        height: 0.375rem;
+        border-radius: 999px;
+        background: var(--guide-track);
+      }
+
+      .file-guide-seek-track::before,
+      .file-guide-pitch-track::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: var(--track-position);
+        border-radius: inherit;
+        background: var(--guide-accent);
+      }
+
+      .file-guide-seek-track { --track-position: 0%; }
+      .file-guide-pitch-track { --track-position: 58.333333%; }
+      .file-guide-formant-track { --track-position: 38.888889%; }
+
+      .file-guide-pitch-track .file-guide-cursor {
+        top: calc(50% + 0.125rem);
+        left: calc(var(--track-position) - 0.375rem);
+      }
+
+      .file-guide-seek-track::after,
+      .file-guide-pitch-track::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: var(--track-position);
+        width: 0.8125rem;
+        height: 0.8125rem;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: var(--guide-accent);
+      }
+
+      .file-guide-pitch-track::after {
+        box-shadow: 0 0 0 4px rgb(59 130 246 / 24%);
+      }
+
+      .file-guide-times,
+      .file-guide-scale {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 0.5rem;
+        color: var(--guide-muted);
+        font-size: 0.75rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .file-guide-pitch-label {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.625rem;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+
+      .file-guide-pitch-label > span:first-child { min-width: 0; }
+
+      .file-guide-pitch-value {
+        flex-shrink: 0;
+        color: var(--guide-accent);
+        font-size: 1.25rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .file-guide-pitch-controls {
+        display: grid;
+        grid-template-columns: 2rem minmax(0, 1fr) 2rem;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .file-guide-adjust {
+        min-height: 2rem;
+        padding: 0;
+      }
+
+      .file-guide-actions { justify-content: space-between; }
+
+      .file-guide-voice-actions { justify-content: flex-end; }
+
+      .file-guide-resets {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, max-content));
+        gap: 0.625rem;
+        max-width: 100%;
+        margin-inline-end: auto;
+      }
+
+      html.dark .file-pitch-guide {
+        --guide-card: #1a2435;
+        --guide-card-border: #334155;
+        --guide-text: #f3f4f6;
+        --guide-caption: #cbd5e1;
+        --guide-number: #dbeafe;
+        --guide-number-bg: #1e3a8a;
+        --guide-surface: #111827;
+        --guide-muted-surface: #1f2937;
+        --guide-border: #4b5563;
+        --guide-muted: #9ca3af;
+        --guide-accent: #93c5fd;
+        --guide-track: #374151;
+      }
+
+      html.dark .file-guide-art {
+        background:
+          radial-gradient(circle, rgb(147 197 253 / 23%) 1px, transparent 1px) 0 0 / 12px 12px,
+          linear-gradient(145deg, #243658, #192640);
+      }
+</style>
+
     <link rel="canonical" href="https://pitch-changer.com/voice-pitch-changer/" />
 <link rel="alternate" hreflang="en" href="https://pitch-changer.com/voice-pitch-changer/" />
 <link rel="alternate" hreflang="x-default" href="https://pitch-changer.com/voice-pitch-changer/" />
@@ -480,17 +823,109 @@
     </div>
   </header>
 
+<section class="file-pitch-guide py-8 px-4 mx-auto text-left lg:py-12" aria-labelledby="instructions-title" data-ui-review="voice-pitch-guide">
+  <h2 id="instructions-title" class="mb-4 text-center text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white md:text-5xl">How to change the pitch of a voice recording</h2>
 
-  <section class="py-8 px-4 mx-auto max-w-screen-xl text-left text-xl lg:py-12" aria-labelledby="instructions-title">
-    <h2 id="instructions-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-900 dark:text-white">How to change the pitch of a voice recording</h2>
+  <ol class="file-guide-steps" role="list">
+<li class="file-guide-card">
+      <h3 class="file-guide-step-title"><span class="file-guide-number" aria-hidden="true">1</span>Record or choose a file</h3>
+      <div class="file-guide-art" aria-hidden="true">
+  <div class="file-guide-widget">
 
-    <ol class="mb-4 list-decimal list-inside space-y-4">
-<li>Select Record and speak or sing, then select Stop recording. You can also choose or drop an audio or video file.</li>
-<li>Press Play and use Pitch in semitones to raise or lower the notes.</li>
-<li>Listen to a held vowel as you move Formants. Use Reset formants to return the slider to 0.</li>
-<li>Save a WAV with the settings you heard.</li>
-</ol>
-  </section>
+    <div class="file-guide-picker file-guide-voice-picker">
+      <span class="file-guide-primary">Choose audio or video file</span>
+
+      <span class="file-guide-secondary file-guide-record">Record<img class="file-guide-cursor" src="/assets/images/cursor-262319790ba112da.svg" width="36" height="36" alt="" loading="lazy" /></span>
+
+      <span>or drop a file</span>
+    </div>
+
+  </div>
+</div>
+
+      <p class="file-guide-caption">Select <strong>Record</strong> and speak or sing, then select <strong>Stop recording</strong>. You can also select <strong>Choose audio or video file</strong> or drop a file into the tool.</p>
+    </li>
+<li class="file-guide-card">
+      <h3 class="file-guide-step-title"><span class="file-guide-number" aria-hidden="true">2</span>Play the recording</h3>
+      <div class="file-guide-art" aria-hidden="true">
+  <div class="file-guide-widget">
+
+
+    <div class="file-guide-transport">
+      <span class="file-guide-primary file-guide-play">▶<img class="file-guide-cursor" src="/assets/images/cursor-262319790ba112da.svg" width="36" height="36" alt="" loading="lazy" /></span>
+      <div class="file-guide-seek">
+        <div class="file-guide-seek-track"></div>
+        <div class="file-guide-times"><span>0:00</span><span>0:24</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+      <p class="file-guide-caption">Press <strong>Play</strong> and listen to a phrase you want to adjust.</p>
+    </li>
+<li class="file-guide-card">
+      <h3 class="file-guide-step-title"><span class="file-guide-number" aria-hidden="true">3</span>Adjust the pitch</h3>
+      <div class="file-guide-art" aria-hidden="true">
+  <div class="file-guide-widget">
+<div class="file-guide-pitch-label"><span>Pitch in semitones</span><span class="file-guide-pitch-value">+2</span></div>
+    <div class="file-guide-pitch-controls">
+      <span class="file-guide-secondary file-guide-adjust">−</span>
+      <div>
+        <div class="file-guide-pitch-track"><img class="file-guide-cursor" src="/assets/images/cursor-262319790ba112da.svg" width="36" height="36" alt="" loading="lazy" /></div>
+        <div class="file-guide-scale"><span>−12</span><span>0</span><span>+12</span></div>
+      </div>
+      <span class="file-guide-secondary file-guide-adjust">+</span>
+    </div>
+
+  </div>
+</div>
+
+      <p class="file-guide-caption">Use <strong>Pitch in semitones</strong> to raise or lower the voice by up to 12 semitones while keeping the original timing. Select <strong>Reset pitch</strong> to return to the original notes.</p>
+    </li>
+<li class="file-guide-card">
+      <h3 class="file-guide-step-title"><span class="file-guide-number" aria-hidden="true">4</span>Shape the vocal tone</h3>
+      <div class="file-guide-art" aria-hidden="true">
+  <div class="file-guide-widget">
+<div class="file-guide-pitch-label"><span>Formants in semitones</span><span class="file-guide-pitch-value">−2</span></div>
+    <div class="file-guide-pitch-controls">
+      <span class="file-guide-secondary file-guide-adjust">−</span>
+      <div>
+        <div class="file-guide-pitch-track file-guide-formant-track"></div>
+        <div class="file-guide-scale"><span>−9</span><span>0</span><span>+9</span></div>
+      </div>
+      <span class="file-guide-secondary file-guide-adjust">+</span>
+    </div>
+
+  </div>
+</div>
+
+      <p class="file-guide-caption">Listen to a held vowel as you move <strong>Formants in semitones</strong>. Try −2 for a darker tone, or positive values for a brighter tone. Select <strong>Reset formants</strong> to return the slider to 0.</p>
+    </li>
+<li class="file-guide-card">
+      <h3 class="file-guide-step-title"><span class="file-guide-number" aria-hidden="true">5</span>Save your voice</h3>
+      <div class="file-guide-art" aria-hidden="true">
+  <div class="file-guide-widget">
+
+    <div class="file-guide-actions file-guide-voice-actions">
+
+      <div class="file-guide-resets">
+        <span class="file-guide-secondary">Reset pitch</span>
+        <span class="file-guide-secondary">Reset formants</span>
+      </div>
+
+      <span class="file-guide-primary">Save audio<img class="file-guide-cursor" src="/assets/images/cursor-262319790ba112da.svg" width="36" height="36" alt="" loading="lazy" /></span>
+    </div>
+
+  </div>
+</div>
+
+      <p class="file-guide-caption">When you like the sound, select <strong>Save audio</strong> for a microphone recording or video, or <strong>Save result</strong> for an adjusted audio file. The download is a WAV with your chosen settings.</p>
+    </li>
+
+  </ol>
+</section>
+
 
 
 
